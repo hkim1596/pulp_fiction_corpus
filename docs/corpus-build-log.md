@@ -2187,3 +2187,39 @@ Known and left as it is: R-A can take a much-quoted line for a recurring box; co
 inside some stories; the flags of the post-processed records name "rules 2.14" though the test applied was 2.15's.
 No rule is added from samples already used to write the rules. Assembly is closed at 2.15 for corpus 1.0 unless a
 later reading shows otherwise.
+
+### 2026-11-30 — the state after two weeks; which items are fiction magazines; stories read as features (patch 0058)
+
+Nothing was done on the corpus between 14 and 30 November. The server was rebooted on 17 November 12:43 and on
+30 November 11:03 and 11:13; each reboot ended the site refresh (tmux `siterefresh`), which P52ch started again on
+30 November 13:42; the site itself had been brought back by hand. Git 05f652a, no upgrade flag, 357,725 records; / at
+93 % (134 GB free, of which ~/.cache/huggingface, shared, holds 94 GB), /mnt/sda 925 GB free.
+
+For the freeze the list of items must be final, so the kind review of the non-fiction-leaning titles (open since
+12 November) was begun. From the explorer's records (P52cj; pilot_export/kind-review-2026-11-30/): 6,727 active items
+with records in 1,308 titles (magazine 6,094, book 628, volume 5); by the share of words in story records: under 0.10
+205 items, 0.10–0.20 68, 0.20–0.35 158, 0.35–0.50 228, 0.50–0.70 577, 0.70 and over 5,491. Of the 431 under 0.35, 378
+are of kind magazine (195 titles), 115 of them without one story record. Read title by title, the low share has two
+causes. (a) Items that are not fiction magazines: Air Trails, Motor Boating, The Body Builder, Science and Invention,
+Mechanix Illustrated, Everyday Astrology, Pictorial Review, The Circle, Coronet, Punch, Puck, Jim Jam Jems, Startling
+Detective, True Police Cases, The National Police Gazette, studies and film books, fragments and lists. (b) Fiction
+magazines whose stories the assembly typed as features: Astounding Stories of Super Science 1930 (story 0.00, feature
+0.86), Science Stories (five issues, 0.06 and 0.83), Tops in Science Fiction, Super Science Stories (Canadian), two
+issues of The Shadow, and single issues of the main titles (Argosy 20 of 125 under 0.35, Startling Stories 15 of 92,
+Amazing Stories 14 of 301, The Popular Magazine 11 of 256, Famous Fantastic Mysteries 10 of 71). Class (b) was not in
+the design of 4 November; its stories would be missing from the registered analysis. Cause not yet known.
+
+Sujin Kang asked (30 November) that (b) be handled by a careful procedure and that (a) be decided by her on the site.
+Patch 0058. scripts/kind_review_table.py reads every active magazine issue's candidate and analysis and writes
+data/corpus/p52-2026-10-16/kind_review.json: per issue the words by type, the rules version, the contents page found
+and its story entries, and the long features (800+ words) with a narrative reading of their text (said-verbs three,
+the third person and the past tense one each, per hundred words over three 150-word samples; 12 or more reads as
+narrative) — a screen for (b), not a classifier; per title the sums and a suggestion that only sorts the page
+("assembly", "not fiction?", "mixed"). Site v0.30.0, /review/fiction ("Fiction magazine?" in the workroom row): the
+listed titles with a bar of where their words are (stories, narrative features, other features), each title's page
+with its issues, covers, assembly facts and longest features; decisions per title or per issue — FICTION MAGAZINE,
+NOT FICTION, COMIC, OUTSIDE, NOT A TEXT, ASSEMBLY (kept, listed for the diagnosis), ? — written to the log of the
+non-magazine review, which scripts/apply_kinds.py already applies ("assembly" it does not read); a fiction title with
+single low issues shows only those. The procedure for (b) is docs/corpus-1.0-and-stage-2-design.md §3.6: measure,
+mark, read a sample, count the causes, the least invasive remedy per cause, a check on an unread sample, a record in
+the datasheet; an issue is never set aside for (b), and no record is retyped on the narrative screen alone.

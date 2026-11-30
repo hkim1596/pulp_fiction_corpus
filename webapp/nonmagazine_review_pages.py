@@ -27,7 +27,8 @@ from collections import Counter, defaultdict
 _G = {}
 _CACHE = {"table": (None, None), "log": (None, None)}
 DECISIONS = {"magazine": "magazine", "book": "book", "volume": "bound volume", "excerpt": "excerpt of a magazine", "not_english": "not English",
-             "not_text": "not a text", "comic": "comic", "outside": "outside the period", "?": "not sure"}
+             "not_text": "not a text", "comic": "comic", "outside": "outside the period", "not_fiction": "not a fiction magazine", "?": "not sure"}
+# not_fiction (Sujin Kang, 11 November 2026; clicked on /review/fiction since v0.30.0): shown here, decided there
 KINDS = ("magazine", "book", "volume")             # these stay in the data; the rest are reasons to set the item aside
 # volume (Sujin Kang, 26 October 2026): a bound volume of several issues read as one item — kept, assembled as a
 # magazine, not counted as an issue, not in the sample
