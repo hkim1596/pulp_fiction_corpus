@@ -85,8 +85,8 @@ class Page(unittest.TestCase):
 
     def test_wired_into_the_site(self):
         src = (ROOT / "webapp" / "app.py").read_text(encoding="utf-8")
-        self.assertIn('("/review/fiction", "Fiction magazine?")', src)
-        self.assertIn("FR.review_page(qs, self.user, render=self._page)", src)
+        self.assertNotIn('("/review/fiction", "Fiction magazine?")', src)      # since v0.31.0 the corpus review holds it
+        self.assertIn('("/review/corpus", "Corpus review")', src)
         self.assertIn("FR.handle_post(self.user, get)", src)
 
 

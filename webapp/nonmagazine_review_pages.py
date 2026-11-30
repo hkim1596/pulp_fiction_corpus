@@ -245,4 +245,5 @@ def review_page(qs, user, render=None):
 
 def _render(render, title, body):
     page = "".join(body)
+    page = "<p class='fine'><a href='/review/corpus'>← Corpus review</a> · the candidates of the first review (book, excerpt, comic, not a text)</p>" + page
     return render(title, page, "/review/nonmagazine") if render else page

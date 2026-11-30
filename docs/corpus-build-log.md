@@ -2223,3 +2223,38 @@ non-magazine review, which scripts/apply_kinds.py already applies ("assembly" it
 single low issues shows only those. The procedure for (b) is docs/corpus-1.0-and-stage-2-design.md §3.6: measure,
 mark, read a sample, count the causes, the least invasive remedy per cause, a check on an unread sample, a record in
 the datasheet; an issue is never set aside for (b), and no record is retyped on the narrative screen alone.
+
+### 2026-11-30 (evening) — one page for the review of the corpus (site v0.31.0); what it showed at once
+
+Sujin Kang finished a first pass on /review/fiction (204 clicks, 14:02–17:04; 154 issues, the 89 titles suggested as
+"not fiction?") and asked two things: that an issue she called a fiction magazine could also be badly assembled, and
+that the two review tabs become one window in the order of the work still to do. Patch 0059: **/review/corpus**
+("Corpus review" in the workroom row, in place of "Not a magazine?" and "Fiction magazine?"; /review/fiction leads to
+it, /review/nonmagazine stays as the view of the first review's candidates). Two answers per item, kept apart: the
+kind (data/review/nonmagazine_review.jsonl, the log scripts/apply_kinds.py reads — unchanged) and the assembly mark
+"stories read as features" (data/review/assembly_flags.jsonl). Four steps: 1 kind, 2 assembly (the reading sample of
+long features, data/review/feature_reading.jsonl; the issues with a guess at the cause), 3 to apply, 4 applied.
+scripts/kind_review_table.py: the narrative line from the corpus instead of the fixed 12, up to eight windows, record
+ids, two seeded samples (design, section 3.6, amended). No click changes the corpus.
+
+Run on a copy of the day's log and table before the patch went out, step 3 showed four things nobody had listed:
+
+1. **The nine issues of 1891–1895 were never returned.** Decided on 29 October (the window is 1890–1955), clicked
+   "magazine" by P52ap, written into this log and docs/decisions.md — but commit 2b822b4 changed the documents and the
+   site's year strip only: config/corpus_set_aside.json still holds all nine as "outside the period", the upgrades of
+   5 and 13 November passed them by (they stand at rules 2.13), and they are not among the 6,098 magazine issues.
+   scripts/apply_kinds.py adds items to the set-aside list and does not take one off. To be repaired with the apply
+   of this review: the nine taken off the list, assembled at 2.15 through the usual path, the counts restated.
+2. Four items marked "outside the period" by rule on 26 October (Castle of Frankenstein ×3, The House of Hammer) are
+   in the log and not in the set-aside list; the next apply sets them aside.
+3. Five issues of Science and Invention were clicked NOT FICTION and then ASSEMBLY (17:03): the apply step, which
+   does not read "assembly", would set them aside against the last click. The page lists such items until a kind is
+   clicked again.
+4. Titles of one family decided differently or half decided: the true-crime magazines (Real Detective, Startling
+   Detective, True Crime Detective set aside; True Detective, True Police Cases, Front Page Detective, Amazing
+   Detective Cases, Women in Crime undecided; True Detective Mysteries, 28 issues, kept in October), Air Trails (four
+   single-issue titles set aside, the title's four issues and one more undecided), Midnight, True Mystic.
+
+Standing of the review at 17:30: 58 whole titles (124 issues) without a kind; 408 listed issues stay in the corpus
+(43 marked); 88 items would be set aside by an apply (not a fiction magazine 68 — five of them the Science and
+Invention conflict —, comic 12, outside the period 6, not a text 2), none in the verification sample.

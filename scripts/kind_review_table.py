@@ -21,12 +21,23 @@ Each title gets a suggestion, which is only a way to sort the page: "assembly" w
 the story share over 0.50 (class b); "not fiction?" when the story share and the narrative features together stay
 under 0.35 (class a); "mixed" otherwise.
 
+Since site v0.31.0 (30 November 2026, evening) three things are different. (1) The narrative reading takes up to
+eight samples of 150 words spread over the text instead of three, and **the line between narrative and not is no longer
+the fixed 12**: on the first table real stories read as features scored 6 to 11 (Astounding Stories of Super Science,
+1930: "Phantoms of Reality" 8.2, "The Beetle Horde" 9.1) and a whole novel 6.7 to 6.9, so the screen missed what it was
+made to find. The line is now set from the corpus: the score below which only a tenth of the story records of 800
+words or more fall (their deciles are written into the table). (2) Every kept feature carries its record id and, for
+the reading sample, the head and the middle of its text. (3) Two seeded samples of long features are drawn from the
+listed issues (seed 20261130): A, the development sample, read on /review/corpus; B, kept unread for the check of a
+remedy (design, section 3.6, steps 3 and 6) — B's text is not written into the table.
+
 Written to data/corpus/p52-2026-10-16/kind_review.json. Read-only for everything else.
 
     python3 scripts/kind_review_table.py [--workers 12]
     python3 scripts/kind_review_table.py --selftest
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -42,19 +53,24 @@ import s08_assemble_rules as S  # noqa: E402
 OUT = os.path.join(ROOT, "data", "corpus", "p52-2026-10-16", "kind_review.json")
 TYPES = ("story", "feature", "letters", "poem", "ad", "house", "toc")
 LONG_FEATURE = 800
-NARRATIVE = 12.0          # narrative_score per hundred words
+NARRATIVE = 12.0          # narrative_score per hundred words: the line of the first table; main() sets it from the corpus
+SAMPLE_SEED = 20261130
+SAMPLE_N = 200            # features in each of the samples A and B
+KEEP_FEATURES = 12
 
 
 def narrative_per100(text):
-    """The narrative score per hundred words over three samples of the text (head, middle, tail; 150 words each)."""
+    """The narrative score per hundred words over samples of the text: the whole text to 450 words, else windows of 150
+    words spread evenly from head to tail — three to 1,200 words, up to eight for the longest."""
     ws = (text or "").split()
     if len(ws) < 60:
         return 0.0
     if len(ws) <= 450:
         parts = [ws]
     else:
-        mid = len(ws) // 2
-        parts = [ws[:150], ws[mid - 75:mid + 75], ws[-150:]]
+        k = min(8, max(3, len(ws) // 400))
+        step = (len(ws) - 150) / (k - 1)
+        parts = [ws[int(i * step):int(i * step) + 150] for i in range(k)]
     scores = []
     for p in parts:
         t = " ".join(p)
@@ -80,17 +96,23 @@ def read_issue(args):
     except (OSError, ValueError):
         return None
     words, counts = Counter(), Counter()
-    feats = []
+    feats, story_scores = [], []
     for r in doc.get("articles", []):
         t = r.get("type") or "other"
-        n = len((r.get("text") or "").split())
+        text = r.get("text") or ""
+        ws = text.split()
+        n = len(ws)
         words[t] += n
         counts[t] += 1
+        if t == "story" and n >= LONG_FEATURE:
+            story_scores.append(narrative_per100(text))
         if t == "feature" and n >= LONG_FEATURE:
-            feats.append({"title": (r.get("title") or "")[:90], "author": (r.get("author") or "")[:50], "words": n,
-                          "narrative": narrative_per100(r.get("text")), "department": bool(r.get("department")),
+            mid = n // 2
+            feats.append({"aid": r.get("article_id"), "title": (r.get("title") or "")[:90], "author": (r.get("author") or "")[:50], "words": n,
+                          "narrative": narrative_per100(text), "department": bool(r.get("department")),
                           "in_contents": bool(r.get("toc")), "page": (r.get("pages") or [None])[0],
-                          "flags": [f[:120] for f in (r.get("flags") or []) if f.startswith("typed ")][:2]})
+                          "flags": [f[:120] for f in (r.get("flags") or []) if f.startswith("typed ")][:2],
+                          "head": " ".join(ws[:60]), "mid": " ".join(ws[mid:mid + 45])})
     total = sum(words.values())
     if not total:
         return None
@@ -105,14 +127,55 @@ def read_issue(args):
         pass
     feats.sort(key=lambda f: -f["words"])
     narr = sum(f["words"] for f in feats if f["narrative"] >= NARRATIVE and not f["department"])
-    return {"id": iid, "magazine": magazine, "year": year, "words": total, "stories": counts.get("story", 0),
+    return {"_long": [(f["words"], f["narrative"], f["department"]) for f in feats], "_story_scores": story_scores, "id": iid, "magazine": magazine, "year": year, "words": total, "stories": counts.get("story", 0),
             "story_share": round(words.get("story", 0) / total, 3),
             "feature_share": round(words.get("feature", 0) / total, 3),
             "ad_share": round((words.get("ad", 0) + words.get("house", 0)) / total, 3),
             "narrative_feature_share": round(narr / total, 3),
             "backend": (doc.get("backend") or "?").replace("rules_v", ""), "postprocessed": bool(doc.get("paratext_postprocess")),
             "toc_page": toc_page, "toc_entries": toc_entries, "toc_stories": toc_story,
-            "long_features": len(feats), "features": feats[:6]}
+            "long_features": len(feats), "features": feats[:KEEP_FEATURES]}
+
+
+def calibrate(rows, share=0.10):
+    """(the line, the deciles): the narrative score below which only `share` of the long story records fall."""
+    v = sorted(x for r in rows for x in r.get("_story_scores", []))
+    if len(v) < 50:
+        return NARRATIVE, []
+    dec = [round(v[min(len(v) - 1, int(len(v) * q / 10))], 1) for q in range(1, 10)]
+    return round(v[int(len(v) * share)], 1), dec
+
+
+def finalize(rows, line):
+    """The narrative-feature share of every issue with the calibrated line; the working fields dropped."""
+    for r in rows:
+        long = r.pop("_long", None)
+        r.pop("_story_scores", None)
+        if long is not None and r["words"]:
+            r["narrative_feature_share"] = round(sum(w for w, s, dept in long if s >= line and not dept) / r["words"], 3)
+    return rows
+
+
+def draw_samples(titles, n=SAMPLE_N, seed=SAMPLE_SEED):
+    """Two seeded samples of the kept long features of the listed issues: A to be read, B kept unread (its text is
+    taken out of the table). The order is a hash of seed, issue and record, so a table written again draws the same."""
+    fs = [(hashlib.sha1(f"{seed}|{r['id']}|{f.get('aid')}".encode()).hexdigest(), r["id"], f) for t in titles for r in t["rows"]
+          for f in r.get("features", []) if f.get("aid") and not f.get("department")]
+    fs.sort(key=lambda x: (x[0], x[1]))
+    for k, (_, _, f) in enumerate(fs):
+        f["sample"] = "A" if k < n else "B" if k < 2 * n else None
+    for _, _, f in fs:
+        if f["sample"] != "A":
+            f.pop("head", None)
+            f.pop("mid", None)
+    for t in titles:
+        for r in t["rows"]:
+            for f in r.get("features", []):
+                if "sample" not in f:
+                    f["sample"] = None
+                    f.pop("head", None)
+                    f.pop("mid", None)
+    return {"seed": seed, "A": sum(1 for x in fs[:n]), "B": sum(1 for x in fs[n:2 * n]), "features": len(fs)}
 
 
 def suggest(story_share, narrative_share):
@@ -170,14 +233,17 @@ def main():
     jobs = [(i["id"], i.get("magazine"), year(i), ROOT) for i in issues]
     with Pool(a.workers) as pool:
         rows = [r for r in pool.imap_unordered(read_issue, jobs, chunksize=16) if r]
+    line, deciles = calibrate(rows)
+    finalize(rows, line)
     titles = build(rows)
+    sample = draw_samples(titles)
     doc = {"written": time.strftime("%Y-%m-%dT%H:%M:%S"), "script": "scripts/kind_review_table.py",
            "magazine_issues": len(rows), "titles_all": len({r["magazine"] or r["id"] for r in rows}),
            "titles_listed": len(titles), "issues_listed": sum(len(t["rows"]) for t in titles),
            "by_suggestion": dict(Counter(t["suggestion"] for t in titles if t["show"] == "title")),
            "issues_under_0.35": sum(1 for r in rows if r["story_share"] < 0.35),
            "narrative_feature_words": sum(int(r["words"] * r["narrative_feature_share"]) for r in rows),
-           "long_feature": LONG_FEATURE, "narrative_threshold": NARRATIVE, "titles": titles}
+           "long_feature": LONG_FEATURE, "narrative_threshold": line, "story_score_deciles": deciles, "sample": sample, "titles": titles}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     tmp = a.out + ".tmp"
     json.dump(doc, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
@@ -199,17 +265,27 @@ def selftest():
             os.makedirs(p)
             json.dump({"backend": "rules_v2.15", "articles": recs}, open(os.path.join(p, "articles.json"), "w"))
             json.dump({"toc_page": 3 if toc else None, "toc": toc or []}, open(os.path.join(p, "analysis.json"), "w"))
-        put("sf1", [{"type": "feature", "title": "The Star Road", "text": story, "pages": [5]}, {"type": "ad", "text": "Send no money " * 50}],
+        put("sf1", [{"article_id": "sf1_a001", "type": "feature", "title": "The Star Road", "text": story, "pages": [5]}, {"type": "ad", "text": "Send no money " * 50}],
             toc=[{"type": "feature", "title": "The Star Road"}])
-        put("boat1", [{"type": "feature", "title": "Choosing a Propeller", "text": article, "pages": [9]}, {"type": "ad", "text": "Write today " * 80}])
+        put("boat1", [{"article_id": "boat1_a001", "type": "feature", "title": "Choosing a Propeller", "text": article, "pages": [9]}, {"type": "ad", "text": "Write today " * 80}])
         put("pulp1", [{"type": "story", "title": "A", "text": story}, {"type": "feature", "title": "B", "text": article[:900]}])
         rows = [read_issue((i, m, 1930, d)) for i, m in (("sf1", "Science Stories"), ("boat1", "Motor Boating"), ("pulp1", "Argosy"))]
+        assert rows[2]["_story_scores"] and calibrate(rows)[0] == NARRATIVE          # too few stories to move the line
+        many = [dict(rows[2], _story_scores=[float(x) for x in range(5, 105)])]
+        assert calibrate(many)[0] == 15.0 and len(calibrate(many)[1]) == 9, calibrate(many)
+        finalize(rows, NARRATIVE)
+        assert "_long" not in rows[0] and rows[0]["features"][0]["head"].startswith("He rode into the valley")
         assert rows[0]["story_share"] == 0 and rows[0]["narrative_feature_share"] > 0.8 and rows[0]["toc_page"] == 3, rows[0]
         assert rows[1]["narrative_feature_share"] == 0 and rows[1]["features"][0]["narrative"] < NARRATIVE, rows[1]
         titles = build(rows)
         got = {t["title"]: t["suggestion"] for t in titles}
         assert got == {"Science Stories": "assembly", "Motor Boating": "not fiction?"}, got       # Argosy is not listed
         assert suggest(0.30, 0.10) == "mixed"
+        s1 = draw_samples(titles, n=1)
+        fa = [f for t in titles for r in t["rows"] for f in r["features"]]
+        assert s1 == {"seed": SAMPLE_SEED, "A": 1, "B": 1, "features": 2} and sorted(f["sample"] for f in fa) == ["A", "B"]
+        assert [("head" in f) for f in fa if f["sample"] == "B"] == [False] and [("head" in f) for f in fa if f["sample"] == "A"] == [True]
+        assert narrative_per100(story * 3) >= NARRATIVE                               # eight windows over a long text
     print("selftest ok")
     return True
 
