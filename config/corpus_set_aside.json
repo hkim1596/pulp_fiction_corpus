@@ -2,7 +2,7 @@
  "_comment": "Issues of the approved list set aside after the download (p50t; Heejin, 14 October 2026: 'Fetch the real scans, set the rest aside'). They stay in the approved list (its fingerprint is untouched); corpus_lib.set_aside() keeps every stage off them; the datasheet counts them by reason. Made by scripts/missing_issues.py from the run's events and the archive's item records.",
  "decided_by": "Heejin Kim",
  "decided": "2026-10-14",
- "written": "2026-11-12T03:00:53",
+ "written": "2026-12-02T19:12:57",
  "issues": [
   {
    "id": "about_the_pulps_newsletters__undated_aboutpulps",
@@ -3820,118 +3820,6 @@
    "note": "outside the period: dated 1895 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
   },
   {
-   "id": "argosy_1891_04_0404covers",
-   "ia_identifier": "argosy-v-011n-19-1891-04-04-covers",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "M2",
-    "N1",
-    "N3",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "argosy_1891_04_0425covers",
-   "ia_identifier": "argosy-v-011n-22-1891-04-25-covers",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "M2",
-    "N1",
-    "N3",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "argosy_1891_10_6318911017",
-   "ia_identifier": "argosy-v-013n-463-1891-10-17",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "M2",
-    "N1",
-    "N3",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "argosy_1891_10_6418911024",
-   "ia_identifier": "argosy-v-013n-464-1891-10-24",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "M2",
-    "N1",
-    "N3",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "argosy_1892_argosy1892",
-   "ia_identifier": "the-argosy-1892",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": null,
-   "signals": [
-    "M3",
-    "N3",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1892 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "argosy_1894_05_ocadsibcbc",
-   "ia_identifier": "TheArgosyV18n02189405TocAdsIbcBc",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "M2",
-    "N1",
-    "N3",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1894 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "argosy_1894_12_ctocadsibc",
-   "ia_identifier": "TheArgosyV19n03189412IfcTocAdsIbc",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "M2",
-    "N1",
-    "N3",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1894 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
    "id": "beneath_ceaseless_skies_undated_ssskies212",
    "ia_identifier": "Beneath_Ceaseless_Skies_212",
    "class": "outside the period",
@@ -4561,39 +4449,6 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-10-26",
    "note": "outside the period: a horror-film magazine of the 1960s or later, undated in the archive; marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "pearson_s_library_1895_04_ishonoured",
-   "ia_identifier": "pearsons-library-07-1895-04-tinsley-lily-dishonoured",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "N1",
-    "M4",
-    "S1",
-    "N4",
-    "A3",
-    "A4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1895 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
-  },
-  {
-   "id": "the_black_cat_1895_no12189609",
-   "ia_identifier": "TheBlackCatV01no12189609",
-   "class": "outside the period",
-   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
-   "kind_by_rule": "book",
-   "signals": [
-    "M2b",
-    "N1",
-    "M4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-26",
-   "note": "outside the period: dated 1895 (the corpus is 1896-1959); marked by rule, P52ah 26 October"
   },
   {
    "id": "the_national_police_gazette_1891_10_1010google",
@@ -7741,6 +7596,2567 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-11-11",
    "note": "not a fiction magazine: Ken, May 1938, a news magazine; the one issue of it in the selection; Sujin Kang, 11 November 2026 (P52by)"
+  },
+  {
+   "id": "310_all_story_weekly_covers_1905_cansufikus",
+   "ia_identifier": "all-story-weekly-covers-1905-1920-raw-scans-ufikus",
+   "class": "not a text",
+   "reason": "not a text: an index, a checklist, a cover gallery or another item without reading text",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "air_trails_1937_02_7n05193702",
+   "ia_identifier": "air-trails-v-07n-05-1937-02",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Air Trails]"
+  },
+  {
+   "id": "air_trails_1937_03_7n06193703",
+   "ia_identifier": "air-trails-v-07n-06-1937-03",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Air Trails]"
+  },
+  {
+   "id": "air_trails_1937_05_8n02193705",
+   "ia_identifier": "air-trails-v-08n-02-1937-05",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Air Trails]"
+  },
+  {
+   "id": "air_trails_1939_01_4193901beb",
+   "ia_identifier": "air-trails-v-11n-04-1939-01-beb",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Air Trails]"
+  },
+  {
+   "id": "air_trails_194804_1948_04_ails194804",
+   "ia_identifier": "air-trails-194804",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "M4",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "air_trails_194808_1948_08_ls194808bc",
+   "ia_identifier": "air-trails-194808-bc",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "M4",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "air_trails_195204_1952_04_ails195204",
+   "ia_identifier": "air-trails-195204",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "M4",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Air Trails 195204]"
+  },
+  {
+   "id": "air_trails_hobbies_for_young_1955_02_ails195502",
+   "ia_identifier": "air-trails-195502",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "M3",
+    "M4",
+    "M9",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "air_trails_model_annual_1954_annual1954",
+   "ia_identifier": "air-trails-model-annual-1954",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N3",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "amateur_correspondent_1937_05_2n01193705",
+   "ia_identifier": "AmateurCorrespondentV02n01193705",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Amateur Correspondent]"
+  },
+  {
+   "id": "amateur_correspondent_1937_09_2n02193709",
+   "ia_identifier": "AmateurCorrespondentV02n02193709",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Amateur Correspondent]"
+  },
+  {
+   "id": "amateur_correspondent_1937_11_2n03193711",
+   "ia_identifier": "AmateurCorrespondentV02n03193711",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Amateur Correspondent]"
+  },
+  {
+   "id": "amazing_adventures_1950_0ziffdavis",
+   "ia_identifier": "Amazing_Adventures_v1n01_1950_Ziff_Davis",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "amazing_adventures_1951_1ziffdavis_122cb3206c6f",
+   "ia_identifier": "Amazing_Adventures_v1n04_1951_Ziff_Davis",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "amazing_adventures_1951_1ziffdavis_d102028794f0",
+   "ia_identifier": "Amazing_Adventures_v1n03_1951_Ziff_Davis",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "amazing_adventures_undated_2ziffdavis",
+   "ia_identifier": "Amazing_Adventures_v1n02_Ziff_Davis",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "amazing_detective_cases_1948_04_esdarwinia",
+   "ia_identifier": "amazing-detective-cases-v-08n-01-1948-04.-crime-files-darwin-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note says the names are fictitious \"to protect innocent persons\" (April 1948)"
+  },
+  {
+   "id": "american_beauties_1926_07_winationia",
+   "ia_identifier": "american-beauties-v-01n-08-1926-07.-guild-darwination-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "american_detective_1936_08_jvhexciter",
+   "ia_identifier": "AmericanDetectiveV05n03193608jvhEXciter",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: American Detective]"
+  },
+  {
+   "id": "american_motorcycling_1955_01_9n01195501",
+   "ia_identifier": "AmericanMotorcyclingV09n01195501",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: American Motorcycling]"
+  },
+  {
+   "id": "animal_life_1954_05_1n02195405",
+   "ia_identifier": "animal-life-v-01-n-02-1954-05",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "are_you_ready_for_freddy_a_n_undated_eo20240814",
+   "ia_identifier": "are-you-ready-for-freddy-anoes-on-video_20240814",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "capt_billy_s_whiz_bang_1928_05_ttdarwinlg",
+   "ia_identifier": "capt.-billys-whiz-bang-112-1928-05.-fawcett-darwin-lg",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N3",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Capt. Billy's Whiz Bang]"
+  },
+  {
+   "id": "castle_of_frankenstein_undated_razordregs_dedae98948fb",
+   "ia_identifier": "Castle_of_Frankenstein_018_whole_Vol5n2_c2c_ChersUsedRazor-DREGS",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "outside the period",
+   "signals": [
+    "N1",
+    "M10",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Castle of Frankenstein]"
+  },
+  {
+   "id": "castle_of_frankenstein_undated_rholedregs_06883e2846a1",
+   "ia_identifier": "Castle_of_Frankenstein_019_whole_Vol5n3_c2c_CreamHairHole-DREGS",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "outside the period",
+   "signals": [
+    "N1",
+    "M10"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Castle of Frankenstein]"
+  },
+  {
+   "id": "castle_of_frankenstein_undated_rholedregs_ade1bfc951b0",
+   "ia_identifier": "Castle_of_Frankenstein_019_whole_Vol5n3c2cCreamHairHole-DREGS",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "outside the period",
+   "signals": [
+    "N1",
+    "M10",
+    "A3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Castle of Frankenstein]"
+  },
+  {
+   "id": "college_humor_1926_09_winationia",
+   "ia_identifier": "college-humor-v-09n-02-1926-09-darwination-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: College Humor]"
+  },
+  {
+   "id": "college_humor_1930_01_lddarwinia",
+   "ia_identifier": "college-humor-073-1930-01.-collegiate-world-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: College Humor]"
+  },
+  {
+   "id": "college_humor_1939_03_9n03193903",
+   "ia_identifier": "CollegeHumorV39N03193903",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: College Humor]"
+  },
+  {
+   "id": "complete_detective_cases_1939_12_rsdarwinia",
+   "ia_identifier": "complete-detective-cases-v-02n-01-1939-12.-postal-missing-back-covers-darwin-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "single story",
+   "signals": [
+    "N1",
+    "N3",
+    "M11",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
+  },
+  {
+   "id": "complete_detective_cases_1940_11_taldregspi",
+   "ia_identifier": "Complete_Detective_Cases_v02n06_1940_Postal_Dregs_PI",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
+  },
+  {
+   "id": "complete_detective_cases_1941_01_aldarwinia",
+   "ia_identifier": "complete-detective-cases-v-03n-01-1941-01.-postal-darwin-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
+  },
+  {
+   "id": "complete_detective_cases_1947_01_1194701ppi",
+   "ia_identifier": "Complete_Detective_Cases_v09n01_1947-01.PPI_",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
+  },
+  {
+   "id": "coronet_1938_02_tgorgon776",
+   "ia_identifier": "CoronetV03n04193802.DavidASmartGorgon776",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "A2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "dare_1954_06_ictiondmia",
+   "ia_identifier": "dare-v-01n-14-1954-06.-fiction-d-m-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "dracula_sucks_a_film_revue_m_undated_uemagazine",
+   "ia_identifier": "Dracula_Sucks.A_Film_Revue_Magazine",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "M3",
+    "M9",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "dunking_sense_u_s_navy_manua_1943_02_se19430201",
+   "ia_identifier": "DunkingSense19430201",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "M3",
+    "M4",
+    "M9",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "eagle_1955_10_4219551021",
+   "ia_identifier": "Eagle_v06n42_1955-10-21",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "N1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Eagle]"
+  },
+  {
+   "id": "eagle_1955_11_4519551111",
+   "ia_identifier": "Eagle_v06n45_1955-11-11",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "N1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Eagle]"
+  },
+  {
+   "id": "everyday_astrology_1945_04_blications",
+   "ia_identifier": "everyday-astrology-v-40n-03-1947-04-better-publications",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "M4",
+    "S1",
+    "N2",
+    "R1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "everyday_science_and_mechani_1933_12_nics193312",
+   "ia_identifier": "everyday-science-and-mechanics-1933-12",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "everywoman_s_magazine_1945_10_6n10194510",
+   "ia_identifier": "everywomans-magazine-v-06-n-10-1945-10",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Everywoman's Magazine]"
+  },
+  {
+   "id": "everywoman_s_magazine_1946_01_7n01194601",
+   "ia_identifier": "everywomans-magazine-v-07-n-01-1946-01",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Everywoman's Magazine]"
+  },
+  {
+   "id": "everywoman_s_magazine_1946_03_singpp1724",
+   "ia_identifier": "everywomans-magazine-v-07-n-03-1946-03-missing-pp-17-24",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Everywoman's Magazine]"
+  },
+  {
+   "id": "everywoman_s_magazine_1952_09_2n09195209",
+   "ia_identifier": "everywomans-magazine-v-02-n-09-1952-09",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Everywoman's Magazine]"
+  },
+  {
+   "id": "forbidden_worlds_undated_andbcfills",
+   "ia_identifier": "Forbidden_Worlds_031_IFC_IBC_and_BC_fills",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "front_page_detective_1949_12_elldregspi",
+   "ia_identifier": "Front_Page_Detective_v13n08_1949-12.Dell_DREGS_P.I.",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Front Page Detective]"
+  },
+  {
+   "id": "front_page_detective_1955_03_195503dell",
+   "ia_identifier": "Front_Page_Detective_v14n12_1955-03.Dell",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Front Page Detective]"
+  },
+  {
+   "id": "front_page_detective_1955_05_195505dell",
+   "ia_identifier": "Front_Page_Detective_v14n14_1955-05.Dell",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Front Page Detective]"
+  },
+  {
+   "id": "fun_section_1914_06_7nyworlddm",
+   "ia_identifier": "fun-section-1914-06-07-n.-y.-world-d-m",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "gags_1941_03_anglebones",
+   "ia_identifier": "gags-v-01n-01-1941-triangle-bones",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Gags]"
+  },
+  {
+   "id": "gags_1941_09_anglebones",
+   "ia_identifier": "gags-v-01n-04-1941-09-triangle-bones",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Gags]"
+  },
+  {
+   "id": "gags_1941_11_anglebones",
+   "ia_identifier": "gags-v-01n-05-1941-11-triangle-bones",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Gags]"
+  },
+  {
+   "id": "gags_1943_01_anglebones",
+   "ia_identifier": "gags-v-01n-12-1943-01-triangle-bones",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Gags]"
+  },
+  {
+   "id": "human_artifice_and_the_scien_undated_ictionfilm",
+   "ia_identifier": "Human_Artifice_and_the_Science_Fiction_Film",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "M3",
+    "M9",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "This file is a research paper"
+  },
+  {
+   "id": "incredible_science_fiction_undated_iction030r",
+   "ia_identifier": "Incredible_Science_Fiction_030_R",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Incredible Science Fiction]"
+  },
+  {
+   "id": "incredible_science_fiction_undated_iction031r",
+   "ia_identifier": "Incredible_Science_Fiction_031_R",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Incredible Science Fiction]"
+  },
+  {
+   "id": "incredible_science_fiction_undated_iction032r",
+   "ia_identifier": "Incredible_Science_Fiction_032_R",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Incredible Science Fiction]"
+  },
+  {
+   "id": "incredible_science_fiction_undated_iction033r",
+   "ia_identifier": "Incredible_Science_Fiction_033_R",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Incredible Science Fiction]"
+  },
+  {
+   "id": "international_magazine_1910_gazineno03",
+   "ia_identifier": "internationalmagazineno.03",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "jason_s_body_count_friday_th_undated_eo20240814",
+   "ia_identifier": "jasons-body-count-f-13-on-video_20240814",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "jim_jam_jems_1930_03_tsdarwinia",
+   "ia_identifier": "jim-jam-jems-v-19n-01-1930-03.-graphic-arts-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "jim_jam_jems_1932_02_ationmccoy",
+   "ia_identifier": "jim-jam-jems-v-20n-06-1931-02.-graphic-arts-darwination-mc-coy",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "judge_1926_01_darwinlgia",
+   "ia_identifier": "judge-v-090-n-2308-1926-01-23.-leslie-judge-darwin-lg-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N3",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Judge]"
+  },
+  {
+   "id": "laff_1939_12_ntdarwinia",
+   "ia_identifier": "laff-v-01n-01-1939-12.-volitant-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "lulu_1939_12_undarwinia",
+   "ia_identifier": "lulu-v-04n-08-1939-12.-sun-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "man_1950_02_002kenmure",
+   "ia_identifier": "Man_v27n03_1950-02.Kenmure",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Man]"
+  },
+  {
+   "id": "man_1951_10_rethebigtc",
+   "ia_identifier": "Man_v30n05_1951-10.Kenmurethebigtc",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Man]"
+  },
+  {
+   "id": "man_junior_1948_10_10kgmurray",
+   "ia_identifier": "Man_Junior_v17n03_1948-10.K.G._Murray",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Man Junior]"
+  },
+  {
+   "id": "man_junior_1949_11_9n04194911",
+   "ia_identifier": "Man_Junior_v19n04_1949-11",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Man Junior]"
+  },
+  {
+   "id": "man_junior_1955_07_7newseries",
+   "ia_identifier": "Man_Junior_v03n05_K.G._Murray_Jul_1955-07_New_Series",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "A5"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Man Junior]"
+  },
+  {
+   "id": "man_to_man_1952_06_3n05195206",
+   "ia_identifier": "man-to-man-v-03-n-05-1952-06",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Man to Man]"
+  },
+  {
+   "id": "master_detective_1939_03_nowc2cdmia",
+   "ia_identifier": "master-detective-v-20n-01-1939-03.-macfadden-now-c-2c-d-m-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)"
+  },
+  {
+   "id": "master_detective_1947_09_7n01194709",
+   "ia_identifier": "MasterDetectiveV37N01194709",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)"
+  },
+  {
+   "id": "master_detective_1955_08_8tddregspi",
+   "ia_identifier": "Master_Detective_v50n05_1955-08.TDDREGS_P.I.",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)"
+  },
+  {
+   "id": "mechanix_illustrated_1938_06_ated193806",
+   "ia_identifier": "mechanix-illustrated.1938.06",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Mechanix Illustrated]"
+  },
+  {
+   "id": "mechanix_illustrated_1938_07_ated193807",
+   "ia_identifier": "mechanix-illustrated.1938.07",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Mechanix Illustrated]"
+  },
+  {
+   "id": "mechanix_illustrated_1939_09_ated193909",
+   "ia_identifier": "mechanix-illustrated.1939.09",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Mechanix Illustrated]"
+  },
+  {
+   "id": "mechanix_illustrated_1940_02_mi194002",
+   "ia_identifier": "mi.1940.02",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Mechanix Illustrated]"
+  },
+  {
+   "id": "mechanix_illustrated_1940_06_mi194006",
+   "ia_identifier": "mi.194006",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Mechanix Illustrated]"
+  },
+  {
+   "id": "mechanix_illustrated_1942_03_mi194203",
+   "ia_identifier": "mi-1942.03",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Mechanix Illustrated]"
+  },
+  {
+   "id": "metropolitan_1917_03_5n04191703",
+   "ia_identifier": "metropolitan-v-45-n-04-1917-03",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Metropolitan]"
+  },
+  {
+   "id": "motor_boating_1914_07_4n01191407",
+   "ia_identifier": "motor-boating-v-014-n-01-1914-07",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Motor Boating]"
+  },
+  {
+   "id": "motor_boating_1915_07_6n01191507",
+   "ia_identifier": "motor-boating-v-16n-01-1915-07",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Motor Boating]"
+  },
+  {
+   "id": "motor_boating_1926_06_7n06192606",
+   "ia_identifier": "motor-boating-v-37n-06-1926-06",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Motor Boating]"
+  },
+  {
+   "id": "motor_boating_1926_10_8n04192610",
+   "ia_identifier": "motor-boating-v-038-n-04-1926-10",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Motor Boating]"
+  },
+  {
+   "id": "mysterious_adventures_1952_10_0story1952",
+   "ia_identifier": "Mysterious_Adventures_010_Story_1952",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Mysterious Adventures]"
+  },
+  {
+   "id": "official_wrestling_1951_08_195108dvsm",
+   "ia_identifier": "official-wrestling-v-01n-04-1951-08-d-vs-m",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "pacific_leathernecks_1945_08_0319450801",
+   "ia_identifier": "pacific-leathernecks-v-03-n-03-1945-08-01",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Pacific Leathernecks]"
+  },
+  {
+   "id": "pearson_s_1925_02_olycus0152",
+   "ia_identifier": "pearsons-us-v-51n-01-1925-02-google-autolycus-0152",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: Pearson's]"
+  },
+  {
+   "id": "physical_culture_the_persona_1935_04_ture193504",
+   "ia_identifier": "physical_culture_193504",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "M3",
+    "N3",
+    "M4",
+    "M9",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Physical Culture: The Personal Problem Magazine (April]"
+  },
+  {
+   "id": "pictorial_review_1913_03_4n06191303",
+   "ia_identifier": "pictorial-review-v-14-n-06-1913-03",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Pictorial Review]"
+  },
+  {
+   "id": "pictorial_review_1928_07_9n10192807",
+   "ia_identifier": "pictorial-review-v-29-n-10-1928-07",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Pictorial Review]"
+  },
+  {
+   "id": "puck_1909_01_6519090127",
+   "ia_identifier": "PuckV65n166519090127",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "pulpwesterns_list_undated_sternslist",
+   "ia_identifier": "PulpWesterns_list",
+   "class": "not a text",
+   "reason": "not a text: an index, a checklist, a cover gallery or another item without reading text",
+   "kind_by_rule": "single story",
+   "signals": [
+    "M3",
+    "N3",
+    "S1",
+    "S4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "punch_1915_09_ch19150929",
+   "ia_identifier": "Punch_1915-09-29",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Punch]"
+  },
+  {
+   "id": "punch_1915_10_ch19151006",
+   "ia_identifier": "Punch_1915-10-06",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Punch]"
+  },
+  {
+   "id": "punch_1915_10_ch19151027",
+   "ia_identifier": "Punch_1915-10-27",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Punch]"
+  },
+  {
+   "id": "punch_1915_11_ch19151117",
+   "ia_identifier": "Punch_1915-11-17",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Punch]"
+  },
+  {
+   "id": "punch_1915_12_ch19151215",
+   "ia_identifier": "Punch_1915-12-15",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Punch]"
+  },
+  {
+   "id": "punch_1915_12_ch19151222",
+   "ia_identifier": "Punch_1915-12-22",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Punch]"
+  },
+  {
+   "id": "punch_s_almanack_1916_jvhexciter",
+   "ia_identifier": "punchsalmanack1916ukjvhexciter",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "S1",
+    "A2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "real_america_magazine_1935_12_camagazine",
+   "ia_identifier": "1935-real-america-magazine",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "M4",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Real America Magazine]"
+  },
+  {
+   "id": "real_detective_1932_11_193211p916",
+   "ia_identifier": "RealDetectiveV27N01193211P916",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "sensation_1939_11_ationmccoy",
+   "ia_identifier": "sensation-v-01n-01-1939-11-darwination-mc-coy",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Sensation]"
+  },
+  {
+   "id": "sex_knowledge_power_in_the_d_undated_ctivegenre",
+   "ia_identifier": "Sex_Knowledge_Power_in_the_Detective_Genre",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "sir_1942_06_4206dnlgia",
+   "ia_identifier": "sir-v-01n-01-1942-06-dn-lg-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Sir!]"
+  },
+  {
+   "id": "sir_1953_08_0n11195308",
+   "ia_identifier": "sir-v-10-n-11-1953-08",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Sir!]"
+  },
+  {
+   "id": "sixty_seconds_by_jack_karney_1946_04_rptpgs4346",
+   "ia_identifier": "sixty-seconds-by-jack-karney-short-stories-april-10-1946-excerpt-pgs-43-46",
+   "class": "excerpt of a magazine",
+   "reason": "excerpt of a magazine: pages cut out of a magazine issue; a duplicate of the issue when it is in the corpus",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "M4",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "smokehouse_monthly_1935_12_ttdarwinia",
+   "ia_identifier": "smokehouse-monthly-96-1935-12.-fawcett-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N4",
+    "A2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "snap_1940_08_apdarwinia",
+   "ia_identifier": "snap-v-01n-01-1940-08.-snap-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "spot_1940_09_ssdarwinia",
+   "ia_identifier": "spot-v-01n-01-1940-09.-country-press-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "startling_detective_1936_10_ctober1936",
+   "ia_identifier": "startling-detective-october-1936",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "S1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: the editor asks writers \"who have access to official records … on outstanding solved crime cases\"; notes say names are fictitious to protect the innocent (October 1936)"
+  },
+  {
+   "id": "startling_terror_tales_1952_05_immerian32",
+   "ia_identifier": "Startling_Terror_Tales_v01n10_1952-05.Star_c2c.Cimmerian32_",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "swank_1941_08_194108p523",
+   "ia_identifier": "SwankV01N01194108P523",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "M4",
+    "S1",
+    "A2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Swank]"
+  },
+  {
+   "id": "the_american_1932_07_inationdpp",
+   "ia_identifier": "The_American_v114n01_Crowell_Jul_1932_Hi-Res_Darwination-DPP",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The American]"
+  },
+  {
+   "id": "the_american_girl_1951_01_pp13740456",
+   "ia_identifier": "the-american-girl-v-034-n-01-1951-01-missing-pp-137-40-45-6",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "the_body_builder_1936_01_pp13163940",
+   "ia_identifier": "the-body-builder-v-02-n-01-1936-01-pp-13-16-39-40",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: The Body Builder]"
+  },
+  {
+   "id": "the_body_builder_1936_08_1n02193608",
+   "ia_identifier": "the-body-builder-v-01-n-02-1936-08",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: The Body Builder]"
+  },
+  {
+   "id": "the_body_builder_1936_11_vember1936",
+   "ia_identifier": "the-body-builder-november-1936",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: The Body Builder]"
+  },
+  {
+   "id": "the_body_builder_1937_02_pp09121516",
+   "ia_identifier": "the-body-builder-v-02-n-02-1937-02-pp-09-12-15-16",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: The Body Builder]"
+  },
+  {
+   "id": "the_funny_wonder_1901_03_alcomicsuk",
+   "ia_identifier": "The_Funny_Wonder_v1_0099_1901-03-16_partial_comicsuk",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: The Funny Wonder]"
+  },
+  {
+   "id": "the_funny_wonder_1915_08_chedslinky",
+   "ia_identifier": "The_Funny_Wonder_v2_0072_1915-08-07_c2c.bleached_Slinky",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: The Funny Wonder]"
+  },
+  {
+   "id": "the_funny_wonder_1932_03_alcomicsuk",
+   "ia_identifier": "The_Funny_Wonder_v2_0939_1932-03-26_partial_comicsuk",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: The Funny Wonder]"
+  },
+  {
+   "id": "the_national_police_gazette_1907_10_026foxmdia",
+   "ia_identifier": "the-national-police-gazette-v-091n-1576-1907-10-26.-fox-md-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "M3",
+    "M9",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "the_national_police_gazette_1919_10_mcnationia",
+   "ia_identifier": "the-national-police-gazette-v-115n-2200-1919-10-11-mc-nation-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "M3",
+    "M9",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "the_tatler_1919_02_tatler0219",
+   "ia_identifier": "Tatler0219",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1919_04_tatler0419",
+   "ia_identifier": "Tatler0419",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1919_05_lermay1919",
+   "ia_identifier": "TheTatlerMay1919",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1919_06_erjune1919",
+   "ia_identifier": "TheTatlerJune1919",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1919_08_august1919",
+   "ia_identifier": "TatlerAugust1919",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1919_10_tatler1019",
+   "ia_identifier": "Tatler1019",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1919_11_lernov1919",
+   "ia_identifier": "TheTatlerNov.1919",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1920_01_lerjan1920",
+   "ia_identifier": "TatlerJan1920",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1920_06_tatler0620",
+   "ia_identifier": "Tatler0620",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1920_08_leraug1920",
+   "ia_identifier": "TheTatlerAug.1920",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1920_09_ersept1920",
+   "ia_identifier": "TheTatlerSept.1920",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1920_10_leroct1920",
+   "ia_identifier": "TheTatlerOct.1920",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1920_12_lerdec1920",
+   "ia_identifier": "TatlerDec1920",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_01_lerjan1921",
+   "ia_identifier": "TheTatlerJan.1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_03_rmarch1921",
+   "ia_identifier": "TheTatlerMarch1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_04_rapril1921",
+   "ia_identifier": "TheTatlerApril1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_05_lermay1921",
+   "ia_identifier": "TheTatlerMay1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_06_erjune1921",
+   "ia_identifier": "TheTatlerJune1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_07_lerjul1921",
+   "ia_identifier": "TatlerJul1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_08_leraug1921",
+   "ia_identifier": "TatlerAug1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_09_ersept1921",
+   "ia_identifier": "TheTatlerSept.1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_10_leroct1921",
+   "ia_identifier": "TheTatlerOct.1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1921_11_lernov1921",
+   "ia_identifier": "TatlerNov1921",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1922_01_lerjan1922",
+   "ia_identifier": "TheTatlerJan.1922",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1922_02_lerfeb1922",
+   "ia_identifier": "TheTatlerFeb.1922",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1922_03_rmarch1922",
+   "ia_identifier": "TheTatlerMarch1922",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1922_04_rapril1922",
+   "ia_identifier": "TheTatlerApril1922",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1922_05_lermay1922",
+   "ia_identifier": "TatlerMay1922",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_tatler_1922_06_lerjun1922",
+   "ia_identifier": "TatlerJun1922",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "General-Interest Slicks & Society Magazines [by title: The Tatler]"
+  },
+  {
+   "id": "the_wampus_cat_1922_01_ampuscatdm",
+   "ia_identifier": "the-wampus-cat-v-02n-03-1922-01.-wampus-cat-d-m",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "the_wampus_cat_1922_08_cataug1922",
+   "ia_identifier": "WampusCatAug1922",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "the_wampus_cat_1928_04_4shieldsdm",
+   "ia_identifier": "the-wampus-cat-v-03n-10-1928-04.-shields-d-m",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "tnt_1925_01_01darwinia",
+   "ia_identifier": "tnt-v-02n-03-1925-01-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "R1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: TNT]"
+  },
+  {
+   "id": "tom_corbett_space_cadet_1955_09_0319550910",
+   "ia_identifier": "TomCorbettSpaceCadetV02n0319550910",
+   "class": "not a text",
+   "reason": "not a text: an index, a checklist, a cover gallery or another item without reading text",
+   "kind_by_rule": null,
+   "signals": [
+    "N1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "tom_corbett_space_cadet_colo_1952_odyanimaor",
+   "ia_identifier": "TomCorbettColoringBook36pgJodyanimaor",
+   "class": "comic",
+   "reason": "comic: a comic",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "true_crime_detective_1944_06_inationdpp",
+   "ia_identifier": "True_Crime_Detective_1944-06.Picture_Scoop_Darwination-DPP_",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "true_detective_1954_10_1n06195410",
+   "ia_identifier": "true-detective-v-61-n-06-1954-10",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its contents page states its objective \"to publish only 'A fair and true account of the facts'\" (October 1954)"
+  },
+  {
+   "id": "true_mystic_confessions_1937_oodoodregs",
+   "ia_identifier": "True_Mystic_Confessions_v01n01_1937.Country_Pressdamaged_coverHoodoo-DREGS",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: True Mystic Confessions]"
+  },
+  {
+   "id": "true_mystic_science_1939_03_aldarwinia",
+   "ia_identifier": "true-mystic-science-v-01n-04-1939-03.-continental-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "true_mystic_science_1939_07_aldarwinia",
+   "ia_identifier": "true-mystic-science-v-02n-04-1939-07.-continental-darwin-ia",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "true_police_cases_1954_07_rged202312",
+   "ia_identifier": "pdf24_images_merged_202312",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "M4",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: True Police Cases]"
+  },
+  {
+   "id": "true_west_undated_west202604",
+   "ia_identifier": "true-west_202604",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "S1",
+    "N2",
+    "R1"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
+  },
+  {
+   "id": "uncensored_detective_magazin_1946_12_v2n6194612",
+   "ia_identifier": "uncensored-detective-v2-n6-1946-12",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: an editor's note says the names are fictitious \"to save embarrassment to persons innocently involved\" (December 1946)"
+  },
+  {
+   "id": "voice_of_fashion_1897_01s_1897winter",
+   "ia_identifier": "VoiceOfFashionV12N461897Winter",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): not a fiction magazine (a fashion magazine of 1897, inside the period); clicked 'outside' before"
+  },
+  {
+   "id": "voice_of_fashion_1897_10s_451897fall",
+   "ia_identifier": "VoiceOfFashionV11N451897Fall",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): not a fiction magazine (a fashion magazine of 1897, inside the period); clicked 'outside' before"
+  },
+  {
+   "id": "weird_tales_club_card_letter_undated_cardletter",
+   "ia_identifier": "Weird_Tales_Club_Card_Letter",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "ephemera"
+  },
+  {
+   "id": "wings_the_literary_guild_rev_1954_12_view195412",
+   "ia_identifier": "WingsTheLiteraryGuildReview195412",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2b",
+    "N1",
+    "N3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Wings, The Literary Guild Review]"
+  },
+  {
+   "id": "woman_s_physical_development_1901_12_arwindaveh",
+   "ia_identifier": "womans-physical-development-v-03n-03-1901-12.-physical-culture-darwin-dave-h",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Woman's Physical Development]"
+  },
+  {
+   "id": "women_in_crime_1948_06_linkydregs",
+   "ia_identifier": "Women_in_Crime_v03n02_1948.Hanro_Darwin-Slinky-DREGS",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note says a name is fictitious \"to protect the identity of an innocent person\" (June 1948)"
   }
  ],
  "decisions": [
@@ -7803,6 +10219,212 @@
     "not a fiction magazine": 1
    },
    "source": "/review/nonmagazine clicks, applied by scripts/apply_kinds.py"
+  },
+  {
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "added": 176,
+   "by_class": {
+    "not a text": 3,
+    "not a fiction magazine": 138,
+    "outside the period": 5,
+    "comic": 17,
+    "true-story magazine": 12,
+    "excerpt of a magazine": 1
+   },
+   "source": "/review/nonmagazine clicks, applied by scripts/apply_kinds.py"
+  },
+  {
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "returned": 9,
+   "by_class": {
+    "outside the period": 9
+   },
+   "source": "/review/corpus clicks, applied by scripts/apply_kinds.py"
+  }
+ ],
+ "returned": [
+  {
+   "id": "argosy_1891_04_0404covers",
+   "ia_identifier": "argosy-v-011n-19-1891-04-04-covers",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "argosy_1891_04_0425covers",
+   "ia_identifier": "argosy-v-011n-22-1891-04-25-covers",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "argosy_1891_10_6318911017",
+   "ia_identifier": "argosy-v-013n-463-1891-10-17",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "argosy_1891_10_6418911024",
+   "ia_identifier": "argosy-v-013n-464-1891-10-24",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1891 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "argosy_1892_argosy1892",
+   "ia_identifier": "the-argosy-1892",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N3",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1892 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "argosy_1894_05_ocadsibcbc",
+   "ia_identifier": "TheArgosyV18n02189405TocAdsIbcBc",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1894 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "argosy_1894_12_ctocadsibc",
+   "ia_identifier": "TheArgosyV19n03189412IfcTocAdsIbc",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2",
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1894 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "pearson_s_library_1895_04_ishonoured",
+   "ia_identifier": "pearsons-library-07-1895-04-tinsley-lily-dishonoured",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "M4",
+    "S1",
+    "N4",
+    "A3",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1895 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "the_black_cat_1895_no12189609",
+   "ia_identifier": "TheBlackCatV01no12189609",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "book",
+   "signals": [
+    "M2b",
+    "N1",
+    "M4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-10-26",
+   "note": "outside the period: dated 1895 (the corpus is 1896-1959); marked by rule, P52ah 26 October",
+   "returned": "2026-12-02",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
   }
  ]
 }

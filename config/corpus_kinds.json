@@ -5278,7 +5278,15 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-10-26",
    "note": "book, as the note of 26 October 11:05 says (the click said magazine); appended by P52ag"
+  },
+  "the_novel_magazine_volume_2_1906_03_lmagazine1": {
+   "kind": "volume",
+   "ia_identifier": "TheNovelMagazine1",
+   "magazine": "The Novel Magazine (Volume 2",
+   "class_by_rule": "book",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02"
   }
  },
- "written": "2026-11-12T03:00:53"
+ "written": "2026-12-02T19:12:57"
 }

@@ -373,3 +373,21 @@ Dropbox share carries the full context of each.
   October (Earth's Last Citadel 1943, The Human Pets of Mars 1936, Yellow Men of Mars) had kept their line as books
   in config/corpus_kinds.json; the lines are removed: 634 books and volumes are listed, none of them set aside. The
   remaining 413 issues of step 2f wait for the audit of the paratext records (scripts/paratext_audit.py).
+- 2026-12-02 (Sujin) — The kind review of the corpus (/review/corpus, 30 November–2 December; every title with a low
+  share of story words decided) is applied: 176 items are set aside — 138 as not fiction magazines (hobby, health,
+  humour, general, women's, society and men's magazines, film studies; The Tatler 29, Mechanix Illustrated 6, Punch 6,
+  Air Trails 9), 17 comics, 12 as **true-story magazines** (a class of its own, see below), 5 outside the period, 3 not texts, 1 excerpt. They stay on disk and in the approved list; four of them hold slots of the
+  verification sample, which is frozen: the slots stay and are reported as set aside. The Novel Magazine, volume 2, is
+  a bound volume. **The nine issues of 1891–1895 decided back into the corpus on 29 October are taken off the set-aside
+  list now**: on 29 October only the documents were changed. Science and Invention (5 issues) stays in the corpus with
+  the assembly mark. No item is set aside for a fault of the assembly: the listed issues that stay go to the diagnosis
+  (design, section 3.6).
+- 2026-12-02 (Sujin) — **True-story magazines.** A magazine whose stories are true by its own published statement is
+  not part of the fiction corpus and is set aside under a reason of its own, "true-story magazine", so that these stay
+  together and can be studied for reuse on their own; how they are used is decided after the corpus has been shared
+  with Prof. Tenen. "Verified as true" means the magazine's own announced standard. A magazine presented as true and
+  fiction by its nature stays in the corpus (Ghost Stories). Classed now, each on a statement found in its own pages:
+  True Detective (1954), Master Detective (3), Complete Detective Cases (4), Uncensored Detective Magazine, Amazing
+  Detective Cases, Women in Crime, Startling Detective — 12 issues. True Detective Mysteries (28 issues, 1925–1930, the
+  years in which it mixed fiction and fact) stays in the corpus and is to be checked, with the other titles listed in
+  docs/true-story-magazines.md.
