@@ -140,3 +140,42 @@ class Table(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Apply(unittest.TestCase):
+    """The apply step of 2 December 2026: an item comes back; conflicting clicks are held; the plan."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.sp = os.path.join(self.d, "set_aside.json")
+        self.kp = os.path.join(self.d, "kinds.json")
+        json.dump({"issues": [{"id": "argosy_1892", "class": "outside the period", "decided": "2026-10-26"},
+                              {"id": "dup1", "class": "duplicate scan", "decided": "2026-11-04"},
+                              {"id": "same_day", "class": "comic", "decided": "2026-10-29"}], "decisions": []}, open(self.sp, "w"))
+        json.dump({"kinds": {"hbook": {"kind": "book"}}}, open(self.kp, "w"))
+        self.log = [{"ts": "2026-10-29T20:49:36", "id": "argosy_1892", "decision": "magazine", "note": "returned to the corpus"},
+                    {"ts": "2026-10-29T10:00:00", "id": "same_day", "decision": "magazine"},
+                    {"ts": "2026-11-20T10:00:00", "id": "dup1", "decision": "magazine"},
+                    {"ts": "2026-11-30T17:03:20", "id": "sci1", "decision": "not_fiction"}, {"ts": "2026-11-30T17:03:40", "id": "sci1", "decision": "assembly"},
+                    {"ts": "2026-11-30T17:05:00", "id": "tat1", "decision": "not_fiction"}, {"ts": "2026-11-30T17:06:00", "id": "hbook", "decision": "outside"},
+                    {"ts": "2026-11-30T17:07:00", "id": "vol1", "decision": "volume"},
+                    {"ts": "2026-11-30T17:08:00", "id": "sci2", "decision": "not_fiction"}, {"ts": "2026-11-30T17:09:00", "id": "sci2", "decision": "assembly"},
+                    {"ts": "2026-12-01T09:00:00", "id": "sci2", "decision": "magazine"}]
+
+    def test_held_returned_and_plan(self):
+        D = AK.latest(self.log)
+        held = AK.held_conflicts(self.log)
+        self.assertEqual(sorted(held), ["sci1"])                                   # sci2 was settled by a later kind
+        kinds = {i: r["decision"] for i, r in D.items() if r["decision"] in AK.KINDS}
+        reasons = {i: r["decision"] for i, r in D.items() if r["decision"] in AK.REASONS and i not in held}
+        self.assertEqual(AK.returning(kinds, D, path=self.sp), (["argosy_1892"], ["same_day"]))      # never the duplicate scan
+        P = AK.plan(kinds, reasons, {}, D, held, kinds_path=self.kp, set_aside_path=self.sp)
+        self.assertEqual(P["set_aside"], {"hbook": "outside the period", "tat1": "not a fiction magazine"})
+        self.assertEqual((P["returned"], P["kinds_added"], P["kinds_dropped"], P["held"]), (["argosy_1892"], {"vol1": "volume"}, ["hbook"], ["sci1"]))
+        self.assertEqual(len(json.load(open(self.sp))["issues"]), 3)               # a plan changes nothing
+        back = AK.write_returned(P["returned"], D, "Sujin Kang", "2026-12-02", path=self.sp)
+        d = json.load(open(self.sp))
+        self.assertEqual((back, [e["id"] for e in d["issues"]]), (["argosy_1892"], ["dup1", "same_day"]))
+        r = d["returned"][0]
+        self.assertEqual((r["id"], r["class"], r["returned"], r["kind"], r["return_note"]), ("argosy_1892", "outside the period", "2026-12-02", "magazine", "returned to the corpus"))
+        self.assertEqual(d["decisions"][-1]["returned"], 1)
+        self.assertEqual(AK.write_returned(["argosy_1892"], D, "Sujin Kang", "2026-12-02", path=self.sp), [])     # safe to run again

@@ -18,6 +18,21 @@ datasheet); not a fiction magazine -> magazine. "?" stays undecided.
 
 Safe to run again: an item already of that kind or already set aside is skipped; a kind can change (the file holds the
 latest). Refuses an id that is not in the selection.
+
+Since 2 December 2026 (the apply of the corpus review, /review/corpus):
+
+- **An item comes back.** Until now the step only added to the set-aside list: the nine issues of 1891–1895 that Sujin
+  Kang decided back into the corpus on 29 October stayed set aside for five weeks, the log and the documents saying
+  otherwise. An item whose latest click is a kind (magazine, book, volume), set aside under one of the review's own
+  reasons on an earlier day, is taken off the list; its entry moves to "returned" in the same file with the date and
+  the click's note. Items set aside for any other cause (a failed download, a duplicate scan) are never returned here.
+- **Conflicting clicks are held.** On /review/fiction (30 November) ASSEMBLY meant "a fiction magazine, badly assembled:
+  it stays". An item with a reason to leave and a later ASSEMBLY click is neither set aside nor changed, and is listed,
+  until a kind is clicked again.
+- **--plan FILE** writes what a run would change (ids to set aside with their reasons, ids to return, kinds added or
+  changed, ids held) and changes nothing; **--expect FILE** refuses to run unless the change is exactly that file's.
+  The paste applies with --expect, so that what is applied is the list that was confirmed, not what the log says a
+  day later.
 """
 import argparse
 import json
@@ -65,6 +80,81 @@ def latest(rows, legacy=False):
         if r.get("id") and (d in KINDS or d in REASONS or d == "?" or (legacy and d in ("x", "k"))):
             out[r["id"]] = r
     return out
+
+
+def held_conflicts(rows):
+    """id -> the reason line: items with a reason to leave and a later ASSEMBLY click of /review/fiction ("it stays")."""
+    last, out = {}, {}
+    for r in rows:
+        d = r.get("decision")
+        if not r.get("id"):
+            continue
+        if d in KINDS or d in REASONS or d == "?":
+            last[r["id"]] = r
+            out.pop(r["id"], None)
+        elif d == "assembly" and (last.get(r["id"]) or {}).get("decision") in REASONS:
+            out[r["id"]] = last[r["id"]]
+    return out
+
+
+def returning(kinds, D, path=None):
+    """Items to take off the set-aside list: the latest click is a kind, the item is set aside under one of the review's
+    reasons, and the click is of a later day than the setting aside. -> (ids, ids left because the click is not later)."""
+    path = path or os.path.join(ROOT, "config", "corpus_set_aside.json")
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return [], []
+    classes = {v[0] for v in REASONS.values()}
+    back, same = [], []
+    for e in d.get("issues", []):
+        iid = e.get("id")
+        if iid in kinds and e.get("class") in classes:
+            (back if ((D.get(iid) or {}).get("ts") or "")[:10] > (e.get("decided") or "9999") else same).append(iid)
+    return sorted(back), sorted(same)
+
+
+def write_returned(ids, D, decided_by, decided, path=None, dry_run=False):
+    """The entries of `ids` moved from "issues" to "returned" in config/corpus_set_aside.json; nothing is deleted."""
+    path = path or os.path.join(ROOT, "config", "corpus_set_aside.json")
+    if not ids:
+        return []
+    d = json.load(open(path, encoding="utf-8"))
+    want, keep, moved = set(ids), [], []
+    for e in d.get("issues", []):
+        if e.get("id") in want:
+            r = dict(e, returned=decided, returned_by=decided_by, kind=(D.get(e["id"]) or {}).get("decision"))
+            note = (D.get(e["id"]) or {}).get("note")
+            if note:
+                r["return_note"] = note[:500]
+            moved.append(r)
+        else:
+            keep.append(e)
+    if moved and not dry_run:
+        d["issues"] = keep
+        d.setdefault("returned", []).extend(moved)
+        d["written"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        d.setdefault("decisions", []).append({"decided_by": decided_by, "decided": decided, "returned": len(moved),
+                                              "by_class": dict(Counter(e["class"] for e in moved)),
+                                              "source": "/review/corpus clicks, applied by scripts/apply_kinds.py"})
+        tmp = path + ".tmp"
+        json.dump(d, open(tmp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        os.replace(tmp, path)
+    return [e["id"] for e in moved]
+
+
+def plan(kinds, reasons, rows, D, held, kinds_path=None, set_aside_path=None):
+    """What a run would change, as a plain dictionary (sorted, so that two plans can be compared)."""
+    added, changed = write_kinds(kinds, rows, D, "", "", path=kinds_path, dry_run=True)
+    a2, _ = write_set_aside(reasons, rows, D, "", "", path=set_aside_path, dry_run=True)
+    back, same = returning(kinds, D, path=set_aside_path)
+    try:
+        have = json.load(open(kinds_path or os.path.join(ROOT, "config", "corpus_kinds.json"), encoding="utf-8")).get("kinds") or {}
+    except (OSError, ValueError):
+        have = {}
+    return {"set_aside": {e["id"]: e["class"] for e in a2}, "returned": back, "not_returned_same_day": same,
+            "kinds_added": {i: kinds[i] for i in sorted(added)}, "kinds_changed": {i: kinds[i] for i in sorted(changed)},
+            "kinds_dropped": sorted(i for i in reasons if i in have), "held": sorted(held)}
 
 
 def migrate(user="sujin", table_path=TABLE, log_path=LOG, now=None):
@@ -229,6 +319,8 @@ def main():
     ap.add_argument("--no-redraw", action="store_true")
     ap.add_argument("--no-reassemble", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--plan", help="write what a run would change to this file and change nothing")
+    ap.add_argument("--expect", help="run only if the change is exactly this plan file's")
     args = ap.parse_args()
     if args.migrate:
         lines = migrate()
@@ -238,6 +330,29 @@ def main():
     sel_rows = {i["id"]: i for i in corpus_config()["issues"]}
     selection = set(sel_rows)
     kinds, reasons, undecided, rows, D = decide(accept_proposed=args.accept_proposed, selection_rows=sel_rows)
+    held = held_conflicts(read_log(LOG))
+    for i in held:
+        reasons.pop(i, None)
+    if held:
+        print(f"held, conflicting clicks (a reason, then ASSEMBLY): {len(held)}: " + ", ".join(sorted(held)[:8]))
+    P = plan(kinds, reasons, rows, D, held)
+    print(f"the change: set aside {len(P['set_aside'])} {dict(Counter(P['set_aside'].values()))}; returned {len(P['returned'])}; kinds added "
+          f"{len(P['kinds_added'])}, changed {len(P['kinds_changed'])}, dropped {len(P['kinds_dropped'])}; held {len(P['held'])}")
+    if args.plan:
+        json.dump(P, open(args.plan, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+        print(f"plan written to {args.plan}; nothing changed")
+        return
+    if args.expect:
+        E = json.load(open(args.expect, encoding="utf-8"))
+        diff = [k for k in ("set_aside", "returned", "kinds_added", "kinds_changed", "kinds_dropped", "held") if E.get(k) != P[k]]
+        if diff:
+            for k in diff:
+                a, b = E.get(k), P[k]
+                ka, kb = set(a or []), set(b or [])
+                print(f"  {k}: expected {len(ka)}, now {len(kb)}; only expected: {sorted(ka - kb)[:6]}; only now: {sorted(kb - ka)[:6]}"
+                      + ("; same ids, other values" if ka == kb else ""))
+            raise SystemExit("the change is not the one that was confirmed (the clicks changed since the plan); nothing written")
+        print("the change is the confirmed plan")
     print(f"{len(rows)} listed items: kinds {dict(Counter(kinds.values()))}, set aside {dict(Counter(REASONS[r][0] for r in reasons.values()))}, "
           f"undecided {len(undecided)}" + (" (dry run)" if args.dry_run else ""))
     if undecided:
@@ -246,6 +361,9 @@ def main():
     print(f"kinds: {len(added)} added, {len(changed)} changed" + ("" if args.dry_run else "; config/corpus_kinds.json written"))
     a2, skipped = write_set_aside(reasons, rows, D, args.decided_by, args.decided, selection=selection, dry_run=args.dry_run)
     print(f"set aside: {len(a2)} added, {len(skipped)} were already set aside" + ("" if args.dry_run else "; config/corpus_set_aside.json written"))
+    back = write_returned(P["returned"], D, args.decided_by, args.decided, dry_run=args.dry_run)
+    print(f"returned to the corpus: {len(back)}" + (": " + ", ".join(back[:12]) if back else "")
+          + (f"; not returned, clicked the day they were set aside: {', '.join(P['not_returned_same_day'][:6])}" if P["not_returned_same_day"] else ""))
     gone = drop_kinds(list(reasons), dry_run=args.dry_run)
     if gone:
         print(f"kinds: {len(gone)} set-aside item(s) no longer listed as a book or volume: " + ", ".join(gone[:8]))
