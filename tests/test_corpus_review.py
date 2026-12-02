@@ -179,3 +179,15 @@ class Apply(unittest.TestCase):
         self.assertEqual((r["id"], r["class"], r["returned"], r["kind"], r["return_note"]), ("argosy_1892", "outside the period", "2026-12-02", "magazine", "returned to the corpus"))
         self.assertEqual(d["decisions"][-1]["returned"], 1)
         self.assertEqual(AK.write_returned(["argosy_1892"], D, "Sujin Kang", "2026-12-02", path=self.sp), [])     # safe to run again
+
+
+class TrueStory(unittest.TestCase):
+    def test_the_reason_is_its_own_class(self):
+        self.assertEqual(AK.REASONS["true_story"][0], "true-story magazine")
+        self.assertIn("true_story", CRV.REASONS)
+        self.assertIn("true_story", dict((v, l) for v, l, c in CRV.BUTTONS))
+        d = tempfile.mkdtemp()
+        sp = os.path.join(d, "sa.json")
+        a, _ = AK.write_set_aside({"tdm1": "true_story"}, {}, {}, "Sujin Kang", "2026-12-02", path=sp)
+        self.assertEqual(json.load(open(sp))["issues"][0]["class"], "true-story magazine")
+        self.assertEqual(AK.latest([{"id": "tdm1", "decision": "true_story", "ts": "x"}])["tdm1"]["decision"], "true_story")

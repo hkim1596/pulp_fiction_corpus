@@ -55,6 +55,11 @@ REASONS = {"excerpt": ("excerpt of a magazine", "pages cut out of a magazine iss
            "outside": ("outside the period", "a reprint, fanzine or magazine from after the period"),
            # Sujin Kang, 11 November 2026 (Ken, May 1938: a news magazine whose articles the paratext cues misread):
            # a magazine that is not a fiction magazine is set aside under its own reason
+           # Sujin Kang, 2 December 2026: "true" magazines — true crime, confession, true adventure, stories presented as
+           # fact — are not part of the pulp-fiction corpus (True Detective Mysteries: "실화이므로 코퍼스 제외") and are kept
+           # apart from the other set-aside items, as a group that may be studied for reuse on its own later
+           "true_story": ("true-story magazine", "a magazine of stories presented as true (true crime, confession, true adventure): outside the "
+                                                 "fiction corpus, kept as a group for separate study"),
            "not_fiction": ("not a fiction magazine", "a magazine that is not a fiction magazine (news, politics, general interest without fiction)")}
 PROPOSED = {"book": "book", "dime novel": "book", "index or portfolio": "not_text", "comic": "comic", "outside the period": "outside",
             "not a fiction magazine": "magazine", "single story": "excerpt"}      # single story: Sujin, 21 Oct — the suggestions stand

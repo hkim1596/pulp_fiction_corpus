@@ -39,10 +39,10 @@ from collections import Counter, defaultdict
 _G = {}
 _CACHE = {}
 KINDS = {"magazine": "fiction magazine", "book": "book", "volume": "bound volume"}
-REASONS = {"not_fiction": "not a fiction magazine", "comic": "comic", "outside": "outside the period", "not_text": "not a text",
+REASONS = {"not_fiction": "not a fiction magazine", "true_story": "true-story magazine", "comic": "comic", "outside": "outside the period", "not_text": "not a text",
            "excerpt": "excerpt of a magazine", "not_english": "not English"}
 DECISIONS = {**KINDS, **REASONS, "?": "not sure"}
-BUTTONS = (("magazine", "FICTION MAGAZINE", "m"), ("not_fiction", "NOT FICTION", "o"), ("comic", "COMIC", "o"), ("outside", "OUTSIDE", "o"),
+BUTTONS = (("magazine", "FICTION MAGAZINE", "m"), ("not_fiction", "NOT FICTION", "o"), ("true_story", "TRUE-STORY MAGAZINE", "o"), ("comic", "COMIC", "o"), ("outside", "OUTSIDE", "o"),
            ("not_text", "NOT A TEXT", "o"), ("excerpt", "EXCERPT", "o"), ("not_english", "NOT ENGLISH", "o"), ("book", "BOOK", "k"),
            ("volume", "VOLUME", "k"), ("?", "?", ""))
 READINGS = (("story", "STORY"), ("true_story", "TRUE STORY"), ("article", "ARTICLE"), ("department", "DEPARTMENT"), ("unclear", "CANNOT TELL"))
@@ -259,7 +259,8 @@ CSS = """
 HOWTO = (
     "This page holds what is still to be decided about the corpus before it is frozen, in four steps. "
     "<b>1 Kind.</b> The titles listed have few of their words in story records. Say what each is: FICTION MAGAZINE keeps the issues; "
-    "NOT FICTION, COMIC, OUTSIDE (the period), NOT A TEXT, EXCERPT, NOT ENGLISH set them aside under that reason; BOOK and VOLUME keep them, "
+    "NOT FICTION, TRUE-STORY MAGAZINE (true crime, confession, true adventure: stories presented as fact — set aside from the fiction corpus "
+    "and kept as a group of their own), COMIC, OUTSIDE (the period), NOT A TEXT, EXCERPT, NOT ENGLISH set them aside under that reason; BOOK and VOLUME keep them, "
     "labelled; ? when unsure. Open a title to see its issues and decide for the title or for single issues. "
     "<b>The assembly mark is a second, separate answer</b>: an issue can be a fiction magazine and badly assembled — press “stories read as "
     "features” for it; it stays in the corpus and goes to step 2. No issue leaves the corpus for a fault of the assembly. "

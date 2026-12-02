@@ -35,7 +35,7 @@ _G = {}
 _CACHE = {"table": (None, None), "log": (None, None)}
 DECISIONS = {"magazine": "fiction magazine", "not_fiction": "not a fiction magazine", "comic": "comic", "outside": "outside the period",
              "not_text": "not a text", "assembly": "assembly: stories read as features", "?": "not sure"}
-OTHER = {"book": "book", "volume": "bound volume", "excerpt": "excerpt of a magazine", "not_english": "not English"}   # decided on the other page
+OTHER = {"true_story": "true-story magazine", "book": "book", "volume": "bound volume", "excerpt": "excerpt of a magazine", "not_english": "not English"}   # decided on the other page
 BUTTONS = (("magazine", "FICTION MAGAZINE", "m"), ("not_fiction", "NOT FICTION", "o"), ("comic", "COMIC", "o"), ("outside", "OUTSIDE", "o"),
            ("not_text", "NOT A TEXT", "o"), ("assembly", "ASSEMBLY", "a"), ("?", "?", ""))
 SUGGESTIONS = ("not fiction?", "mixed", "assembly")
