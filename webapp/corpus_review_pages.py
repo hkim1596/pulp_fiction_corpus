@@ -321,7 +321,8 @@ def population(T, K, SA):
 
 def pending(T, K, SA):
     """What a run of the apply step would change: (to set aside: id -> reason, back into the corpus: ids)."""
-    out = {i: d["decision"] for i, d in K.items() if d["decision"] in REASONS and i not in SA}
+    sel = set(T.get("selection") or [])                          # an id that is not in the corpus at all has nothing to apply
+    out = {i: d["decision"] for i, d in K.items() if d["decision"] in REASONS and i not in SA and (not sel or i in sel)}
     back = [i for i, d in K.items() if d["decision"] in KINDS and not d.get("implied") and i in SA
             and (SA[i].get("class") in REASONS.values())]
     return out, back
@@ -518,9 +519,33 @@ def _assembly_queue(T, K, F, R, pop, sample, qs, can, head, render):
 
     def vl(label, v):
         return f"<b>{_esc(label)}</b>" if v == view else f"<a href='/review/corpus?queue=assembly&view={v}'>{_esc(label)}</a>"
-    nav = "<p class='fine'>Show: " + " · ".join((vl("the reading sample, unread", "sample"), vl("the reading sample, all", "sample_all"), vl("the issues", "issues"))) + "</p>"
+    V = T.get("validation") or {}
+    summary += _validation_summary(T, V, R)
+    nav = "<p class='fine'>Show: " + " · ".join((vl("the reading sample, unread", "sample"), vl("the reading sample, all", "sample_all"), vl("the issues", "issues"))
+                                                 + ((vl("the check of the remedy, unread", "check"), vl("the check, all", "check_all")) if V else ())) + "</p>"
     rows = []
-    if view in ("sample", "sample_all"):
+    if view in ("check", "check_all"):
+        tbl = ""
+        for key, label in (("listed", "From the listed issues (not in the reading sample)"), ("elsewhere", "From the rest of the corpus")):
+            part = []
+            for it in V.get(key, []):
+                f = it["feature"]
+                rd = R.get((it["id"], f["aid"]))
+                if view == "check" and rd:
+                    continue
+                btn = ("<form method='POST' action='/review/corpus' class='d'>" + _hid(action="reading", id=it["id"], record=f["aid"], back=back)
+                       + "".join(f"<button class='{'on' if rd and rd['reading'] == v else ''}' name='reading' value='{v}'>{l}</button>" for v, l in READINGS)
+                       + f"<input class='n' name='note' placeholder='note' value='{html.escape((rd or {}).get('note') or '', quote=True)}'></form>") if can else ""
+                part.append(f"<tr class='{'dstay' if rd else ''}'><td>{_esc(it['magazine'] or '')}<br><span class='fine'><a href='/issue/{_esc(it['id'])}'>{_esc(it['id'])}</a><br>"
+                            f"{it['year'] or 'undated'} · rules {_esc(it['backend'])} · story {it['story_share']:.0%} · {it['stories']} stories</span></td>"
+                            f"<td><a href='/article/{_esc(f['aid'])}'><b>{_esc(f['title'] or '(untitled)')}</b></a>" + (f"<br><span class='fine'>{_esc(f['author'])}</span>" if f.get("author") else "")
+                            + f"<br><span class='fine'>{f['words']:,} words · p.{f['page'] or '?'} · narrative {f['narrative']:.0f}" + (" · in the contents" if f["in_contents"] else " · not in the contents") + "</span></td>"
+                            f"<td class='txt'>{_esc(f.get('head') or '')} …<br><span class='mid'>… {_esc(f.get('mid') or '')} …</span></td>"
+                            f"<td>{btn}" + (f"<span class='fine'>{_esc(names.get(rd['reading'], rd['reading']).lower())} — {_esc(_G['display_name'](rd.get('user')))} {_esc(rd['ts'][5:16].replace('T', ' '))}</span>" if rd else "") + "</td></tr>")
+            rows += part
+            tbl += (f"<h3>{_esc(label)}: {len(part)} shown</h3>" + ("<div style='overflow-x:auto'><table><tr><th>issue</th><th>the feature the rule would make a story</th>"
+                    "<th>its text: the beginning … the middle</th><th>what is it?</th></tr>" + "".join(part) + "</table></div>" if part else "<p class='fine'>None in this view.</p>"))
+    elif view in ("sample", "sample_all"):
         for r, f in sorted(sample, key=lambda x: (x[0]["title"], x[0]["id"], -x[1]["words"])):
             rd = R.get((r["id"], f.get("aid")))
             if view == "sample" and rd:
@@ -552,6 +577,33 @@ def _assembly_queue(T, K, F, R, pop, sample, qs, can, head, render):
     if not rows:
         body.append("<div class='empty'>" + ("Every feature of the sample is read." if view == "sample" and sample else "Nothing in this view.") + "</div>")
     return _render(render, body)
+
+
+def validation_counts(V, R):
+    """key -> (read, stories, true stories, others, in the sample) for the two samples of the check."""
+    out = {}
+    for key in ("listed", "elsewhere"):
+        rds = [R[(it["id"], it["feature"]["aid"])]["reading"] for it in V.get(key, []) if (it["id"], it["feature"]["aid"]) in R]
+        out[key] = (len(rds), rds.count("story"), rds.count("true_story"), len(rds) - rds.count("story") - rds.count("true_story"), len(V.get(key, [])))
+    return out
+
+
+def _validation_summary(T, V, R):
+    if not V:
+        return ""
+    rule = T.get("retype_rule") or {}
+    c = validation_counts(V, R)
+
+    def one(key, label):
+        n, st, tr, ot, tot = c[key]
+        k = rule.get(key) or {}
+        return (f"<br>{label}: the rule would retype {k.get('records', 0):,} records ({k.get('words', 0):,} words, {k.get('issues', 0):,} issues); "
+                f"{n} of {tot} of its sample read" + (f" — <b>{st} stories ({st / n:.0%})</b>, {tr} true stories, {ot} others" if n else "") + ".")
+    return ("<div class='box'><b>The check of a remedy</b> (nothing is retyped by reading). The rule under check: a feature of "
+            f"{rule.get('words', 5000):,} words or more whose text reads as narrative (score {rule.get('line', '?')} or more), not a department by flag or by its title, "
+            "is a story. On the reading sample it took 76 features, 73 of them stories — but the rule was read off that sample, so it is checked on features "
+            f"nobody has read (seed {V.get('seed', '?')}). The bar set before reading: nine in ten must be stories, in each of the two samples, for the rule to be applied there."
+            + one("listed", "Listed issues") + one("elsewhere", "The rest of the corpus") + "</div>")
 
 
 def _apply_queue(T, K, SA, to_out, to_back, fam, head, render):

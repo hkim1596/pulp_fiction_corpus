@@ -120,6 +120,29 @@ class Page(unittest.TestCase):
             self.assertIn(s, p3)
         self.assertIn("2026-11-11", CRV.review_page({"queue": ["applied"]}, "sujin"))
 
+    def test_the_check_of_the_remedy(self):
+        T = json.load(open(CRV.table_path()))
+        feat = lambda aid: {"aid": aid, "title": "The Long Road", "author": "", "words": 9000, "narrative": 9.0, "in_contents": False, "page": 5, "head": "He rode in", "mid": "she said"}
+        T["validation"] = {"seed": 20261203, "listed": [{"id": "sf1", "magazine": "Science Stories", "year": 1930, "backend": "2.15", "story_share": .05, "stories": 0, "feature": feat("sf1_a009")}],
+                           "elsewhere": [{"id": "wt1", "magazine": "Weird Tales", "year": 1930, "backend": "2.15", "story_share": .8, "stories": 9, "feature": feat("wt1_a003")},
+                                         {"id": "wt2", "magazine": "Weird Tales", "year": 1931, "backend": "2.6", "story_share": .8, "stories": 9, "feature": feat("wt2_a004")}]}
+        T["retype_rule"] = {"words": 5000, "line": 6.0, "listed": {"records": 383, "words": 8500000, "issues": 202}, "elsewhere": {"records": 1200, "words": 20000000, "issues": 900}}
+        T["selection"] = ["mb1", "mb2", "sf1", "sn1", "ar1", "ar2", "td1", "old1"]              # rd1 is not in the corpus
+        json.dump(T, open(CRV.table_path(), "w"))
+        CRV._CACHE.clear()
+        a = CRV.review_page({"queue": ["assembly"], "view": ["check"]}, "sujin")
+        for s in ("The check of a remedy", "would retype 383 records", "From the rest of the corpus: 2 shown", "/article/wt1_a003", "nine in ten"):
+            self.assertIn(s, a)
+        CRV.handle_post("sujin", self.form(action="reading", id="wt1", record="wt1_a003", reading="story"))
+        CRV.handle_post("sujin", self.form(action="reading", id="wt2", record="wt2_a004", reading="article"))
+        c = CRV.validation_counts(CRV.table()["validation"], CRV.readings())
+        self.assertEqual((c["listed"], c["elsewhere"]), ((0, 0, 0, 0, 1), (2, 1, 0, 1, 2)))
+        a = CRV.review_page({"queue": ["assembly"], "view": ["check"]}, "sujin")
+        self.assertIn("1 stories (50%)", a)
+        self.assertIn("From the rest of the corpus: 0 shown", a)
+        out, _ = CRV.pending(CRV.table(), CRV.kinds(), CRV.set_aside()[0])
+        self.assertEqual(sorted(out), ["mb1", "mb2"])                                           # the click on rd1 has nothing to apply
+
     def test_cause(self):
         self.assertEqual(CRV.cause(issue("x", "X", 0, 0, toc=None, entries=0, fwords=1000)), "no contents page found")
         self.assertEqual(CRV.cause(issue("x", "X", 0, 0, entries=0, fwords=1000)), "contents page found, no entries read")
@@ -128,7 +151,7 @@ class Page(unittest.TestCase):
 
     def test_wired_into_the_site(self):
         src = (ROOT / "webapp" / "app.py").read_text(encoding="utf-8")
-        for s in ('APP_VERSION = "0.31.0"', "CRV.review_page(qs, self.user, render=self._page)", "CRV.handle_post(self.user, get)", "CRV.bind(globals())"):
+        for s in ('APP_VERSION = "0.32.0"', "CRV.review_page(qs, self.user, render=self._page)", "CRV.handle_post(self.user, get)", "CRV.bind(globals())"):
             self.assertIn(s, src)
         self.assertNotIn('"Not a magazine?"', src)
 

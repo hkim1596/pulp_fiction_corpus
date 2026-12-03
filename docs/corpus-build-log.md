@@ -2258,3 +2258,53 @@ Run on a copy of the day's log and table before the patch went out, step 3 showe
 Standing of the review at 17:30: 58 whole titles (124 issues) without a kind; 408 listed issues stay in the corpus
 (43 marked); 88 items would be set aside by an apply (not a fiction magazine 68 — five of them the Science and
 Invention conflict —, comic 12, outside the period 6, not a text 2), none in the verification sample.
+
+### 2026-12-02 — the kind review applied: 176 items set aside, the nine issues of 1891–1895 back in the corpus; true-story magazines a class of their own
+
+Sujin Kang decided the kind of every title listed on /review/corpus (30 November–2 December) and, on 2 December in the
+session: Science and Invention stays; Voice of Fashion is not a fiction magazine; magazines true by their own published
+statement are set aside as "true-story magazine", apart from the rest, to be studied on their own perhaps — how is
+decided after the corpus has been shared with Prof. Tenen; a magazine true by packaging only stays (Ghost Stories);
+True Detective Mysteries (28 issues, 1925–1930) stays and is to be checked (docs/true-story-magazines.md). Patches
+0060–0062; P52co stopped at its check, P52cq applied (config 96d3881):
+
+- **176 items set aside**: not a fiction magazine 138, comic 17, true-story magazine 12 (True Detective 1954, Master
+  Detective 3, Complete Detective Cases 4, Uncensored Detective Magazine, Amazing Detective Cases, Women in Crime,
+  Startling Detective), outside the period 5, not a text 3, excerpt of a magazine 1. All stay on disk and in the
+  approved list. Four hold slots of the frozen verification sample (#10, #27, #58, #91): the slots stay.
+- **Nine issues returned**: Argosy 1891 ×4, 1892, 1894 ×2, Pearson's Library 1895, The Black Cat 1895 — decided on
+  29 October, never taken off the list until now (scripts/apply_kinds.py could only add; it now returns an item whose
+  latest click keeps it). All nine passed the continuity guard and stand at rules 2.15 (pilot_export/apply-2026-12-02/).
+- One bound volume (The Novel Magazine, volume 2).
+- **The corpus: 5,930 magazine issues, 635 books and volumes, 875 items set aside.** Cross-issue pass, explorer and the
+  review's table rebuilt (site records 357,713 → 347,003).
+
+Correction to the entry of 30 November, point 2: the four "outside the period" marks of 26 October (Castle of
+Frankenstein ×3, The House of Hammer) are of ids that are not in the selection; there was nothing to apply. The
+apply's check caught it: the list confirmed in the session had 180 items, the server's plan 176, and nothing was
+changed until the list was corrected. The page's step 3 now leaves such ids out (site v0.32.0).
+
+### 2026-12-03 — fiction magazines whose stories were read as features: the sample read, the causes, a remedy put to the check
+
+Design section 3.6, steps 3 to 5. Sujin Kang read sample A, 200 long features (800 words or more) of the 322 listed
+issues that stay in the corpus (2–3 December; data/review/feature_reading.jsonl; a copy in pilot_export/p52_takeover/
+assembly-diagnosis-2026-12-03/): **story 106 (53%)**, article 43, department 41, true story 6, cannot tell 4. By
+words the stories are 2,010,129 of 2,269,296 (89%); all 37 records of 20,000 words or more are stories — lead novels,
+and whole issues held in one record. 75 of the 106 are in issues at rules 2.15, 31 in issues held at 2.6–2.8. 198 of
+the 200 carry no "typed …" flag: they are features by default, the piece having opened without a head the rules know
+as a story's (the author's name, an advertisement's line or a number taken for the title; a chapter as a record of its
+own; an issue in one record — Sujin's notes). Causes by the saved figures, per story read: contents page with story
+entries 70, no entry typed story 18, one record holds most of the issue 16, no entries read 2.
+
+The narrative screen (line 6.0): above it 132 features, 105 stories (80%); below it 68, one story. A remedy the
+sample supports: **a feature of 5,000 words or more that reads as narrative, not a department by flag or title, is a
+story** — on sample A 76 taken, 73 stories (96%), 2 true stories, 1 article; 69% of the stories and 95% of their
+words. It would retype 383 records (8.5 million words) in 202 of the listed issues; it changes a type and no text or
+id, so the continuity guard is not involved.
+
+Not applied. The figures are from the sample the rule was read off, and no sample was ever drawn outside the listed
+issues. Step 6 (site v0.32.0, patch 0063): two samples of 100 features the rule would retype, seed 20261203, read on
+/review/corpus — from the listed issues (sample A left out) and from the rest of the corpus. The bar, set before
+reading: nine in ten stories in a sample for the rule to be applied there. Known and outside this remedy: a record
+that holds a whole issue or several stories becomes one "story" of 50–90 thousand words when retyped; such records
+need splitting or a flag that keeps them out of the reuse run.

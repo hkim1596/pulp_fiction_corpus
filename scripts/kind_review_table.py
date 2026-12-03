@@ -31,6 +31,16 @@ the reading sample, the head and the middle of its text. (3) Two seeded samples 
 listed issues (seed 20261130): A, the development sample, read on /review/corpus; B, kept unread for the check of a
 remedy (design, section 3.6, steps 3 and 6) — B's text is not written into the table.
 
+Since site v0.32.0 (3 December 2026) the table also carries **the check of a remedy** (design, section 3.6, step 6).
+Sujin Kang read sample A (200 long features of the listed issues): 106 are stories, and by words 89% — what is
+mistyped is the long pieces. The remedy the sample supports is the rule of retype_candidate() below: a feature of
+5,000 words or more whose text reads as narrative, not a department by flag or by its title, is a story (on sample A:
+76 taken, 73 stories, 2 true stories, 1 article). That figure is from the sample the rule was read off, so the table
+draws **two validation samples of what the rule would retype, from features nobody has read** (seed 20261203, 100
+each): "listed" — the listed issues, sample A left out — and "elsewhere" — every other magazine issue of the corpus,
+where no sample was ever drawn. They are read on /review/corpus; nothing is retyped by this script. The table also
+lists the ids of the whole selection, so that the page does not count clicks on items that are not in the corpus.
+
 Written to data/corpus/p52-2026-10-16/kind_review.json. Read-only for everything else.
 
     python3 scripts/kind_review_table.py [--workers 12]
@@ -57,6 +67,14 @@ NARRATIVE = 12.0          # narrative_score per hundred words: the line of the f
 SAMPLE_SEED = 20261130
 SAMPLE_N = 200            # features in each of the samples A and B
 KEEP_FEATURES = 12
+RETYPE_WORDS = 5000       # the remedy under check: a narrative feature of this length or more is a story
+VALIDATION_SEED = 20261203
+VALIDATION_N = 100
+# a title that names a department: such a piece stays a feature whatever its text reads like
+DEPARTMENT_TITLE_RE = re.compile(
+    r"\b(editorial|editor'?s?|department|letters?|readers?|camp-?fire|discussions?|meet the authors?|contents|quiz|puzzles?|"
+    r"questions?|answers|column|club|corner|mail ?bag|forecast|coming|next (?:issue|month)|vizigraph|ether vibrates|"
+    r"thrills in science|interesting people|numerology|hodge podge)\b", re.I)
 
 
 def narrative_per100(text):
@@ -156,6 +174,53 @@ def finalize(rows, line):
     return rows
 
 
+def retype_candidate(f, line, words=RETYPE_WORDS):
+    """The remedy under check: is this long feature a story by the rule? (Nothing is retyped here.)"""
+    return (f["words"] >= words and f["narrative"] >= line and not f.get("department")
+            and not DEPARTMENT_TITLE_RE.search(f.get("title") or ""))
+
+
+def validation(rows, titles, line, n=VALIDATION_N, seed=VALIDATION_SEED):
+    """Two samples of what the rule would retype, with the text to read: from the listed issues (sample A left out) and
+    from the other issues. Call it before draw_samples() takes the text out of the features. -> (doc, counts)"""
+    listed = {r["id"] for t in titles for r in t["rows"]}
+
+    def cands(where):
+        out = []
+        for r in rows:
+            if (r["id"] in listed) != where:
+                continue
+            for f in r.get("features", []):
+                if f.get("aid") and retype_candidate(f, line):
+                    out.append((hashlib.sha1(f"{seed}|{r['id']}|{f['aid']}".encode()).hexdigest(), r, f))
+        return sorted(out, key=lambda x: (x[0], x[1]["id"]))
+
+    def item(r, f):
+        return {"id": r["id"], "magazine": r["magazine"], "year": r["year"], "backend": r["backend"], "story_share": r["story_share"],
+                "stories": r["stories"], "feature": {k: f.get(k) for k in ("aid", "title", "author", "words", "narrative", "in_contents", "page", "head", "mid")}}
+    a, b = cands(True), cands(False)
+    texts = {(r["id"], f["aid"]): (f.get("head"), f.get("mid")) for _, r, f in a}
+    counts = {"words": RETYPE_WORDS, "line": line,
+              "listed": {"records": len(a), "words": sum(f["words"] for _, _, f in a), "issues": len({r["id"] for _, r, _ in a})},
+              "elsewhere": {"records": len(b), "words": sum(f["words"] for _, _, f in b), "issues": len({r["id"] for _, r, _ in b})}}
+    return {"seed": seed, "listed_pool": [(r, f) for _, r, f in a], "elsewhere": [item(r, f) for _, r, f in b[:n]], "_item": item, "n": n,
+            "_texts": texts}, counts
+
+
+def finish_validation(V):
+    """After draw_samples(): the listed sample is the first n candidates that are not in sample A."""
+    item, n, texts = V.pop("_item"), V.pop("n"), V.pop("_texts")
+    out = []
+    for r, f in V.pop("listed_pool"):
+        if f.get("sample") == "A":
+            continue
+        it = item(r, f)
+        it["feature"]["head"], it["feature"]["mid"] = texts[(r["id"], f["aid"])]
+        out.append(it)
+    V["listed"] = out[:n]
+    return V
+
+
 def draw_samples(titles, n=SAMPLE_N, seed=SAMPLE_SEED):
     """Two seeded samples of the kept long features of the listed issues: A to be read, B kept unread (its text is
     taken out of the table). The order is a hash of seed, issue and record, so a table written again draws the same."""
@@ -236,19 +301,23 @@ def main():
     line, deciles = calibrate(rows)
     finalize(rows, line)
     titles = build(rows)
+    V, retype = validation(rows, titles, line)
     sample = draw_samples(titles)
+    finish_validation(V)
     doc = {"written": time.strftime("%Y-%m-%dT%H:%M:%S"), "script": "scripts/kind_review_table.py",
            "magazine_issues": len(rows), "titles_all": len({r["magazine"] or r["id"] for r in rows}),
            "titles_listed": len(titles), "issues_listed": sum(len(t["rows"]) for t in titles),
            "by_suggestion": dict(Counter(t["suggestion"] for t in titles if t["show"] == "title")),
            "issues_under_0.35": sum(1 for r in rows if r["story_share"] < 0.35),
            "narrative_feature_words": sum(int(r["words"] * r["narrative_feature_share"]) for r in rows),
-           "long_feature": LONG_FEATURE, "narrative_threshold": line, "story_score_deciles": deciles, "sample": sample, "titles": titles}
+           "long_feature": LONG_FEATURE, "narrative_threshold": line, "story_score_deciles": deciles, "sample": sample,
+           "retype_rule": retype, "validation": V, "selection": sorted(i["id"] for i in corpus_config().get("issues", [])), "titles": titles}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     tmp = a.out + ".tmp"
     json.dump(doc, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
     os.replace(tmp, a.out)
-    print(json.dumps({k: v for k, v in doc.items() if k != "titles"}))
+    print(json.dumps({k: v for k, v in doc.items() if k not in ("titles", "validation", "selection")}))
+    print(f"validation samples: listed {len(V['listed'])}, elsewhere {len(V['elsewhere'])} (seed {V['seed']})")
     print(f"written {os.path.relpath(a.out, ROOT)}")
 
 
@@ -286,6 +355,21 @@ def selftest():
         assert s1 == {"seed": SAMPLE_SEED, "A": 1, "B": 1, "features": 2} and sorted(f["sample"] for f in fa) == ["A", "B"]
         assert [("head" in f) for f in fa if f["sample"] == "B"] == [False] and [("head" in f) for f in fa if f["sample"] == "A"] == [True]
         assert narrative_per100(story * 3) >= NARRATIVE                               # eight windows over a long text
+        long_story = story * 8                                                       # some 9,000 words
+        put("sf2", [{"article_id": "sf2_a001", "type": "feature", "title": "The Long Road", "text": long_story, "pages": [5]},
+                    {"article_id": "sf2_a002", "type": "feature", "title": "The Reader Speaks", "text": long_story, "pages": [90]}])
+        put("pulp2", [{"type": "story", "title": "A", "text": long_story * 3}, {"article_id": "pulp2_a002", "type": "feature", "title": "Men of the Sea", "text": long_story, "pages": [70]},
+                      {"article_id": "pulp2_a003", "type": "feature", "title": "Propellers", "text": article * 6, "pages": [80]}])
+        rows += [finalize([read_issue((i, m, 1930, d))], NARRATIVE)[0] for i, m in (("sf2", "Science Stories"), ("pulp2", "Argosy"))]
+        f = rows[3]["features"]
+        assert [retype_candidate(x, NARRATIVE) for x in f] == [True, False] and not retype_candidate(rows[0]["features"][0], NARRATIVE)   # a department title; too short
+        titles = build(rows)
+        V, counts = validation(rows, titles, NARRATIVE, n=5)
+        draw_samples(titles, n=0)
+        finish_validation(V)
+        assert [x["feature"]["aid"] for x in V["listed"]] == ["sf2_a001"] and V["listed"][0]["feature"]["head"].startswith("He rode"), V["listed"]
+        assert [x["feature"]["aid"] for x in V["elsewhere"]] == ["pulp2_a002"] and V["elsewhere"][0]["magazine"] == "Argosy"       # Argosy is not listed
+        assert counts["listed"]["records"] == 1 and counts["elsewhere"]["records"] == 1 and "_item" not in V
     print("selftest ok")
     return True
 
