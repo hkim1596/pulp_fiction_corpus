@@ -1276,7 +1276,16 @@ def issue_frag_map(iid, doc):
 
 # ---------------- html helpers ----------------
 
+CENTER_BAR = '<div class="dhec-bar"><div><a href="https://www.digihumeng.org/">Digital Humanities Engineering Center ↗</a></div></div>'
+
 CSS = """
+.dhec-bar{background:#852c32;color:#fff}
+.dhec-bar>div{max-width:1200px;margin:0 auto;padding:0 20px}
+.dhec-bar a,.dhec-bar a:visited,.dhec-bar a:hover{display:inline-flex;align-items:center;min-height:36px;color:#fff;text-decoration:none;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.dhec-bar a:hover,.dhec-bar a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.dhec-bar a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:600px){.dhec-bar a,.dhec-bar a:visited,.dhec-bar a:hover{font-size:13px}}
+@media print{.dhec-bar{display:none}}
 :root{color-scheme:light;
   --page:#f7f7f4;--surface:#fdfdfc;--surface2:#f1f1ec;--ink:#101010;--ink2:#4e4d49;--muted:#8a8880;
   --grid:#e2e1da;--grid2:#cfcec6;--accent:#4a3aa7;--accent2:#2a78d6;--warn:#eb6834;--green:#1baf7a;--green2:#178f64;
@@ -1297,7 +1306,6 @@ a{color:var(--accent2)}
 .sitemark .sub a{color:var(--ink);text-decoration:none;font-weight:600}
 .sitemark .home{margin-left:auto;color:var(--ink2);text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid var(--border);border-radius:99px;padding:3px 11px;white-space:nowrap}
 .sitemark .home:hover{background:var(--surface);color:var(--ink);border-color:var(--accent)}
-.sitemark .home+.home{margin-left:0}
 nav.top{display:flex;gap:2px;flex-wrap:wrap;align-items:center;margin:14px 0 0;padding:4px 0 6px}
 nav.top+nav.top{margin-top:0;border-bottom:1px solid var(--grid);padding-bottom:10px;margin-bottom:8px}
 nav.top .navgrp{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-right:6px;min-width:64px}
@@ -1523,8 +1531,8 @@ def _corpus_reuse_exists():
 
 
 def page(title, body, member=True, path="/", admin=False, user_name="", flash=""):
-    """The page frame: the sitemark (a tag pill, the site's name, the centre's
-    link), two nav rows (Explore, Workroom) with the current page marked, the
+    """The page frame: the sitemark (a tag pill, the site's name, the People link),
+    two nav rows (Explore, Workroom) with the current page marked, the
     body, the feedback box, the footer. Design of 2026-09-05, after the
     centre's causal-inference site."""
     def row(label, links):
@@ -1547,10 +1555,10 @@ def page(title, body, member=True, path="/", admin=False, user_name="", flash=""
     return f"""<!doctype html><html><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>{esc(title)} · Pulp Fiction Corpus</title><style>{CSS}</style></head>
-<body><div class='wrap'>
+<body>{CENTER_BAR}<div class='wrap'>
 <div class='sitemark'><a class='tag' href='/'>PULP MAGAZINES · 1890–1955</a>
 <span class='sub'><a href='/overview'>Pulp Fiction Corpus</a> · a text-reuse study on the Internet Archive's pulp collection</span>
-{pub}<a class='home' href='https://www.digihumeng.org'>Digital Humanities Engineering Center</a></div>
+{pub}</div>
 {nav}
 {body}{fb}
 <div class='footer'>Pulp Fiction Corpus · Digital Humanities Engineering
@@ -1566,10 +1574,10 @@ def access_page(title, inner):
     return f"""<!doctype html><html><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>{esc(title)} · Pulp Fiction Corpus</title><style>{CSS}</style></head>
-<body><div class='wrap'>
+<body>{CENTER_BAR}<div class='wrap'>
 <div class='sitemark'><a class='tag' href='/'>PULP MAGAZINES · 1890–1955</a>
 <span class='sub'><a href='/'>Pulp Fiction Corpus</a> · a text-reuse study on the Internet Archive's pulp collection</span>
-<a class='home' href='/people'>People</a> <a class='home' href='https://www.digihumeng.org'>Digital Humanities Engineering Center</a></div>
+<a class='home' href='/people'>People</a></div>
 <div class='land'><div class='card pad'>{inner}</div></div>
 <div class='footer'>Pulp Fiction Corpus · Digital Humanities Engineering Center, Kyungpook National University,
 with Columbia University · v{APP_VERSION} · contact {PP.contact_html(CONTACT)}</div>
@@ -2569,7 +2577,7 @@ administrator approves them.</p>
         body = f"""<div class='wrap'>
 <div class='sitemark'><span class='tag'>PULP MAGAZINES · 1890–1955</span>
 <span class='sub'>Pulp Fiction Corpus</span>
-<a class='home' href='/people'>People</a> <a class='home' href='https://www.digihumeng.org'>Digital Humanities Engineering Center</a></div>
+<a class='home' href='/people'>People</a></div>
 <h1>Pulp Fiction Corpus</h1>
 <p class='lede'>A research corpus in preparation: American pulp fiction magazines of 1890 to 1955, rebuilt from
 the Internet Archive's scans into clean, page-anchored text for a registered study of how often stories repeat
@@ -2599,7 +2607,7 @@ Digital Humanities Engineering Center, Kyungpook National University, <a href='h
         return f"""<!doctype html><html><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>Pulp Fiction Corpus</title><style>{CSS}</style></head>
-<body>{body}</body></html>"""
+<body>{CENTER_BAR}{body}</body></html>"""
 
     def login_page(self, msg):
         m = f"<p class='muted'>{esc(msg)}</p>" if msg else ""
