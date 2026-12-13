@@ -47,6 +47,8 @@ class PeoplePage(unittest.TestCase):
         link = "<a href='https://www.digihumeng.org/heejinkim'>Heejin Kim</a>"
         for page in (PP.cards_html(), PP.people_html()):
             self.assertIn(f"<h3>{link}</h3>", page)
+            self.assertIn("<h3><a href='https://sujinkang.com/'>Sujin Kang</a></h3>", page)
+            self.assertIn("mailto:kangsujin@knu.ac.kr", page)
             self.assertIn("https://english.knu.ac.kr", page)
         contact = PP.contact_html("hkim1596@knu.ac.kr")
         self.assertIn(link, contact)
