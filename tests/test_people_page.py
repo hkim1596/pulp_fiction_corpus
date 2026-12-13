@@ -43,6 +43,16 @@ class PeoplePage(unittest.TestCase):
         self.assertIn("class='people'", html)                # one row of three
         self.assertNotIn("Research lead", html)              # no role lines
 
+    def test_investigator_profile_and_contact(self):
+        link = "<a href='https://www.digihumeng.org/heejinkim'>Heejin Kim</a>"
+        for page in (PP.cards_html(), PP.people_html()):
+            self.assertIn(f"<h3>{link}</h3>", page)
+            self.assertIn("https://english.knu.ac.kr", page)
+        contact = PP.contact_html("hkim1596@knu.ac.kr")
+        self.assertIn(link, contact)
+        self.assertIn("mailto:hkim1596@knu.ac.kr", contact)
+        self.assertNotIn("Heejin Kim", PP.contact_html("other@example.org"))
+
     def test_missing_file_is_a_note(self):
         with tempfile.TemporaryDirectory() as d:
             html = PP.people_html(root=d)

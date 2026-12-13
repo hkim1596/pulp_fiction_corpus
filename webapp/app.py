@@ -1556,7 +1556,7 @@ def page(title, body, member=True, path="/", admin=False, user_name="", flash=""
 <div class='footer'>Pulp Fiction Corpus · Digital Humanities Engineering
 Center, Kyungpook National University, with Columbia University ·
 v{APP_VERSION} · texts shown verbatim with their OCR errors, anchored to the
-scans · contact {CONTACT}</div>
+scans · contact {PP.contact_html(CONTACT)}</div>
 </div></body></html>"""
 
 
@@ -1572,7 +1572,7 @@ def access_page(title, inner):
 <a class='home' href='/people'>People</a> <a class='home' href='https://www.digihumeng.org'>Digital Humanities Engineering Center</a></div>
 <div class='land'><div class='card pad'>{inner}</div></div>
 <div class='footer'>Pulp Fiction Corpus · Digital Humanities Engineering Center, Kyungpook National University,
-with Columbia University · v{APP_VERSION} · contact {CONTACT}</div>
+with Columbia University · v{APP_VERSION} · contact {PP.contact_html(CONTACT)}</div>
 </div></body></html>"""
 
 
@@ -2592,7 +2592,7 @@ so that the corpus can be rebuilt and every figure on the site can be checked.</
 <p class='fine'>These counters read the working record directly and grow as issues are processed; the strip shows the era year by year.</p>
 {PP.cards_html()}
 <div class='card pad' style='margin-top:12px'><h3>Enter</h3><p><a class='btn' href='/login'>Enter the site</a></p>
-<p class='fine'>With the shared passcode, or a named account (new accounts are approved by the project lead). To request access, write to {CONTACT}.
+<p class='fine'>With the shared passcode, or a named account (new accounts are approved by the project lead). To request access, write to {PP.contact_html(CONTACT)}.
 Digital Humanities Engineering Center, Kyungpook National University, <a href='https://www.digihumeng.org'>www.digihumeng.org</a>, with the Narrative Intelligence Lab, Columbia University.</p>{note}</div>
 <div class='footer'>Pulp Fiction Corpus · Digital Humanities Engineering Center, Kyungpook National University, with Columbia University · v{APP_VERSION}</div>
 </div>"""

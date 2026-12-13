@@ -32,6 +32,22 @@ def people(root=None):
         return []
 
 
+def _name(p):
+    name = _esc(p.get("name", ""))
+    profile = p.get("profile", "")
+    return f"<a href='{_esc(profile)}'>{name}</a>" if profile.startswith("https://") else name
+
+
+def contact_html(email):
+    """Use the same profile as the investigator card, retaining the email for access requests."""
+    mail = f"<a href='mailto:{_esc(email)}'>{_esc(email)}</a>"
+    for group in people():
+        for person in group.get("people", []):
+            if person.get("email") == email and person.get("name"):
+                return f"{_name(person)} ({mail})"
+    return mail
+
+
 def _person(p):
     lines = "".join(f"<div>{_esc(l)}</div>" for l in p.get("lines", []))
     mail = p.get("email") or ""
@@ -39,13 +55,13 @@ def _person(p):
     links = " · ".join(f"<a href='{_esc(l['url'])}'>{_esc(l.get('label') or l['url'])}</a>"
                        for l in p.get("links", []) if l.get("url"))
     links = f"<p>{links}</p>" if links else ""
-    return (f"<div class='card pad'><h3>{_esc(p.get('name', ''))}</h3>"
+    return (f"<div class='card pad'><h3>{_name(p)}</h3>"
             f"<div class='muted'>{lines}{mail}</div>{links}</div>")
 
 
 PEOPLE_CSS = ("<style>.people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}"
               ".people .card h3{font-size:15.5px;margin:0 0 6px}.people .card div,.people .card p,.people .card a{font-size:14px;line-height:1.5}"
-              ".people .card p{margin:6px 0 0}"
+              ".people .card h3 a{font:inherit}.people .card p{margin:6px 0 0}"
               "@media(max-width:820px){.people{grid-template-columns:1fr}}</style>")
 
 
