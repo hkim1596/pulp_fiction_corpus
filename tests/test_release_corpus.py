@@ -124,3 +124,46 @@ def test_a_bitonal_leaf_is_given_white(tmp_path):
     assert F.normalise_levels(flat) is flat                    # one level: a blank leaf, left alone
     Image.new("L", (300, 440), 1).save(str(tmp_path / "black.jpg"), "JPEG")
     assert G.is_black(str(tmp_path / "black.jpg"))             # what the run of October saved
+
+
+def _palettised_jp2(pal, levels=(0, 1)):
+    """A JP2 leaf of two index values with a palette box, as the archive's bitonal leaves have it."""
+    import io
+    import struct
+    from PIL import Image
+    im = Image.new("L", (64, 96), levels[1])
+    for x in range(8, 56):
+        for y in range(20, 24):
+            im.putpixel((x, y), levels[0])
+    buf = io.BytesIO()
+    im.save(buf, "JPEG2000", irreversible=False)
+    data = buf.getvalue()
+    i = data.index(b"jp2h") - 4
+    size = struct.unpack(">I", data[i:i + 4])[0]
+    pclr = struct.pack(">HB", len(pal), 1) + b"\x07" + bytes(pal)
+    pclr = struct.pack(">I4s", 8 + len(pclr), b"pclr") + pclr
+    cmap = struct.pack(">I4s", 12, b"cmap") + struct.pack(">HBB", 0, 1, 0)
+    return data[:i] + struct.pack(">I", size + len(pclr) + len(cmap)) + data[i + 4:i + size] + pclr + cmap + data[i + size:], data
+
+
+def test_a_palettised_bitonal_leaf_is_decoded_with_its_palette():
+    import pytest
+    from PIL import Image, features
+    if not features.check_codec("jpg_2000"):
+        pytest.skip("this Pillow has no JPEG 2000 codec")
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
+    import s01c_fetch as F
+    leaf, plain = _palettised_jp2([0, 255])
+    stripped, pal = F.jp2_palette(leaf)
+    assert pal == [(0,), (255,)] and stripped == plain and F.jp2_palette(plain) == (plain, None)
+    im = F.decode_jp2(leaf, 2200)
+    assert im.mode == "L" and im.getextrema() == (0, 255) and im.getpixel((2, 2)) == 255 and im.getpixel((20, 21)) == 0    # paper white, ink black
+    inv = F.decode_jp2(_palettised_jp2([255, 0])[0], 2200)
+    assert inv.getpixel((2, 2)) == 0 and inv.getpixel((20, 21)) == 255                                                    # the palette decides, not the index
+    scaled = Image.new("L", (10, 10), 128)                 # a one-bit index as the decoder returns it: 1 read as 128
+    scaled.putpixel((3, 3), 0)
+    out = F.apply_palette(scaled, [(0,), (255,)])
+    assert out.getpixel((0, 0)) == 255 and out.getpixel((3, 3)) == 0
+    rgb = F.apply_palette(Image.new("L", (4, 4), 1), [(0, 0, 0), (200, 30, 30)])
+    assert rgb.mode == "RGB" and rgb.getpixel((0, 0)) == (200, 30, 30)
+    assert F.jp2_palette(b"not a jp2 at all") == (b"not a jp2 at all", None)

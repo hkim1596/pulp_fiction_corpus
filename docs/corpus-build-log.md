@@ -2461,3 +2461,26 @@ back. From the trial: Argosy and Comet were not assembled (their model decisions
 aside, concern two records of cover text); Startling Stories 1955 was assembled anew from the same reading and is
 live as "rules (not yet checked by the model)" until it is read again with its black pages repaired.
 
+### 2026-12-14 (afternoon, 4) — the second trial: the leaves are palettised, and the decoder on the server cannot read them
+
+**The second trial** (P52cx, patch 0067 pushed, 6dc3c48): the masters were fetched again, the black pages imaged
+again — and came out black again (Argosy 146 -> 146, Comet 131 -> 131, Startling Stories 56 -> 56); the script read
+none of them ("black page images remain: not read") and put nothing in their place. normalise_levels never fired:
+there were not two levels to scale, the pages were black before it saw them.
+
+**The cause, one step further down.** The archive's bitonal leaves are *palettised* JPEG 2000: one bit a pixel, a
+palette box (pclr) of two entries, 0 and 255, and a mapping box (cmap). Read off the leaf's header (Argosy 12 July
+1930, leaf 1). Pillow 10.4.0 — the version on the server — cannot decode such a leaf: "broken data stream when reading
+image file". decode_jp2 then makes its third try, with truncated images allowed ("a partly decoded page beats a blank
+one"), and that try returns the canvas with nothing decoded on it: mode P, every pixel 0 — a black page, taken for a
+page, with no word in the state file's bad_leaves. Reproduced with Pillow 10.4.0 on the leaf itself. (Newer Pillow —
+12.3 on the Mac, 13.0 — decodes the leaf, ignoring the palette, with the values 0 and 128: what normalise_levels of
+patch 0067 was written for.)
+
+**The repair** (patch 0068). pipeline/s01c_fetch.jp2_palette takes the palette boxes out of the leaf's header and
+returns the palette; decode_jp2 decodes a palettised leaf without them — which Pillow 10.4 does — and
+apply_palette gives every index its palette value (an index of fewer than eight bits, scaled up by the decoder, is
+scaled back; a palette of three columns gives RGB). On the real leaf Pillow 10.4.0 and 13.0.0 both give a page of
+{0, 255} and, saved, the same file byte for byte (1,148,790 bytes; it was 19,535). And a tolerant decode that is
+black all over is no longer a page: the leaf goes to bad_leaves and the repair from the PDF, as leaves Pillow cannot
+decode always did.

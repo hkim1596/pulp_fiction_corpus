@@ -442,10 +442,84 @@ def fetch_issue(issue, root=None):
 # ----------------------------------------------------------------------------------------------------------------
 # imaging
 # ----------------------------------------------------------------------------------------------------------------
+def jp2_palette(data):
+    """(the leaf without the palette boxes of its header, the palette) for a palettised JP2, else (data, None).
+
+    A JP2 file may give its one component as indices into a palette (the boxes pclr and cmap inside jp2h). The
+    archive's bitonal leaves are made so: one bit a pixel, a palette of two entries, 0 and 255. The palette is a list
+    of tuples, one value per column (one column: grey; three: RGB); palettes deeper than eight bits are left alone."""
+    import struct
+    i, n = 0, len(data)
+    while i + 8 <= n:
+        size, kind = struct.unpack(">I4s", data[i:i + 8])
+        head = 8
+        if size == 1 and i + 16 <= n:
+            size, head = struct.unpack(">Q", data[i + 8:i + 16])[0], 16
+        elif size == 0:
+            size = n - i
+        if size < head or i + size > n or kind == b"jp2c":
+            break
+        if kind == b"jp2h":
+            body, kept, pal, j = data[i + head:i + size], b"", None, 0
+            while j + 8 <= len(body):
+                bsize, bkind = struct.unpack(">I4s", body[j:j + 8])
+                if bsize < 8 or j + bsize > len(body):
+                    return data, None
+                box = body[j:j + bsize]
+                if bkind == b"pclr" and bsize >= 11:
+                    entries, columns = struct.unpack(">HB", box[8:11])
+                    if not entries or not columns or any((d & 0x7F) + 1 > 8 for d in box[11:11 + columns]) or len(box) < 11 + columns + entries * columns:
+                        return data, None
+                    vals = box[11 + columns:11 + columns + entries * columns]
+                    pal = [tuple(vals[k * columns:(k + 1) * columns]) for k in range(entries)]
+                elif bkind != b"cmap":
+                    kept += box
+                j += bsize
+            if pal is None:
+                return data, None
+            return data[:i] + struct.pack(">I4s", 8 + len(kept), b"jp2h") + kept + data[i + size:], pal
+        i += size
+    return data, None
+
+
+def apply_palette(indices, pal):
+    """The index image of a palettised leaf as grey (mode L) or colour (RGB). The decoder scales a component of fewer
+    than eight bits up to eight (the index 1 of a one-bit leaf is read as 128): such indices are scaled back."""
+    from PIL import Image
+    used = [v for v, c in enumerate(indices.histogram()) if c]
+    bits = max(1, (len(pal) - 1).bit_length())
+    shift = 8 - bits if used and used[-1] >= len(pal) else 0
+    cols = len(pal[0])
+    luts = [[pal[v >> shift][c] if (v >> shift) < len(pal) else 0 for v in range(256)] for c in range(cols)]
+    if cols >= 3:
+        return Image.merge("RGB", [indices.point(luts[c]) for c in range(3)])
+    return indices.point(luts[0])
+
+
 def decode_jp2(data, working_h):
     """Decode one JP2 leaf with Pillow: first at half resolution when the leaf is large (a quarter of the time),
-    then at full resolution if that fails; None when neither works."""
+    then at full resolution if that fails; None when neither works.
+
+    14 December 2026: a palettised leaf is decoded without its palette boxes and the palette applied here. Pillow
+    10.4 cannot decode the archive's bitonal leaves as they are ("broken data stream"); the third, tolerant try then
+    returned the undecoded canvas — a black page — and 92 items of the corpus were imaged black and read as empty. A
+    tolerant decode that is black all over is no longer taken for a page: the leaf is reported as not decodable and
+    goes to the repair from the PDF."""
     from PIL import Image, ImageFile
+    plain, pal = jp2_palette(data)
+    if pal:
+        for reduce in (True, False):
+            try:
+                im = Image.open(io.BytesIO(plain))
+                if reduce:
+                    if im.height < 2 * working_h:
+                        continue
+                    im.reduce = 1
+                im.load()
+                if im.mode == "L":
+                    return apply_palette(im, pal)
+            except Exception:
+                continue
     for reduce, tolerant in ((True, False), (False, False), (False, True)):
         try:
             ImageFile.LOAD_TRUNCATED_IMAGES = tolerant        # third try: a partly decoded page beats a blank one
@@ -455,6 +529,8 @@ def decode_jp2(data, working_h):
                     continue                                 # nothing to gain; the full decode follows
                 im.reduce = 1                                # Pillow's JPEG 2000 plugin reads this at load()
             im.load()
+            if tolerant and not any(hi for _lo, hi in ([im.convert("L").getextrema()])):
+                return None                                  # nothing was decoded: not a page
             return im
         except Exception:
             continue
