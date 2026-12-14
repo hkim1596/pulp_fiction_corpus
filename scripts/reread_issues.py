@@ -41,6 +41,7 @@ check. The site's refresh publishes each issue when its assembly is newer than i
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -79,7 +80,7 @@ def corrected(root, iid):
         return False
 
 
-def selection(root, ids=None, from_coverage=False, statuses=("recognition_failed",), also=(), limit=0, min_black=0, skip=()):
+def selection(root, ids=None, from_coverage=False, statuses=("recognition_failed",), also=(), limit=0, min_black=0, skip=(), shard=None):
     """(the issues to read with their meta, the ones refused with the reason)."""
     sel = {m["id"]: m for m in json.load(open(os.path.join(root, "config", "corpus_issues.json"), encoding="utf-8"))["issues"]}
     aside = {e["id"] for e in (read_json(os.path.join(root, "config", "corpus_set_aside.json")) or {}).get("issues", [])}
@@ -101,6 +102,8 @@ def selection(root, ids=None, from_coverage=False, statuses=("recognition_failed
             refused.append((iid, "no page images on disk"))
         else:
             todo.append(sel[iid])
+    if shard:                                   # (k, n): every n-th issue of the list, from the k-th — for workers side by side
+        todo = [m for j, m in enumerate(todo) if j % shard[1] == shard[0]]
     if limit:
         todo = todo[:limit]
     return todo, refused
@@ -160,10 +163,20 @@ def reimage(root, meta, imager=None):
     the issue's "before" folder and every other page image stays as it is. The master is removed again afterwards."""
     iid = meta["id"]
     black = COV.black_pages(root, iid)
-    out = {"black_before": len(black)}
-    if not black:
-        return out
     keep = os.path.join(root, WORK, iid, "before")
+    # a run that was cut off between moving the black images away and writing their successors left pages without an
+    # image: they are work to do, as much as the black ones (14 December: the weakness named when the run was slow)
+    cut_off = []
+    if os.path.isdir(os.path.join(keep, "pages_black")):
+        for n in sorted(os.listdir(os.path.join(keep, "pages_black"))):
+            m = re.fullmatch(r"page_(\d+)\.jpg", n)
+            if m and not os.path.exists(os.path.join(root, "data", "pages", iid, n)):
+                cut_off.append(int(m.group(1)))
+    out = {"black_before": len(black) + len(cut_off)}
+    if cut_off:
+        out["cut_off_before"] = len(cut_off)
+    if not black and not cut_off:
+        return out
     moved = []
     for sub in ("pages", "thumbs"):
         os.makedirs(os.path.join(keep, f"{sub}_black"), exist_ok=True)
@@ -175,7 +188,7 @@ def reimage(root, meta, imager=None):
                 moved.append((dst, src))
     try:
         if imager:
-            rec = imager(iid, black)
+            rec = imager(iid, sorted(black + cut_off))
         else:
             import s01c_fetch as F
             from corpus_lib import mark
@@ -183,7 +196,7 @@ def reimage(root, meta, imager=None):
             del F.NORMALISED[:]
             dl = F.fetch_issue(meta)
             rec = F.image_issue(iid)
-            mark(iid, "imaged", **rec, reimaged=len(black))
+            mark(iid, "imaged", **rec, reimaged=len(black) + len(cut_off))
             out.update(master=dl.get("master"), master_bytes=(dl.get("files") or {}).get("master", {}).get("bytes"), normalised=len(F.NORMALISED),
                        decoded_as=[list(x) for x in F.NORMALISED[:1]])
             run_corpus.remove_master(iid)
@@ -193,7 +206,8 @@ def reimage(root, meta, imager=None):
                 shutil.move(dst, src)
         raise
     out["pages"] = (rec or {}).get("pages")
-    out["black_after"] = len(COV.black_pages(root, iid))
+    still = [k for k in cut_off + black if not os.path.exists(os.path.join(root, "data", "pages", iid, f"page_{k:04d}.jpg"))]
+    out["black_after"] = len(COV.black_pages(root, iid)) + len(still)
     return out
 
 
@@ -399,6 +413,17 @@ def selftest():
                                                   "d_stillfailed": {"status": "recognition_failed", "black": 0}}})
         t2, _ = selection(root, from_coverage=True, min_black=8, skip=["d_stillfailed"])
         assert [m["id"] for m in t2] == ["a_failed"]
+        t3 = [[m["id"] for m in selection(root, ids=["a_failed", "b_corrected", "d_stillfailed"], shard=(k, 2))[0]] for k in (0, 1)]
+        assert t3 == [["a_failed", "d_stillfailed"], ["b_corrected"]], t3
+        # a run cut off after the black images were moved away: the pages without an image are done by the next run
+        layout("d_stillfailed", set(range(2, 13)))
+        blacken("d_stillfailed", range(2, 13))
+        for k in range(2, 13):
+            for sub in ("pages", "thumbs"):
+                os.replace(os.path.join(root, "data", sub, "d_stillfailed", f"page_{k:04d}.jpg"), os.path.join(root, WORK, "d_stillfailed", "before", f"{sub}_black", f"page_{k:04d}.jpg"))
+        assert COV.black_pages(root, "d_stillfailed") == []
+        rc = reread(root, todo[2], "http://x/v1", runner=good, post=post, do_reimage=True, imager=lambda iid, black: blacken(iid, black, level=235) or {"pages": 12})
+        assert rc["result"] == "read and assembled" and rc["imaging"]["black_before"] == 11 and rc["imaging"]["cut_off_before"] == 11 and rc["imaging"]["black_after"] == 0, rc
         put("data/assembly_v2/llm/a_failed/pages.jsonl", "{}\n")                 # the model's records, back in place as after the second trial
         ra = assemble_again(root, todo[0], post=lambda iid, meta: (iid, "assembled", None))
         assert ra["result"] == "assembled again" and ra["set_aside"][0].startswith("llm.later-") and not os.path.exists(os.path.join(root, "data/assembly_v2/llm/a_failed"))
@@ -417,6 +442,7 @@ def main():
     ap.add_argument("--status", default="recognition_failed", help="comma-separated OCR statuses for --from-coverage")
     ap.add_argument("--min-black", type=int, default=0, help="with --from-coverage: also the items with this many black page images or more")
     ap.add_argument("--skip", default="", help="ids to leave out, comma-separated")
+    ap.add_argument("--shard", default="", help="k/n: this worker takes every n-th issue of the list, from the k-th (0-based); n workers side by side take it all")
     ap.add_argument("--reassemble-only", action="store_true", help="no imaging, no reading: the assembly again, with the old box data set aside")
     ap.add_argument("--also", default="", help="more ids, comma-separated")
     ap.add_argument("--limit", type=int, default=0)
@@ -431,7 +457,8 @@ def main():
     if not os.path.exists(os.path.join(ROOT, "config", "corpus_issues.json")):
         sys.exit("STOP: config/corpus_issues.json is not here: the corpus list and its data are on the server")
     todo, refused = selection(ROOT, [x for x in a.issues.split(",") if x], a.from_coverage, tuple(a.status.split(",")), a.also.split(","), a.limit,
-                              min_black=a.min_black, skip=[x for x in a.skip.split(",") if x])
+                              min_black=a.min_black, skip=[x for x in a.skip.split(",") if x],
+                              shard=tuple(int(x) for x in a.shard.split("/")) if a.shard else None)
     for iid, why in refused:
         print(f"refused: {iid}: {why}")
     held = [m["id"] for m in todo if corrected(ROOT, m["id"])]

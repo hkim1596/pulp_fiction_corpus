@@ -2532,3 +2532,20 @@ box data, left out). The first: A Bullet for Cinderella 162 -> 0 black, text aga
 Man of Mars 257 -> 0, 0.961; All-Story August 1909 195 -> 0, 0.823; Amazing Stories February 1927 101 -> 0, 0.932.
 The 55 items with one to seven black pages wait for a repair page by page.
 
+### 2026-12-14 (evening) — the re-reading: slow downloads on the server, masters handed over from the Mac, three workers
+
+The run's first twelve items took 27 minutes; from the thirteenth the server's downloads from archive.org ran at
+about 30 kB a second (a master of 279 MB: an hour and three quarters; in October, 72 seconds), while the same files
+came to Sujin's Mac at about 800 kB a second. Since 17:05 the masters of the items still to come are fetched on the
+Mac, checked against the md5 of the state file, and handed to the server (paste P52db; a mover on the server puts
+each in data/masters/<id>/ after checking the md5 again); the run takes a master that is in place and fetches
+nothing. By 18:58: 37 of 99 items done — 36 read and assembled (text against the archive's 0.92–0.95 for the Argosy
+issues of 1929–30; the bound Argosy of March 1904: 768 pages, 103 story records), one left alone
+(argosy_all_story_weekly_1924_11_ly19241101: 99 of 166 pages without output but no black image — another cause, to
+be looked at).
+
+Patch 0071: `--shard k/n`, so that several workers take the list side by side (the run is stopped between two items
+with data/corpus/STOP_REREAD and started again as three); and a run that was cut off after an item's black images
+were moved away no longer leaves the item with pages missing — the next run takes the pages without an image as
+work to do.
+
