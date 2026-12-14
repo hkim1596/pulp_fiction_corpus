@@ -2516,3 +2516,19 @@ pages are left for a repair page by page, which leaves their other boxes as they
 data/corpus/STOP_REREAD. Afterwards for the set: the cross-issue pass, the recount of recurring boxes and a second
 assembly, the model's check, the measure, a candidate.
 
+### 2026-12-14 (afternoon, 6) — the author table's first rows; the whole set of black-imaged issues is being read
+
+**config/author_table.json** (patch 0070; Sujin Kang, 14 December: "the 280 confirmed, the five left out"): 280
+misread forms of a by-line merged into the frequent form (321 records on the candidate 1.0rc-2026-12-14b), five
+pairs refused — robert casey / robert carse, arnold ward / harold ward, robert sampson / robert simpson, steve hall
+/ steve hail (the rare form may be another person) and "editors and readers" (no name). The release gives every
+record `author_id` from this table; it proposes further merges and applies none.
+
+**The measure with the black page images counted** (15:30): 14,886 black page images in 153 items — 84 items with
+fifty or more, 14 with eight to forty-nine, 55 with one to seven (176 pages); 433 of the black pages are in 63 items
+whose status is complete. **The whole set** was started at 15:31 in tmux `reread`: 99 items, 18,297 page images
+(status recognition_failed, or eight black pages or more; the three of the trial, assembled again without the old
+box data, left out). The first: A Bullet for Cinderella 162 -> 0 black, text against the archive's 0.828; A Fighting
+Man of Mars 257 -> 0, 0.961; All-Story August 1909 195 -> 0, 0.823; Amazing Stories February 1927 101 -> 0, 0.932.
+The 55 items with one to seven black pages wait for a repair page by page.
+

@@ -167,3 +167,12 @@ def test_a_palettised_bitonal_leaf_is_decoded_with_its_palette():
     rgb = F.apply_palette(Image.new("L", (4, 4), 1), [(0, 0, 0), (200, 30, 30)])
     assert rgb.mode == "RGB" and rgb.getpixel((0, 0)) == (200, 30, 30)
     assert F.jp2_palette(b"not a jp2 at all") == (b"not a jp2 at all", None)
+
+
+def test_the_reviewed_author_table_of_14_december():
+    root = os.path.join(os.path.dirname(__file__), "..")
+    merges, refused = R.author_table(root)
+    assert len(merges) == 280 and len(refused) == 5
+    assert merges["hugo gernsbach"] == "hugo gernsback" and merges["edmond hamelton"] == "edmond hamilton"
+    assert ("arnold ward", "harold ward") in refused and "arnold ward" not in merges and "steve hall" not in merges
+    assert not set(merges) & set(merges.values())                     # no form is both merged away and merged into
