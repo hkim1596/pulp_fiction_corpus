@@ -44,3 +44,31 @@ def test_label_is_a_candidate_or_a_version(monkeypatch, capsys):
     with pytest.raises(SystemExit) as e:
         R.main()
     assert "1.0rc-YYYY-MM-DD" in str(e.value)
+
+
+def test_degrees_are_cut_and_misreadings_proposed_only_inside_a_word():
+    assert R.author_norm("David H. Keller, M.D.") == "david h keller" and R.author_norm("T. O'Conor Sloane, Ph.D.") == "t o conor sloane"
+    assert R.author_norm("M. D.") is None                                    # nothing but a degree names no one
+    assert R.mergeable("edmond hamilton", "edmond hamelton") and R.mergeable("l sprague de camp", "l sprague decamp")
+    assert not R.mergeable("john a thompson", "john h thompson") and not R.mergeable("robert e howard", "robert b howard")
+    c = Counter({"hugo gernsback": 133, "hugo gernsbach": 1, "poul anderson": 101, "paul anderson": 5, "willy ley": 149, "willy lev": 1,
+                 "nat schachner": 53, "nat schacner": 1, "nat schechner": 1})
+    assert R.merges(c) == {"hugo gernsbach": "hugo gernsback", "nat schacner": "nat schachner", "nat schechner": "nat schachner"}
+
+
+def test_ocr_coverage_statuses():
+    import ocr_coverage as G
+    assert G.selftest()
+    assert G.classify(148, 147, 147, 0.001) == "recognition_failed" and G.classify(148, 12, 9, 0.9) == "recognition_incomplete"
+    assert G.classify(148, 3, 1, 0.3) == "low_text_yield" and G.classify(148, 3, 2, None) == "complete" and G.classify(4, 4, 4, None) == "complete"
+
+
+def test_joint_bylines_and_the_reviewed_table(tmp_path):
+    import json
+    assert R.authors_norm("H. Bedford-Jones and L. B. Williams") == ["h bedford jones", "l b williams"]
+    assert R.authors_norm("Cloak and Dagger") == ["cloak and dagger"]              # not two names: one key, as before
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "author_table.json").write_text(json.dumps({"merges": {"a b cdef": "a b cdeg", "a b cdeg": "a b cdeh", "x": "x"}, "rejected": [["p q", "r s"]]}))
+    m, refused = R.author_table(str(tmp_path))
+    assert m == {"a b cdef": "a b cdeh", "a b cdeg": "a b cdeh"} and refused == {("p q", "r s")}
+    assert R.author_table(str(tmp_path / "nothing")) == ({}, set())

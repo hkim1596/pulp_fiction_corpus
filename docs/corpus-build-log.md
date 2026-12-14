@@ -2359,3 +2359,41 @@ record accounts for it — positive evidence only, precision not yet read, unkno
 reading); `reader_type` (Sujin's reading, where the live record is still the record read). A release is never written
 over; the script stops when an issue's export is older than its live records, or while an upgrade is under way. A
 candidate (`1.0rc-<date>`) and the frozen corpus (`1.0`) are the same export under two labels. No reuse stage is run.
+
+### 2026-12-14 (afternoon) — the first candidate read: OCR coverage (issues the reading left without output); the author layers
+
+**The candidate 1.0rc-2026-12-14** (commit 7edafc6; pilot_export/p52_takeover/release-1.0rc-2026-12-14/): 5,930
+magazine issues; the story-level corpus 59,544 records, 398,376,631 words; parallel 275,042 records, 84.9 million
+words; books and volumes 12,412 records, 26.7 million. `story_likely` over the live records: 1,280 records, 18.5
+million words, 899 issues (4.4% of the story words if all were stories; by decade 1.8% in the 1910s to 5.3% in the
+1950s; by genre 1.3%–6.3%; Science Stories 93%, Scoops 52%, Texas Rangers 25%, Startling Stories 12%).
+`merge_suspect`: 251 story records, 2.24 million words. Live at earlier rules: 461 magazine issues (315 changed by the
+2.15 post-process; 49 corrected by people, whose live file the publisher does not write again). `ocr_quality` of the
+stories: median 0.977, 311 under 0.90. 83 magazine issues have no story record.
+
+**The 83 are not what they were first taken for.** Before anything was set aside their page counts were read: 50 of
+the 53 with under 2,000 words are full scans of 116 to 768 pages (Argosy 1929–30 ×17, The Popular Magazine 1912–18
+×10, Thrilling Wonder Stories ×8, Top-Notch ×3, …). Their state files say the reading stage took 8 to 58 seconds for
+the whole issue and their layout files hold `"regions": []` on every page but the first: **the reading server
+answered with empty pages and the run recorded the issue as read** (5–11 October; s02's validate_outputs checks that
+every page has a well-formed file, not that the files hold anything). Their text is missing from the corpus; the
+page images and the archive's own OCR text are there. No item is set aside for this — it is a fault of the pipeline.
+
+scripts/ocr_coverage.py (patch 0065) measures it over every item — pages without OCR output, the longest run of
+them, the text recognised against the archive's OCR text of the same scan — and gives each item an **OCR status**
+(Sujin Kang, 14 December: formal labels): `recognition_failed` (half of the pages or more without output),
+`recognition_incomplete` (eight or more consecutive pages without output), `low_text_yield` (under half of the
+archive's text), `complete`, `not_processed`. The release carries it (`ocr_status` in issues.csv, `issue_ocr_status`
+on the records) and the datasheet the counts. To follow, as steps of their own: the cause from the run's logs; a
+check in the reading stage that refuses such output; the issues read again and assembled; the measure repeated.
+
+**Authors: three layers, and nothing merged by the script (Sujin Kang, 14 December: to be put in order, and how to
+be looked at again).** `author` is the by-line as assembled; `author_norm` is mechanical (credits, titles, degrees
+and service letters cut: M.D., Ph.D., U.S.A.); `authors_norm` lists the names of a joint by-line; `author_id` is
+author_norm after the merges of **config/author_table.json**, which holds only what a person has confirmed or
+refused. The release *proposes* merges of misread forms (author_merges_proposed.csv: a form seen once or twice, one
+letter from a form seen ten times or more, the letter inside a word of four letters or more — never an initial — or
+only a space; on the first candidate's counts 285 forms, 326 records: edmond hamelton → edmond hamilton, hugo
+gernsbach → hugo gernsback) and applies none; a rule that reads counts would give other merges at every release, a
+reviewed table does not. Pseudonyms and house names (main.tex 4.1: shared authorship is judged on the writer, through
+the reference works) are the author table's later rows, not this step.

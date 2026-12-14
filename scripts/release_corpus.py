@@ -23,8 +23,16 @@ text is changed, and no reuse stage is run (this script reads the export files, 
 Every record keeps the fields of the export and gets these, none of which changes what the record is:
 
     year, decade          from the cover date (None, "undated")
-    author_norm           author_norm() below: the by-line without "Author of …", titles and punctuation, lower case;
-                          None when it names no person (initials, "The Editor"). Pseudonyms are not resolved here.
+    author_norm           author_norm() below: the by-line without "Author of …", titles, degrees and punctuation, lower
+                          case; None when it names no person (initials, "The Editor"). Mechanical: no judgement.
+    authors_norm          the same for each name of a joint by-line ("A and B"): a list, one name for most records
+    author_id             author_norm, or the form the reviewed author table (config/author_table.json) maps it to.
+                          The table holds only what a person has confirmed: the release *proposes* merges of misread
+                          forms (author_merges_proposed.csv: a form seen once or twice, one letter inside a word from a
+                          form seen ten times or more) and applies none of them itself. Pseudonyms and house names are
+                          resolved in the author table from the reference works (design, section 6), not here.
+    issue_ocr_status      the OCR status scripts/ocr_coverage.py gives the issue (complete, recognition_failed,
+                          recognition_incomplete, low_text_yield), when measured
     ocr_quality           the share of the record's alphabetic tokens that are dictionary words (main.tex, section 2:
                           "Each story receives an OCR-quality score, the share of its tokens that are dictionary
                           words"; pipeline/s06_metrics.dict_rate over config/words.txt)
@@ -68,7 +76,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from r01_normalize import author_key  # noqa: E402  (a function of the by-line; no reuse stage is run)
 import kind_review_table as K  # noqa: E402
 
-VERSION = "1"
+VERSION = "2"
 MIN_STORY_WORDS = 50          # r00_export_stories.MIN_STORY_WORDS: the export's line between story and fragment
 LONG_FEATURE = K.LONG_FEATURE
 OCR_LOW = 0.90                # reported, not applied: the share of story records under this dictionary-word share
@@ -104,6 +112,8 @@ def ocr_quality(text, wl):
     return round(sum(1 for t in toks if t in wl) / len(toks), 4)
 
 
+DEGREES = [("u", "s", "m", "c"), ("u", "s", "a"), ("u", "s", "n"), ("m", "d"), ("ph", "d"), ("d", "sc"), ("ll", "d"), ("d", "d"), ("a", "m"), ("m", "a"), ("b", "a"),
+           ("b", "sc"), ("m", "sc"), ("r", "n"), ("phd",), ("md",)]
 _CUT_RE = re.compile(r"\b(author of|illustrated by|illustrations by|drawings by|decorations by)\b", re.I)
 
 
@@ -116,7 +126,97 @@ def author_norm(name):
     if m:
         name = name[:m.start()]
     name = re.sub(r"^\s*by\s+", "", name, flags=re.I)
-    return author_key(name)
+    k = author_key(name)
+    if not k:
+        return None
+    parts = k.split()
+    cut = True
+    while cut:                                    # "david h keller m d" -> "david h keller"; "s p meek u s a" -> "s p meek"
+        cut = False
+        for d in DEGREES:
+            if len(parts) > len(d) + 1 and tuple(parts[-len(d):]) == d:
+                parts, cut = parts[:-len(d)], True
+                break
+    if len(parts) < 2 or sum(len(x) for x in parts) < 5:
+        return None
+    return " ".join(parts)
+
+
+def authors_norm(name):
+    """Each name of a by-line: "J. U. Giesy and Junius B. Smith" -> two names. A by-line is split at "and" or "&" only
+    when every part is a name by author_norm; otherwise it is one name (or none)."""
+    if not name:
+        return []
+    m = _CUT_RE.search(name)
+    head = name[:m.start()] if m else name
+    parts = [author_norm(x) for x in re.split(r"\s+(?:and|&)\s+", head, flags=re.I)]
+    if len(parts) > 1 and all(parts):
+        return parts
+    k = author_norm(name)
+    return [k] if k else []
+
+
+def author_table(root):
+    """config/author_table.json: {"merges": {form: canonical}, "rejected": [[form, canonical], …]} — what a person has
+    confirmed or refused. -> (merges with chains resolved, the refused pairs)"""
+    d = read_json(os.path.join(root, "config", "author_table.json")) or {}
+    m = {a: b for a, b in (d.get("merges") or {}).items() if a and b and a != b}
+    out = {}
+    for a in m:
+        b, seen = m[a], {a}
+        while b in m and b not in seen:
+            seen.add(b)
+            b = m[b]
+        out[a] = b
+    return out, {tuple(x) for x in d.get("rejected") or []}
+
+
+def mergeable(a, b):
+    """Two author_norm one letter apart that are one name misread: the letter differs inside a word of four letters or
+    more (never in an initial: "john a thompson" and "john h thompson" are two by-lines), or only a space differs."""
+    x, y = a.split(), b.split()
+    if len(x) != len(y):
+        return a.replace(" ", "") == b.replace(" ", "")
+    diff = [(u, v) for u, v in zip(x, y) if u != v]
+    return len(diff) == 1 and min(len(diff[0][0]), len(diff[0][1])) >= 4
+
+
+def merges(counts, frequent=10, rare=2):
+    """rare form -> frequent form: the misreadings of a by-line the release proposes for the author table (design,
+    section 6: "normalisation and OCR-variant merging first"); none is applied before a person confirms it. A form seen
+    once or twice, one letter from a form seen ten times or
+    more, the letter inside a word; a form with two such neighbours goes to the more frequent, and to none on a tie."""
+    cand = defaultdict(list)
+    for a, na, b, nb in variants(counts):
+        if na >= frequent and nb <= rare and mergeable(a, b):
+            cand[b].append((na, a))
+    out = {}
+    for b, c in cand.items():
+        c.sort(reverse=True)
+        if len(c) == 1 or c[0][0] > c[1][0]:
+            out[b] = c[0][1]
+    return {b: a for b, a in out.items() if a not in out}
+
+
+_AUTHOR_RE = re.compile(r'"author": (null|"(?:[^"\\]|\\.)*")')
+
+
+def count_authors(args):
+    """The raw author_norm of every record of a chunk of issues, counted (the first pass: the merges need the counts)."""
+    chunk, root = args
+    c = Counter()
+    for meta, _kind in chunk:
+        try:
+            with open(os.path.join(root, "data", "export", "corpus", f"{meta['id']}.jsonl"), encoding="utf-8") as f:
+                for l in f:
+                    m = _AUTHOR_RE.search(l)
+                    if m and m.group(1) != "null":
+                        k = author_norm(json.loads(m.group(1)))
+                        if k:
+                            c[k] += 1
+        except OSError:
+            pass
+    return c
 
 
 def year_of(cover_date):
@@ -164,7 +264,7 @@ def contents_inside(rec, others, toc):
     return out
 
 
-def augment(recs, meta, live, toc, readings, read_words, line, wl):
+def augment(recs, meta, live, toc, readings, read_words, line, wl, table=None, ocr_status=None):
     """The export records of one issue with the release fields added (in place); returns them."""
     year = year_of(meta.get("cover_date"))
     rv = rules_version(live.get("backend"))
@@ -174,7 +274,11 @@ def augment(recs, meta, live, toc, readings, read_words, line, wl):
         text = r.get("text") or ""
         n = r.get("n_words") or 0
         r["year"], r["decade"] = year, decade_of(year)
-        r["author_norm"] = author_norm(r.get("author"))
+        k = author_norm(r.get("author"))
+        r["author_norm"] = k
+        r["authors_norm"] = authors_norm(r.get("author"))
+        r["author_id"] = (table or {}).get(k, k)
+        r["issue_ocr_status"] = ocr_status
         r["ocr_quality"] = ocr_quality(text, wl)
         r["rules_version"], r["paratext_postprocess"] = rv, pp
         r["narrative_per100"] = None
@@ -211,7 +315,7 @@ def mtime(p):
 
 def work(args):
     """One contiguous chunk of issues: its part files are written in order, its light rows returned."""
-    k, chunk, root, tmp, line, readings, read_words = args
+    k, chunk, root, tmp, line, readings, read_words, merge, gaps = args
     wl = wordlist(root)
     parts = {name: open(os.path.join(tmp, f"{name}.{k:04d}"), "w", encoding="utf-8") for name in ("stories", "parallel", "books")}
     issues, light = [], []
@@ -235,7 +339,7 @@ def work(args):
         toc = an.get("toc") if an.get("toc") and an.get("toc_kind") != "chapters" else None
         with open(exp_p, encoding="utf-8") as f:
             recs = [json.loads(l) for l in f if l.strip()]
-        augment(recs, meta, live_head, toc, readings, read_words, line, wl)
+        augment(recs, meta, live_head, toc, readings, read_words, line, wl, merge, (gaps.get(iid) or {}).get("status"))
         row.update(rules_version=recs[0]["rules_version"] if recs else rules_version(live_head["backend"]),
                    paratext_postprocess=(live_head["paratext_postprocess"] or {}).get("rules"),
                    contents=toc is not None, corrected=os.path.exists(os.path.join(root, "data", "annotations", f"{iid}.jsonl")))
@@ -244,7 +348,7 @@ def work(args):
             dest = "books" if kind != "magazine" else "stories" if r.get("corpus") == "story-level" else "parallel"
             parts[dest].write(json.dumps(r, ensure_ascii=False) + "\n")
             light.append((iid, dest, r.get("type"), r.get("n_words") or 0, r["ocr_quality"], r["story_likely"], bool(r["merge_suspect"]),
-                          r.get("author"), r["author_norm"], r["reader_type"], bool(r.get("needs_look")), r.get("status") == "verified"))
+                          r.get("author"), r["author_id"], r["reader_type"], bool(r.get("needs_look")), r.get("status") == "verified", len(r["authors_norm"])))
         issues.append(row)
     for f in parts.values():
         f.close()
@@ -351,7 +455,7 @@ def variants(counts, least=1):
             ks = sorted(ks)
             for i, a in enumerate(ks):
                 for b in ks[i + 1:]:
-                    if abs(len(a) - len(b)) <= 1 and a.split()[-1][:1] == b.split()[-1][:1]:
+                    if abs(len(a) - len(b)) <= 1 and (a.split()[-1][:1] == b.split()[-1][:1] or a.replace(" ", "") == b.replace(" ", "")):
                         pairs.add((a, b))
     return sorted(((a, counts[a], b, counts[b]) if counts[a] >= counts[b] else (b, counts[b], a, counts[a]) for a, b in pairs),
                   key=lambda x: (-x[1], x[0], x[2]))
@@ -362,7 +466,7 @@ def table(light, key_of, names):
     T = defaultdict(lambda: Counter())
     ocr = defaultdict(list)
     seen = defaultdict(set)
-    for iid, dest, typ, n, q, likely, merge, _a, _an, _rd, _nl, _v in light:
+    for iid, dest, typ, n, q, likely, merge, _a, _an, _rd, _nl, _v, _na in light:
         if dest == "books":
             continue
         k = key_of(iid)
@@ -434,13 +538,23 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
     chunks = [active[i:i + size] for i in range(0, len(active), size)]
     os.makedirs(out_root, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix=".parts-", dir=out_root)
-    jobs = [(k, [(m, kinds.get(m["id"], "magazine")) for m in ch], root, tmp, line, readings, read_words) for k, ch in enumerate(chunks)]
+    gaps_doc = read_json(os.path.join(root, "data", "corpus", "p52-2026-10-16", "ocr_coverage.json")) or {}
+    gaps = gaps_doc.get("items") or {}
+    kchunks = [[(m, kinds.get(m["id"], "magazine")) for m in ch] for ch in chunks]
     t0 = time.time()
-    if workers > 1:
-        with Pool(workers) as pool:
-            res = sorted(pool.imap_unordered(work, jobs), key=lambda x: x[0])
-    else:
-        res = [work(j) for j in jobs]
+    pool = Pool(workers) if workers > 1 else None
+    try:
+        raw = Counter()
+        for c in (pool.imap_unordered(count_authors, [(ch, root) for ch in kchunks]) if pool else map(count_authors, [(ch, root) for ch in kchunks])):
+            raw.update(c)
+        amerge, refused = author_table(root)
+        proposed = {b: a for b, a in merges(raw).items() if b not in amerge and (b, a) not in refused}
+        jobs = [(k, ch, root, tmp, line, readings, read_words, amerge, gaps) for k, ch in enumerate(kchunks)]
+        res = sorted(pool.imap_unordered(work, jobs), key=lambda x: x[0]) if pool else [work(j) for j in jobs]
+    finally:
+        if pool:
+            pool.close()
+            pool.join()
     rows = [r for _, iss, _ in res for r in iss]
     light = [x for _, _, li in res for x in li]
     stale = [r["id"] for r in rows if r["state"] == "stale export"]
@@ -457,7 +571,7 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
 
     # the items: one line each, set aside or not
     per = defaultdict(Counter)
-    for iid, dest, typ, n, q, likely, merge, _a, _an, rd, nl, ver in light:
+    for iid, dest, typ, n, q, likely, merge, _a, _an, rd, nl, ver, _na in light:
         c = per[iid]
         c["records"] += 1
         c["words"] += n
@@ -483,13 +597,14 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
             s, c = state.get(iid, {}), per[iid]
             row.update(status="in the corpus" if s.get("state") == "ok" else f"in the corpus, {s.get('state')}", kind=s.get("kind"),
                        rules_version=s.get("rules_version"), paratext_postprocess=s.get("paratext_postprocess"), contents_reading=s.get("contents"),
-                       corrected_by_people=s.get("corrected"), records=c["records"], words=c["words"], story_records=c["story_records"],
+                       corrected_by_people=s.get("corrected"), pages=(gaps.get(iid) or {}).get("pages"), empty_pages=(gaps.get(iid) or {}).get("empty"),
+                       ocr_status=(gaps.get(iid) or {}).get("status"), records=c["records"], words=c["words"], story_records=c["story_records"],
                        story_words=c["story_words"], story_share=round(c["story_words"] / c["words"], 3) if c["words"] else None,
                        story_likely_records=c["story_likely_records"], story_likely_words=c["story_likely_words"],
                        merge_suspect_records=c["merge_suspect_records"], read_records=c["read_records"], needs_look=c["needs_look"], verified=c["verified"])
         issue_rows.append(row)
     cols = ["id", "ia_identifier", "magazine", "cover_date", "year", "decade", "genre", "format", "status", "set_aside_class", "kind", "rules_version",
-            "paratext_postprocess", "contents_reading", "corrected_by_people", "records", "words", "story_records", "story_words", "story_share",
+            "paratext_postprocess", "contents_reading", "corrected_by_people", "pages", "empty_pages", "ocr_status", "records", "words", "story_records", "story_words", "story_share",
             "story_likely_records", "story_likely_words", "merge_suspect_records", "read_records", "needs_look", "verified"]
     write_csv(os.path.join(out, "issues.csv"), issue_rows, cols)
 
@@ -514,14 +629,17 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
 
     # the authors
     forms, acount, scount = defaultdict(Counter), Counter(), Counter()
-    for iid, dest, typ, n, q, likely, merge, a, an, _rd, _nl, _v in light:
+    for iid, dest, typ, n, q, likely, merge, a, an, _rd, _nl, _v, _na in light:
         if an:
             forms[an][a] += 1
             acount[an] += 1
             scount[an] += dest == "stories"
-    write_csv(os.path.join(out, "authors.csv"), [{"author_norm": k, "records": acount[k], "story_records": scount[k], "printed_forms": len(forms[k]),
+    write_csv(os.path.join(out, "authors.csv"), [{"author_id": k, "records": acount[k], "story_records": scount[k], "printed_forms": len(forms[k]),
                                                  "most_frequent_form": forms[k].most_common(1)[0][0]} for k in sorted(acount, key=lambda k: (-acount[k], k))])
     var = variants(acount)
+    for fname, mm in (("author_merges.csv", amerge), ("author_merges_proposed.csv", proposed)):
+        write_csv(os.path.join(out, fname), [{"form": b, "records": raw[b], "canonical_form": a, "its_records": raw[a]} for b, a in sorted(mm.items(), key=lambda x: (-raw[x[1]], x[1], x[0]))],
+                  ["form", "records", "canonical_form", "its_records"])
     write_csv(os.path.join(out, "author_variants.csv"), [{"author_norm": a, "records": na, "one_letter_apart": b, "its_records": nb} for a, na, b, nb in var],
               ["author_norm", "records", "one_letter_apart", "its_records"])
 
@@ -543,7 +661,7 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
         "magazine_issues_postprocessed": sum(1 for r in in_mag if r.get("paratext_postprocess")),
         "magazine_issues_without_contents_reading": sum(1 for r in in_mag if r["status"] == "in the corpus" and not r.get("contents_reading")),
         "magazine_issues_without_a_story_record": sum(1 for r in in_mag if r["status"] == "in the corpus" and not r.get("story_records")),
-        "story_level": {"records": len(st), "words": sum(x[3] for x in st), "with_author_norm": known, "authors": len({x[8] for x in st if x[8]}),
+        "story_level": {"records": len(st), "words": sum(x[3] for x in st), "with_author_norm": known, "authors": len({x[8] for x in st if x[8]}), "joint_bylines": sum(1 for x in st if x[12] > 1),
                         "verified_by_people": sum(1 for x in st if x[11]), "needs_look": sum(1 for x in st if x[10])},
         "parallel": {"records": len(mags) - len(st), "words": sum(x[3] for x in mags if x[1] != "stories"), "by_type": dict(Counter(x[2] for x in mags if x[1] != "stories").most_common()),
                      "words_by_type": dict(words_by_type.most_common())},
@@ -554,12 +672,22 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
                          "share_of_story_words_if_all_were_stories": None},
         "merge_suspect": {"story_records": sum(1 for x in st if x[6]), "story_words": sum(x[3] for x in st if x[6]),
                           "feature_records": sum(1 for x in mags if x[6] and x[1] != "stories"), "issues": len({x[0] for x in mags if x[6]})},
-        "author_norm": {"keys": len(acount), "pairs_one_letter_apart": len(var)},
+        "authors": {"author_norm": len(raw), "author_id": len(acount), "merges_applied_from_the_reviewed_table": sum(1 for b in amerge if raw[b]),
+                    "records_merged": sum(raw[b] for b in amerge), "merges_proposed": len(proposed), "records_in_proposed_merges": sum(raw[b] for b in proposed),
+                    "pairs_one_letter_apart": len(var)},
+        "ocr_coverage": {"measured": gaps_doc.get("written"), "rules": gaps_doc.get("rules"),
+                         "magazine_issues": dict(Counter(r.get("ocr_status") for r in in_mag if r.get("ocr_status")).most_common()),
+                         "pages": sum(r.get("pages") or 0 for r in in_mag), "pages_without_output": sum(r.get("empty_pages") or 0 for r in in_mag),
+                         "pages_without_output_in_failed_and_incomplete": sum(r.get("empty_pages") or 0 for r in in_mag
+                                                                              if r.get("ocr_status") in ("recognition_failed", "recognition_incomplete"))},
+        "magazine_issues_earlier_rules": {"all": sum(1 for r in in_mag if r["status"] == "in the corpus" and r.get("rules_version") != "2.15"),
+                                          "with_the_2.15_postprocess": sum(1 for r in in_mag if r.get("rules_version") != "2.15" and r.get("paratext_postprocess")),
+                                          "corrected_by_people": sum(1 for r in in_mag if r["status"] == "in the corpus" and r.get("rules_version") != "2.15" and r.get("corrected_by_people"))},
     }
     sl = counts["story_likely"]
     if counts["story_level"]["words"] + sl["words"]:
         sl["share_of_story_words_if_all_were_stories"] = round(sl["words"] / (counts["story_level"]["words"] + sl["words"]), 4)
-    for name in ("issues.csv", "authors.csv", "author_variants.csv") + tuple(f"tables/{t}.csv" for t in tabs):
+    for name in ("issues.csv", "authors.csv", "author_variants.csv", "author_merges.csv", "author_merges_proposed.csv") + tuple(f"tables/{t}.csv" for t in tabs):
         p = os.path.join(out, name)
         files[name] = {"lines": sum(1 for _ in open(p, encoding="utf-8")), "bytes": os.path.getsize(p), "sha256": sha256_of(p)}
     evidence = {}
@@ -611,7 +739,9 @@ def datasheet(man):
          "names them and the titles still to be checked.", "",
          "## How it was assembled", "",
          "- Magazine issues by the rules that assembled them: " + ", ".join(f"{k}: {v:,}" for k, v in c["magazine_issues_by_rules"].items())
-         + f". {c['magazine_issues_postprocessed']:,} issues carry the paratext post-process of rules 2.15 (the issues the continuity guard held at earlier rules).",
+         + f". {c['magazine_issues_earlier_rules']['all']:,} issues are live at earlier rules (held by the continuity guard, or corrected by people before a later install: "
+         f"{c['magazine_issues_earlier_rules']['corrected_by_people']:,}); {c['magazine_issues_earlier_rules']['with_the_2.15_postprocess']:,} of them were changed by the paratext "
+         "post-process of rules 2.15, the others had nothing for it to change or were not reached by it.",
          f"- {c['magazine_issues_without_contents_reading']:,} magazine issues have no contents reading; {c['magazine_issues_without_a_story_record']:,} have no story record; "
          f"{len(c['items_without_records'])} items have no records at all" + (": " + ", ".join(c["items_without_records"][:8]) if c["items_without_records"] else "") + ".", "",
          "## Known limits, with their numbers", "",
@@ -631,8 +761,16 @@ def datasheet(man):
           f"4. **Reading quality.** `ocr_quality` is the share of a record's alphabetic tokens that are dictionary words; over the story records its deciles are "
           + ", ".join(f"{v:.3f}" for v in c["ocr_quality_of_stories"]["deciles"]) + f"; {c['ocr_quality_of_stories'].get('under_%.2f' % man['settings']['ocr_low'], 0):,} "
           f"story records are under {man['settings']['ocr_low']:.2f}. The accuracy against hand-transcribed pages is not yet measured.",
-          f"5. **Authors.** `author_norm` is the printed by-line normalised; pseudonyms and house names are not resolved. author_variants.csv lists "
-          f"{c['author_norm']['pairs_one_letter_apart']:,} pairs one letter apart, none merged.", "",
+          f"5. **Authors.** Three layers: the by-line as printed (`author`); `author_norm`, the by-line normalised mechanically (credits, titles and degrees cut; "
+          f"{c['authors']['author_norm']:,} forms); `author_id`, after the merges a person has confirmed in config/author_table.json ({c['authors']['merges_applied_from_the_reviewed_table']:,} "
+          f"applied, {c['authors']['records_merged']:,} records; {c['authors']['author_id']:,} ids). The release proposes {c['authors']['merges_proposed']:,} further merges of misread forms "
+          f"({c['authors']['records_in_proposed_merges']:,} records; author_merges_proposed.csv) and applies none of them. Pseudonyms and house names are not resolved: `author_id` is a "
+          f"name, not yet a writer. {s['joint_bylines']:,} story records have a joint by-line (`authors_norm`).",
+          "6. **OCR coverage.** " + (f"Measured {c['ocr_coverage']['measured']} (scripts/ocr_coverage.py): magazine issues by OCR status — "
+          + ", ".join(f"{k} {v:,}" for k, v in c["ocr_coverage"]["magazine_issues"].items()) + f". {c['ocr_coverage']['pages_without_output']:,} of {c['ocr_coverage']['pages']:,} "
+          f"pages are without OCR output, {c['ocr_coverage']['pages_without_output_in_failed_and_incomplete']:,} of them in the issues with status recognition_failed or "
+          "recognition_incomplete (`ocr_status` in issues.csv, `issue_ocr_status` on the records): the reading server answered with empty pages and the run recorded them as "
+          "read. Until those issues are read again their text is missing from the corpus." if c["ocr_coverage"]["measured"] else "Not measured for this release."), "",
           "## Measured elsewhere", ""] + [f"- {m['what']}: {m['figure']} ({m['source']})." for m in man["measured_elsewhere"]] + ["",
           f"The readings of long features: {rd['readings']:,} records read by Sujin Kang; {rd['attached_to_live_records']:,} are attached to the live record as `reader_type`.", "",
           "## Files", "", "| file | lines | bytes | sha256 |", "|---|---|---|---|"]
@@ -652,7 +790,11 @@ def summary(man, out):
              f"story_likely: {sl['records']:,} records, {sl['words']:,} words, {sl['issues']:,} issues ({pct(sl['words'], sl['words'] + s['words'])} of story words if all were stories)",
              f"merge_suspect: {ms['story_records']:,} story records ({ms['story_words']:,} words), {ms['feature_records']:,} feature records, {ms['issues']:,} issues",
              f"ocr_quality of stories, deciles: {c['ocr_quality_of_stories']['deciles']} | under {OCR_LOW}: {c['ocr_quality_of_stories'].get('under_%.2f' % OCR_LOW)}",
-             f"authors: {s['authors']:,} author_norm among stories ({pct(s['with_author_norm'], s['records'])} of story records named) | pairs one letter apart {c['author_norm']['pairs_one_letter_apart']:,}"]
+             f"authors: {s['authors']:,} author_id among stories ({pct(s['with_author_norm'], s['records'])} of story records named; {s['joint_bylines']:,} joint by-lines) | "
+             f"merges applied from the reviewed table {c['authors']['merges_applied_from_the_reviewed_table']:,} | proposed, not applied {c['authors']['merges_proposed']:,} "
+             f"({c['authors']['records_in_proposed_merges']:,} records) | pairs one letter apart {c['authors']['pairs_one_letter_apart']:,}",
+             f"OCR status of the magazine issues: {c['ocr_coverage']['magazine_issues'] or 'not measured'} | pages without output "
+             f"{c['ocr_coverage']['pages_without_output']:,} of {c['ocr_coverage']['pages']:,}"]
     for name, v in man["readings_of_long_features"]["samples"].items():
         lines.append(f"readings, {name}: read {v['read']} of {v['drawn']}, stories {v['by_reading'].get('story', 0)}")
     lines.append("by decade (issues | story words | story_likely share | merge-suspect story records | earlier rules | stories under 0.90):")
@@ -756,6 +898,24 @@ def selftest():
         assert again is None and "older than their live records" in why and not os.path.exists(os.path.join(root, "data", "release", "1.0rc-test2", "manifest.json"))
         two, out2 = build(root, "1.0rc-test3", workers=2, allow_stale=True, log=lambda *_: None)
         assert two["counts"]["items_with_stale_export"] == ["aa_1930_01"] and two["counts"]["story_level"]["records"] == 1
+        assert author_norm("David H. Keller, M.D.") == "david h keller" and author_norm("Capt. S. P. Meek, U.S.A.") == "s p meek" and author_norm("Edward E. Smith, Ph.D.") == "edward e smith"
+        cnt = Counter({"edmond hamilton": 224, "edmond hamelton": 1, "edmund hamilton": 3, "john a thompson": 110, "john h thompson": 2, "l sprague de camp": 149,
+                       "l sprague decamp": 2, "poul anderson": 101, "paul anderson": 5, "lee owens": 42, "lee owen": 1})
+        assert merges(cnt) == {"edmond hamelton": "edmond hamilton", "l sprague decamp": "l sprague de camp", "lee owen": "lee owens"}, merges(cnt)
+        assert S[0]["author_id"] == "john smith" and S[0]["authors_norm"] == ["john smith"] and S[0]["issue_ocr_status"] is None
+        assert "author_merges_proposed.csv" in man["files"] and man["counts"]["ocr_coverage"]["measured"] is None and man["counts"]["authors"]["merges_applied_from_the_reviewed_table"] == 0
+        assert authors_norm("J. U. Giesy and Junius B. Smith") == ["j u giesy", "junius b smith"] and authors_norm("Edwin Balmer & Philip Wylie") == ["edwin balmer", "philip wylie"]
+        assert authors_norm("Rod and Gun") == ["rod and gun"] and authors_norm("THE EDITOR") == [] and authors_norm('John Smith, Author of "Sand and Sea"') == ["john smith"]
+        put("config/author_table.json", {"merges": {"john smyth": "john smith", "mary jones": "john smyth"}, "rejected": [["a b", "c d"]]})
+        put("data/corpus/p52-2026-10-16/ocr_coverage.json", {"written": "2026-12-14T13:00:00", "rules": {}, "items": {
+            "aa_1930_01": {"pages": 20, "empty": 1, "status": "complete"}, "aa_1941_05": {"pages": 30, "empty": 29, "status": "recognition_failed"}}})
+        for iid in ("aa_1930_01",):
+            os.utime(os.path.join(root, "data", "export", "corpus", f"{iid}.jsonl"), (time.time() + 120, time.time() + 120))
+        m4, out4 = build(root, "1.0rc-test4", workers=1, log=lambda *_: None)
+        P4 = {r["story_id"]: r for f in ("stories", "parallel") for r in map(json.loads, open(os.path.join(out4, f + ".jsonl"), encoding="utf-8"))}
+        assert P4["aa_1930_01_a002"]["author_norm"] == "john smyth" and P4["aa_1930_01_a002"]["author_id"] == "john smith" and P4["aa_1941_05_a001"]["author_id"] == "john smith"
+        assert P4["aa_1941_05_a001"]["issue_ocr_status"] == "recognition_failed" and m4["counts"]["ocr_coverage"]["magazine_issues"] == {"complete": 1, "recognition_failed": 1}
+        assert m4["counts"]["authors"]["merges_applied_from_the_reviewed_table"] == 2 and "recognition_failed 1" in open(os.path.join(out4, "DATASHEET.md"), encoding="utf-8").read()
         assert author_norm("By Dr. H. Bedford-Jones") == "h bedford jones" and author_norm("Author of \"X\"") is None and author_norm("A. B.") is None
         assert rules_version("rules_v2.15") == "2.15" and rules_version("rules_v2.6 + the model's changes (join)") == "2.6"
         assert same_title("FLIGHT FROM FARISHA", "Flight from Farisha (Short Novel)") and not same_title("A Bedtime Story", "Flight from Farisha")
