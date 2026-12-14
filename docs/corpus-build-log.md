@@ -2397,3 +2397,37 @@ only a space; on the first candidate's counts 285 forms, 326 records: edmond ham
 gernsbach → hugo gernsback) and applies none; a rule that reads counts would give other merges at every release, a
 reviewed table does not. Pseudonyms and house names (main.tex 4.1: shared authorship is judged on the writer, through
 the reference works) are the author table's later rows, not this step.
+
+### 2026-12-14 (afternoon, 2) — OCR coverage measured; the issues are read again, a trial first
+
+**The measure** (scripts/ocr_coverage.py, 13:46): 6,565 items, 910,660 pages, 17,490 without OCR output (1.9%),
+15,191 of them in items not complete. Magazine issues: complete 5,843, recognition_failed 79, recognition_incomplete
+3, low_text_yield 1, not_processed 4; books and volumes: complete 613, failed 13, incomplete 7, low yield 2. The 79
+failed magazine issues have 13,242 pages, 12,417 without output; the archive's OCR text of the same scans is 45.1 MB,
+ours 1.9 MB — some 7 million words, 1.5% of the corpus. 59 are empty throughout, 20 in part. They fall on every day of
+the run (4–17 October) and in every decade: a fault that came back all through the run, about one item in sixty; the
+readings took 0.06–0.4 s a page against about 1 s; the run's events hold no error for them. None is corrected by
+people. Most "incomplete" and "low yield" items are books whose text is there (plates and blank leaves in a row);
+two magazine issues among them are to be read again (Argosy All-Story Weekly, November 1922, 176 of 374 pages;
+Startling Stories, spring 1955, 56 of 116).
+
+**The check that was missing** (patch 0066): pipeline/s02_layout_ocr.refuse_empty_reading — half of the pages or
+more without a region is a failed reading (items under eight pages are not judged); run_corpus.read_issue calls it
+after validate_outputs, so such a reading is marked failed and tried again instead of recorded as read.
+
+**Reading again** (Sujin Kang, 14 December: "no need to wait; on the GPU again"). scripts/reread_issues.py, per
+issue: refused if corrected by people; what is there kept under data/corpus/p52-2026-10-16/ocr_reread/<id>/before/
+(layout, text, state, the rules' records and analysis, the live records; **moved there**: the model's decisions and
+the issue's evidence of recurring boxes, which name boxes of the old reading by page and index); s02 --force through
+a reading server; the reading measured, and an issue that comes back failed is not assembled; the state file's
+"read" written again with the earlier record kept, the later stages done again by run_corpus._post_job (clean,
+lemma, assembly with the rules of the tree). The reading server: a new container `surya-vllm-8025` on GPU 3 (the
+image and the model of the run's `surya-vllm-8020`, bound to 127.0.0.1:8025, a share of the card's memory that
+leaves what others hold on it); no other container is touched. First a trial of three issues — Argosy 12 July 1930
+and Comet July 1941 (empty throughout), Startling Stories spring 1955 (empty in part). To follow for the whole set:
+the cross-issue pass, the recount of recurring boxes and a second assembly with it, the model's check; until then
+these issues are published as "rules (not yet checked by the model)" and rule R-A does nothing in them.
+
+**Authors:** the pairing of misread forms is tightened to one edit (it took "robert casey" for "robert carse",
+which share a deletion and are two edits apart).
+

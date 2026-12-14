@@ -300,6 +300,35 @@ def adapt(iid, work_dir, expected_signature=None):
     return validate_outputs(iid, pages_dir)
 
 
+EMPTY_READING_MIN_PAGES = 8
+EMPTY_READING_SHARE = 0.5
+
+
+def pages_without_regions(iid):
+    """(pages, pages whose layout holds no region). 14 December 2026: in the run of 4–17 October the reading server
+    answered 92 items with empty pages (148 pages "read" in 11 seconds) and they were recorded as read — every file was
+    there and well formed. scripts/ocr_coverage.py measures it; refuse_empty_reading() keeps it from happening again."""
+    layout = os.path.join(ROOT, "data", "layout", iid)
+    n = empty = 0
+    for path in glob.glob(os.path.join(layout, "page_*.json")):
+        n += 1
+        try:
+            if os.path.getsize(path) < 200:
+                with open(path, encoding="utf-8") as f:
+                    empty += not (json.load(f).get("regions") or [])
+        except (OSError, ValueError):
+            empty += 1
+    return n, empty
+
+
+def refuse_empty_reading(iid):
+    """Raise when half of the pages or more came back without a region (items under eight pages are not judged)."""
+    n, empty = pages_without_regions(iid)
+    if n >= EMPTY_READING_MIN_PAGES and empty >= EMPTY_READING_SHARE * n:
+        raise RuntimeError(f"empty reading: the server returned no region for {empty} of {n} pages; not recorded as read")
+    return n, empty
+
+
 def run_issue(iid, force=False):
     pages_dir = os.path.join(ROOT, "data", "pages", iid)
     if not os.path.isdir(pages_dir):

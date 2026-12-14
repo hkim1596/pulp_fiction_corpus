@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Read again the issues the reading stage left without output, and assemble them (14 December 2026).
+
+scripts/ocr_coverage.py found 79 magazine issues and 13 books whose pages the reading server answered empty in the
+run of 4–17 October, recorded as read (build log, 14 December). This script does for a named set of issues what the
+run does for a new one — read (s02, Surya through a reading server), clean (s04), lemmatise (s04b), assemble (s08,
+the rules of this working tree) — and nothing for any other issue. Per issue, in this order:
+
+  1. refused when the issue is not in the corpus, is set aside, has corrections by people (data/annotations/<id>.jsonl
+     with a line in it; --allow-corrected lifts this for one run), or while an upgrade is under way;
+  2. what is there is kept: data/corpus/p52-2026-10-16/ocr_reread/<id>/before/ gets the layout, the text read, the
+     state file, the rules' records and their analysis, the live records, and — moved, not copied — the model's
+     decisions (data/assembly_v2/llm/<id>) and the issue's evidence of recurring boxes (box_recurrence/<id>.json):
+     both name boxes of the old reading by page and index and must not be applied to the new one. Until the model
+     reads the issue again it is published as "rules (not yet checked by the model)"; until the recurring boxes are
+     counted again rule R-A does nothing in it (the records say so in their flags);
+  3. the reading: `s02_layout_ocr.py --issue <id> --force` with SURYA_INFERENCE_URL set to --server;
+  4. the reading is measured (scripts/ocr_coverage.py): an issue that comes back `recognition_failed` again is
+     reported and not assembled;
+  5. the state file: "read" written again (with reread, the server, and the earlier record), "cleaned", "lemmatized",
+     "assembled" and "linked" taken out (kept under "before_reread"), then run_corpus._post_job cleans, lemmatises
+     and assembles and marks each;
+  6. one line per issue in data/corpus/p52-2026-10-16/ocr_reread/report.jsonl and an event "reread".
+
+Afterwards, once for the whole set (not done here): the cross-issue pass (`run_corpus.py --link`), the recount of the
+recurring boxes and a second assembly of these issues with it (R-A needs evidence for the new boxes), the model's
+check. The site's refresh publishes each issue when its assembly is newer than its live records.
+
+    python3 scripts/reread_issues.py --server http://127.0.0.1:8025/v1 --issues a,b,c
+    python3 scripts/reread_issues.py --server … --from-coverage [--status recognition_failed] [--also x,y] [--limit N]
+    python3 scripts/reread_issues.py --plan --from-coverage          # what would be read; nothing is touched
+    python3 scripts/reread_issues.py --selftest
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import ocr_coverage as COV  # noqa: E402
+
+RUN = os.path.join("data", "corpus", "p52-2026-10-16")
+WORK = os.path.join(RUN, "ocr_reread")
+REDO = ("cleaned", "lemmatized", "assembled", "linked")
+
+
+def read_json(p):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def write_json(p, obj):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(p + ".tmp", p)
+
+
+def corrected(root, iid):
+    p = os.path.join(root, "data", "annotations", f"{iid}.jsonl")
+    try:
+        return os.path.getsize(p) > 0
+    except OSError:
+        return False
+
+
+def selection(root, ids=None, from_coverage=False, statuses=("recognition_failed",), also=(), limit=0):
+    """(the issues to read with their meta, the ones refused with the reason)."""
+    sel = {m["id"]: m for m in json.load(open(os.path.join(root, "config", "corpus_issues.json"), encoding="utf-8"))["issues"]}
+    aside = {e["id"] for e in (read_json(os.path.join(root, "config", "corpus_set_aside.json")) or {}).get("issues", [])}
+    want = list(ids or [])
+    if from_coverage:
+        cov = (read_json(os.path.join(root, RUN, "ocr_coverage.json")) or {}).get("items") or {}
+        want += sorted(i for i, r in cov.items() if r.get("status") in statuses)
+    want += [i for i in also if i]
+    seen, todo, refused = set(), [], []
+    for iid in want:
+        if iid in seen:
+            continue
+        seen.add(iid)
+        if iid not in sel:
+            refused.append((iid, "not in the corpus list"))
+        elif iid in aside:
+            refused.append((iid, "set aside"))
+        elif not os.path.isdir(os.path.join(root, "data", "pages", iid)) or not any(n.lower().endswith((".jpg", ".jpeg", ".png")) for n in os.listdir(os.path.join(root, "data", "pages", iid))):
+            refused.append((iid, "no page images on disk"))
+        else:
+            todo.append(sel[iid])
+    if limit:
+        todo = todo[:limit]
+    return todo, refused
+
+
+def keep_before(root, iid):
+    """What is there, kept once: a second run on the same issue does not write over the first copy."""
+    d = os.path.join(root, WORK, iid, "before")
+    if os.path.exists(os.path.join(d, "kept.json")):
+        return d, False
+    os.makedirs(d, exist_ok=True)
+    pairs = [(os.path.join("data", "layout", iid), "layout"), (os.path.join("data", "text", iid, "routeA"), "routeA"),
+             (os.path.join("data", "corpus", "state", f"{iid}.json"), "state.json"),
+             (os.path.join("data", "assembly_v2", "rules", iid, "articles.json"), "rules_articles.json"),
+             (os.path.join("data", "assembly_v2", "rules", iid, "analysis.json"), "rules_analysis.json"),
+             (os.path.join("data", "articles", iid, "articles.json"), "live_articles.json"),
+             (os.path.join("data", "articles", iid, "published.json"), "live_published.json")]
+    kept = []
+    for src, name in pairs:
+        s, t = os.path.join(root, src), os.path.join(d, name)
+        if os.path.isdir(s):
+            shutil.copytree(s, t, dirs_exist_ok=True)
+            kept.append(name)
+        elif os.path.exists(s):
+            shutil.copy2(s, t)
+            kept.append(name)
+    # two things name boxes of the old reading by page and index and must not be applied to the new one: the model's
+    # decisions and the evidence of recurring boxes (rule R-A). Both are moved here, not copied.
+    llm = os.path.join(root, "data", "assembly_v2", "llm", iid)
+    if os.path.isdir(llm):
+        shutil.move(llm, os.path.join(d, "llm"))
+        kept.append("llm (moved)")
+    rec = os.path.join(root, RUN, "box_recurrence", f"{iid}.json")
+    if os.path.exists(rec):
+        shutil.move(rec, os.path.join(d, "box_recurrence.json"))
+        kept.append("box_recurrence.json (moved)")
+    write_json(os.path.join(d, "kept.json"), {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "kept": kept})
+    return d, True
+
+
+def reset_state(root, iid, read_rec):
+    """The state file after a second reading: "read" is the new record; the later stages are to be done again."""
+    p = os.path.join(root, "data", "corpus", "state", f"{iid}.json")
+    st = read_json(p) or {"id": iid, "stages": {}, "errors": []}
+    before = st.setdefault("before_reread", {})
+    for k in ("read",) + REDO:
+        if k in st["stages"]:
+            before.setdefault(k, st["stages"][k])               # the first reading's records are kept, once
+            if k != "read":
+                del st["stages"][k]
+    st["stages"]["read"] = read_rec
+    write_json(p, st)
+    return st
+
+
+def read_one(root, iid, server, timeout=3600, runner=None):
+    """s02 --force for one issue through the server. -> seconds. `runner` replaces the subprocess in the selftest."""
+    t0 = time.time()
+    if runner:
+        runner(iid)
+    else:
+        env = os.environ.copy()
+        env.update(PULP_ISSUES=os.path.join("config", "corpus_issues.json"), SURYA_INFERENCE_URL=server, SURYA_INFERENCE_KEEP_ALIVE="true")
+        env.setdefault("VLLM_GPU_TYPE", "h100")
+        r = subprocess.run([sys.executable, os.path.join(root, "pipeline", "s02_layout_ocr.py"), "--issue", iid, "--force"], cwd=root, env=env,
+                           capture_output=True, text=True, timeout=timeout)
+        if r.returncode != 0:
+            raise RuntimeError(f"s02 exit {r.returncode}: {(r.stderr or r.stdout)[-500:]}")
+    return round(time.time() - t0, 1)
+
+
+def reread(root, meta, server, assemble=True, allow_corrected=False, runner=None, post=None, log=print):
+    iid = meta["id"]
+    rec = {"id": iid, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "server": server}
+    if corrected(root, iid) and not allow_corrected:
+        rec["result"] = "refused: corrected by people"
+        return rec
+    b = COV.one((iid, root))[1] or {}
+    rec["before"] = {k: b.get(k) for k in ("pages", "empty", "longest_run", "text_bytes", "ia_bytes", "ratio", "status")}
+    keep_before(root, iid)
+    try:
+        secs = read_one(root, iid, server, runner=runner)
+    except Exception as e:
+        rec["result"] = f"reading failed: {type(e).__name__}: {str(e)[:400]}"
+        return rec
+    a = COV.one((iid, root))[1] or {}
+    rec["after"] = {k: a.get(k) for k in ("pages", "empty", "longest_run", "text_bytes", "ratio", "status")}
+    rec["seconds"], rec["seconds_per_page"] = secs, round(secs / a["pages"], 2) if a.get("pages") else None
+    if a.get("status") == "recognition_failed":
+        rec["result"] = "recognition_failed again: not assembled"
+        return rec
+    reset_state(root, iid, {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "pages": a.get("pages"), "seconds": secs, "server": server, "reread": True})
+    if not assemble:
+        rec["result"] = "read"
+        return rec
+    if post is None:
+        import run_corpus
+        post = run_corpus._post_job
+    _, stage, err = post(iid, meta)
+    if err:
+        rec["result"] = f"read; {stage} failed: {err[:300]}"
+        return rec
+    st = (read_json(os.path.join(root, "data", "corpus", "state", f"{iid}.json")) or {}).get("stages", {})
+    rec["records"], rec["story_records"] = (st.get("assembled") or {}).get("records"), (st.get("assembled") or {}).get("story_records")
+    rec["result"] = "read and assembled"
+    return rec
+
+
+def line(r):
+    b, a = r.get("before") or {}, r.get("after") or {}
+    return (f"{r['id']}: {r.get('result')} | pages {a.get('pages', b.get('pages'))} | without output {b.get('empty')} -> {a.get('empty')} | text against the archive's "
+            f"{b.get('ratio')} -> {a.get('ratio')} | {r.get('seconds_per_page')} s a page | records {r.get('records')}, stories {r.get('story_records')}")
+
+
+def selftest():
+    root = tempfile.mkdtemp(prefix="reread-")
+    try:
+        def put(rel, obj):
+            p = os.path.join(root, rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(obj if isinstance(obj, str) else json.dumps(obj))
+
+        def layout(iid, empties, n=12):
+            for k in range(1, n + 1):
+                e = k in empties
+                put(f"data/layout/{iid}/page_{k:04d}.json", {"page": k, "regions": [] if e else [{"label": "Text", "text": "x" * 300}]})
+                put(f"data/text/{iid}/routeA/page_{k:04d}.txt", "" if e else "x" * 400)
+                put(f"data/pages/{iid}/page_{k:04d}.jpg", "jpg")
+        ids = ("a_failed", "b_corrected", "c_aside", "d_stillfailed")
+        put("config/corpus_issues.json", {"issues": [{"id": i, "magazine": "M", "cover_date": "1930-01"} for i in ids] + [{"id": "e_nopages", "magazine": "M"}]})
+        put("config/corpus_set_aside.json", {"issues": [{"id": "c_aside"}]})
+        for i in ids:
+            layout(i, set(range(2, 13)))
+            put(f"data/corpus/state/{i}.json", {"id": i, "stages": {"downloaded": {"files": {"djvu_txt": {"bytes": 4000}}}, "imaged": {}, "read": {"ts": "2026-10-06T05:27:22", "seconds": 1.2},
+                                                                    "cleaned": {}, "lemmatized": {}, "assembled": {"records": 2}, "linked": {}}, "errors": []})
+            put(f"data/assembly_v2/rules/{i}/articles.json", {"articles": []})
+            put(f"data/assembly_v2/llm/{i}/pages.jsonl", "{}\n")
+            put(f"{RUN}/box_recurrence/{i}.json", {"1:3": {"share": 0.9}})
+        put("data/annotations/b_corrected.jsonl", '{"action": "verify"}\n')
+        put(f"{RUN}/ocr_coverage.json", {"items": {i: {"status": "recognition_failed"} for i in ids + ("e_nopages",)}})
+        todo, refused = selection(root, from_coverage=True, also=["zz_unknown", "a_failed"])
+        assert [m["id"] for m in todo] == ["a_failed", "b_corrected", "d_stillfailed"], todo
+        assert dict(refused) == {"c_aside": "set aside", "e_nopages": "no page images on disk", "zz_unknown": "not in the corpus list"}
+
+        def good(iid):
+            layout(iid, {7})
+
+        def post(iid, meta):
+            p = os.path.join(root, "data", "corpus", "state", f"{iid}.json")
+            st = json.load(open(p))
+            assert "cleaned" not in st["stages"] and "assembled" not in st["stages"] and st["stages"]["read"]["reread"] is True
+            st["stages"]["assembled"] = {"records": 40, "story_records": 9}
+            json.dump(st, open(p, "w"))
+            return iid, "assembled", None
+        r = reread(root, todo[0], "http://x/v1", runner=good, post=post)
+        assert r["result"] == "read and assembled" and r["before"]["status"] == "recognition_failed" and r["after"]["status"] == "complete" and r["story_records"] == 9, r
+        st = json.load(open(os.path.join(root, "data/corpus/state/a_failed.json")))
+        assert st["before_reread"]["read"]["ts"] == "2026-10-06T05:27:22" and st["before_reread"]["assembled"] == {"records": 2} and "linked" not in st["stages"]
+        d = os.path.join(root, WORK, "a_failed", "before")
+        assert json.load(open(os.path.join(d, "layout", "page_0002.json")))["regions"] == [] and os.path.isdir(os.path.join(d, "llm"))
+        assert not os.path.exists(os.path.join(root, RUN, "box_recurrence", "a_failed.json")) and os.path.exists(os.path.join(d, "box_recurrence.json"))
+        assert os.path.exists(os.path.join(root, RUN, "box_recurrence", "b_corrected.json"))
+        assert not os.path.exists(os.path.join(root, "data/assembly_v2/llm/a_failed")) and os.path.getsize(os.path.join(d, "routeA", "page_0002.txt")) == 0
+        assert reread(root, todo[1], "http://x/v1", runner=good, post=post)["result"] == "refused: corrected by people"
+        assert os.path.isdir(os.path.join(root, "data/assembly_v2/llm/b_corrected"))                    # a refused issue is not touched
+        r = reread(root, todo[2], "http://x/v1", runner=lambda iid: None, post=post)
+        assert r["result"] == "recognition_failed again: not assembled" and "cleaned" in json.load(open(os.path.join(root, "data/corpus/state/d_stillfailed.json")))["stages"]
+        good("a_failed")
+        r2 = reread(root, todo[0], "http://x/v1", runner=good, post=post)                                # a second run keeps the first copy
+        assert json.load(open(os.path.join(d, "layout", "page_0002.json")))["regions"] == [] and r2["before"]["status"] == "complete"
+        assert json.load(open(os.path.join(root, "data/corpus/state/a_failed.json")))["before_reread"]["read"]["ts"] == "2026-10-06T05:27:22"
+        assert "without output 11 -> 1" in line(r)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    print("selftest ok")
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--server", help="the reading server, e.g. http://127.0.0.1:8025/v1")
+    ap.add_argument("--issues", default="", help="comma-separated ids")
+    ap.add_argument("--from-coverage", action="store_true", help="the issues of ocr_coverage.json with --status")
+    ap.add_argument("--status", default="recognition_failed", help="comma-separated OCR statuses for --from-coverage")
+    ap.add_argument("--also", default="", help="more ids, comma-separated")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--no-assemble", action="store_true", help="read and measure only")
+    ap.add_argument("--allow-corrected", action="store_true")
+    ap.add_argument("--plan", action="store_true", help="print what would be read; touch nothing")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        sys.exit(0 if selftest() else 1)
+    if not os.path.exists(os.path.join(ROOT, "config", "corpus_issues.json")):
+        sys.exit("STOP: config/corpus_issues.json is not here: the corpus list and its data are on the server")
+    todo, refused = selection(ROOT, [x for x in a.issues.split(",") if x], a.from_coverage, tuple(a.status.split(",")), a.also.split(","), a.limit)
+    for iid, why in refused:
+        print(f"refused: {iid}: {why}")
+    held = [m["id"] for m in todo if corrected(ROOT, m["id"])]
+    print(f"to read: {len(todo)} issues, {sum(len(os.listdir(os.path.join(ROOT, 'data', 'pages', m['id']))) for m in todo):,} page images"
+          + (f"; corrected by people (refused unless --allow-corrected): {held}" if held else ""))
+    if a.plan:
+        for m in todo:
+            print(" ", m["id"])
+        return
+    if not a.server:
+        sys.exit("give --server")
+    if os.path.exists(os.path.join(ROOT, "data", "corpus", "CONTINUITY_UPGRADE")):
+        sys.exit("STOP: CONTINUITY_UPGRADE is set: an upgrade of the assembly is under way")
+    from corpus_lib import event
+    rep = os.path.join(ROOT, WORK, "report.jsonl")
+    os.makedirs(os.path.dirname(rep), exist_ok=True)
+    counts = {}
+    for k, m in enumerate(todo, 1):
+        if os.path.exists(os.path.join(ROOT, "data", "corpus", "STOP_REREAD")):
+            print("STOP_REREAD is there: stopped before", m["id"])
+            break
+        r = reread(ROOT, m, a.server, assemble=not a.no_assemble, allow_corrected=a.allow_corrected)
+        with open(rep, "a", encoding="utf-8") as f:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        event("reread", issue=m["id"], result=r.get("result"), before=(r.get("before") or {}).get("empty"), after=(r.get("after") or {}).get("empty"))
+        counts[r["result"].split(":")[0]] = counts.get(r["result"].split(":")[0], 0) + 1
+        print(f"[{k}/{len(todo)}] " + line(r), flush=True)
+    print("REREAD-DONE", counts)
+
+
+if __name__ == "__main__":
+    main()

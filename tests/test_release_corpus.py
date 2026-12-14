@@ -51,6 +51,7 @@ def test_degrees_are_cut_and_misreadings_proposed_only_inside_a_word():
     assert R.author_norm("M. D.") is None                                    # nothing but a degree names no one
     assert R.mergeable("edmond hamilton", "edmond hamelton") and R.mergeable("l sprague de camp", "l sprague decamp")
     assert not R.mergeable("john a thompson", "john h thompson") and not R.mergeable("robert e howard", "robert b howard")
+    assert not R.mergeable("robert casey", "robert carse") and R.one_edit("hamelton", "hamilton") and R.one_edit("murrray", "murray") and not R.one_edit("casey", "carse")
     c = Counter({"hugo gernsback": 133, "hugo gernsbach": 1, "poul anderson": 101, "paul anderson": 5, "willy ley": 149, "willy lev": 1,
                  "nat schachner": 53, "nat schacner": 1, "nat schechner": 1})
     assert R.merges(c) == {"hugo gernsbach": "hugo gernsback", "nat schacner": "nat schachner", "nat schechner": "nat schachner"}
@@ -72,3 +73,28 @@ def test_joint_bylines_and_the_reviewed_table(tmp_path):
     m, refused = R.author_table(str(tmp_path))
     assert m == {"a b cdef": "a b cdeh", "a b cdeg": "a b cdeh"} and refused == {("p q", "r s")}
     assert R.author_table(str(tmp_path / "nothing")) == ({}, set())
+
+
+def test_reread_issues_selftest():
+    import reread_issues as RR
+    assert RR.selftest()
+
+
+def test_an_empty_reading_is_refused(tmp_path, monkeypatch):
+    import json
+    import pytest
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
+    import s02_layout_ocr as S2
+    monkeypatch.setattr(S2, "ROOT", str(tmp_path))
+
+    def layout(iid, n, empties):
+        d = tmp_path / "data" / "layout" / iid
+        d.mkdir(parents=True)
+        for k in range(1, n + 1):
+            (d / f"page_{k:04d}.json").write_text(json.dumps({"page": k, "regions": [] if k in empties else [{"label": "Text", "text": "x" * 300}]}))
+    layout("empty", 148, set(range(2, 149)))
+    layout("plates", 148, {3, 4, 77, 148})
+    layout("card", 4, {1, 2, 3, 4})
+    with pytest.raises(RuntimeError, match="empty reading: the server returned no region for 147 of 148 pages"):
+        S2.refuse_empty_reading("empty")
+    assert S2.refuse_empty_reading("plates") == (148, 4) and S2.refuse_empty_reading("card") == (4, 4)

@@ -178,7 +178,17 @@ def mergeable(a, b):
     if len(x) != len(y):
         return a.replace(" ", "") == b.replace(" ", "")
     diff = [(u, v) for u, v in zip(x, y) if u != v]
-    return len(diff) == 1 and min(len(diff[0][0]), len(diff[0][1])) >= 4
+    return len(diff) == 1 and min(len(diff[0][0]), len(diff[0][1])) >= 4 and one_edit(*diff[0])
+
+
+def one_edit(u, v):
+    """One letter changed, added or dropped — not two ("casey" and "carse" share a deletion and are two edits apart)."""
+    if len(u) == len(v):
+        return sum(c != d for c, d in zip(u, v)) == 1
+    if abs(len(u) - len(v)) != 1:
+        return False
+    s, l = (u, v) if len(u) < len(v) else (v, u)
+    return any(l[:i] + l[i + 1:] == s for i in range(len(l)))
 
 
 def merges(counts, frequent=10, rare=2):

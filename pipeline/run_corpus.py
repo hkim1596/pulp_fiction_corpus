@@ -156,8 +156,9 @@ def read_issue(iid, server_url):
     r = types.SimpleNamespace(returncode=proc.returncode, stdout=out, stderr=err)
     if r.returncode != 0:
         raise RuntimeError(f"s02 exit {r.returncode}: {(r.stderr or r.stdout)[-600:]}")
-    from s02_layout_ocr import validate_outputs
+    from s02_layout_ocr import validate_outputs, refuse_empty_reading
     got = validate_outputs(iid, issue_dirs(iid)["pages"])
+    refuse_empty_reading(iid)         # 14 December 2026: a server that answers with empty pages is a failed reading
     return {"pages": got, "seconds": round(time.time() - t0, 1), "server": server_url or "spawned"}
 
 
