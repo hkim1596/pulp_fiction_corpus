@@ -13,6 +13,8 @@ the state file data/corpus/state/<id>.json:
 
     pages            layout files
     empty            pages whose layout has no region
+    black            of those, the pages whose image is black all over (the cause found on 14 December: a bitonal
+                     leaf saved with the values 0 and 1 — pipeline/s01c_fetch.normalise_levels)
     longest_run      the longest run of consecutive pages without a region
     text_bytes       the bytes of the text read (routeA)
     ia_bytes         the bytes of the Internet Archive's own OCR text of the same scan (djvu_txt), when recorded
@@ -69,6 +71,40 @@ def classify(pages, empty, run, ratio):
     return "complete"
 
 
+BLACK_BYTES = 80_000       # a black page of 1500 by 2200 is a JPEG of about 19 kB; a larger file is not looked at
+BLACK_SHARE = 0.98         # of the pixels under BLACK_LEVEL
+BLACK_LEVEL = 16
+
+
+def is_black(path):
+    """A page image that is black all over (a bitonal leaf saved with the values 0 and 1: s01c_fetch.normalise_levels)."""
+    try:
+        if os.path.getsize(path) > BLACK_BYTES:
+            return False
+        from PIL import Image
+        with Image.open(path) as im:
+            im.draft("L", (max(1, im.width // 8), max(1, im.height // 8)))
+            h = im.convert("L").histogram()
+        return sum(h[:BLACK_LEVEL]) >= BLACK_SHARE * sum(h)
+    except Exception:
+        return False
+
+
+def black_pages(root, iid):
+    """The page numbers of an item whose image is black."""
+    d = os.path.join(root, "data", "pages", iid)
+    out = []
+    try:
+        names = sorted(os.listdir(d))
+    except OSError:
+        return out
+    for n in names:
+        m = re.fullmatch(r"page_(\d+)\.(?:jpe?g|png)", n, re.I)
+        if m and is_black(os.path.join(d, n)):
+            out.append(int(m.group(1)))
+    return out
+
+
 def one(args):
     iid, root = args
     d = os.path.join(root, "data", "layout", iid)
@@ -76,7 +112,7 @@ def one(args):
         names = sorted(n for n in os.listdir(d) if re.fullmatch(r"page_\d+\.json", n))
     except OSError:
         return iid, None
-    empty, run, best = 0, 0, 0
+    empty, run, best, black = 0, 0, 0, 0
     for n in names:
         p = os.path.join(d, n)
         e = False
@@ -87,6 +123,7 @@ def one(args):
             e = True
         if e:
             empty += 1
+            black += is_black(os.path.join(root, "data", "pages", iid, n[:-5] + ".jpg"))   # only pages without output are looked at
             run += 1
             best = max(best, run)
         else:
@@ -106,7 +143,7 @@ def one(args):
     rd = st.get("read") or {}
     pages = len(names)
     ratio = round(tb / ia, 3) if ia else None
-    return iid, {"pages": pages, "empty": empty, "longest_run": best, "text_bytes": tb, "ia_bytes": ia, "ratio": ratio,
+    return iid, {"pages": pages, "empty": empty, "black": black, "longest_run": best, "text_bytes": tb, "ia_bytes": ia, "ratio": ratio,
                  "read": (rd.get("ts") or "")[:10] or None, "read_seconds": rd.get("seconds"),
                  "seconds_per_page": round(rd["seconds"] / pages, 3) if rd.get("seconds") and pages else None,
                  "status": classify(pages, empty, best, ratio)}
@@ -131,7 +168,7 @@ def build(root, workers=4):
         res = [one(j) for j in jobs]
     items = {}
     for iid, r in res:
-        r = r or {"pages": 0, "empty": 0, "longest_run": 0, "text_bytes": 0, "ia_bytes": None, "ratio": None, "read": None, "read_seconds": None,
+        r = r or {"pages": 0, "empty": 0, "black": 0, "longest_run": 0, "text_bytes": 0, "ia_bytes": None, "ratio": None, "read": None, "read_seconds": None,
                   "seconds_per_page": None, "status": "not_processed"}
         r["kind"] = kinds.get(iid, "magazine")
         r["magazine"], r["cover_date"] = meta[iid].get("magazine"), meta[iid].get("cover_date")
@@ -144,6 +181,9 @@ def build(root, workers=4):
            "counts": {"items": len(items), "magazine_issues": {c: n for (m, c), n in sorted(by.items()) if m},
                       "books_and_volumes": {c: n for (m, c), n in sorted(by.items()) if not m},
                       "pages": sum(r["pages"] for r in items.values()), "empty_pages": sum(r["empty"] for r in items.values()),
+                      "black_pages": sum(r["black"] for r in items.values()), "items_with_black_pages": sum(1 for r in items.values() if r["black"]),
+                      "black_pages_in_complete_items": sum(r["black"] for r in items.values() if r["status"] == "complete"),
+                      "complete_items_with_black_pages": sum(1 for r in items.values() if r["status"] == "complete" and r["black"]),
                       "empty_pages_in_failed_and_incomplete": sum(r["empty"] for r in bad.values() if r["status"] != "low_text_yield"),
                       "by_day_read": dict(sorted(Counter(r["read"] or "?" for r in bad.values()).items())),
                       "by_magazine": dict(Counter(r["magazine"] for r in bad.values()).most_common(40))},
@@ -156,12 +196,12 @@ def write(root, doc):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(doc, open(p + ".tmp", "w", encoding="utf-8"), ensure_ascii=False)
     os.replace(p + ".tmp", p)
-    rows = sorted(((i, r) for i, r in doc["items"].items() if r["status"] != "complete"), key=lambda x: (x[1]["status"], x[0]))
+    rows = sorted(((i, r) for i, r in doc["items"].items() if r["status"] != "complete" or r["black"]), key=lambda x: (x[1]["status"], x[0]))
     with open(p[:-5] + ".csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["id", "ocr_status", "kind", "magazine", "cover_date", "pages", "empty", "longest_run", "text_bytes", "ia_bytes", "ratio", "read", "read_seconds", "seconds_per_page"])
+        w.writerow(["id", "ocr_status", "kind", "magazine", "cover_date", "pages", "empty", "black", "longest_run", "text_bytes", "ia_bytes", "ratio", "read", "read_seconds", "seconds_per_page"])
         for i, r in rows:
-            w.writerow([i, r["status"], r["kind"], r["magazine"], r["cover_date"], r["pages"], r["empty"], r["longest_run"], r["text_bytes"], r["ia_bytes"], r["ratio"],
+            w.writerow([i, r["status"], r["kind"], r["magazine"], r["cover_date"], r["pages"], r["empty"], r["black"], r["longest_run"], r["text_bytes"], r["ia_bytes"], r["ratio"],
                         r["read"], r["read_seconds"], r["seconds_per_page"]])
     return p
 
@@ -170,6 +210,8 @@ def summary(doc):
     c = doc["counts"]
     L = [f"items {c['items']:,} | pages {c['pages']:,} | empty pages {c['empty_pages']:,} ({100.0 * c['empty_pages'] / max(c['pages'], 1):.1f}%), "
          f"of them {c['empty_pages_in_failed_and_incomplete']:,} in the items with status recognition_failed or recognition_incomplete",
+         f"black page images among the pages without output: {c['black_pages']:,} in {c['items_with_black_pages']:,} items; of them {c['black_pages_in_complete_items']:,} "
+         f"in {c['complete_items_with_black_pages']:,} items with status complete",
          f"magazine issues: {c['magazine_issues']}", f"books and volumes: {c['books_and_volumes']}",
          f"not complete, by the day they were read: {c['by_day_read']}", f"not complete, by magazine: {c['by_magazine']}"]
     for cls in NOT_COMPLETE:
@@ -187,9 +229,14 @@ def selftest():
             with open(p, "w", encoding="utf-8") as f:
                 f.write(obj if isinstance(obj, str) else json.dumps(obj))
 
-        def issue(iid, empties, n=20, ia=None, per_page=400):
+        from PIL import Image
+
+        def issue(iid, empties, n=20, ia=None, per_page=400, black=()):
             for k in range(1, n + 1):
                 e = k in empties
+                if k in black or k == 1:
+                    os.makedirs(os.path.join(root, "data", "pages", iid), exist_ok=True)
+                    Image.new("L", (300, 440), 1 if k in black else 230).save(os.path.join(root, "data", "pages", iid, f"page_{k:04d}.jpg"), "JPEG")
                 put(f"data/layout/{iid}/page_{k:04d}.json", {"page": k, "width": 1480.0, "height": 2200.0, "regions": [] if e else [{"label": "Text", "text": "x" * 300}]})
                 put(f"data/text/{iid}/routeA/page_{k:04d}.txt", "" if e else "x" * per_page)
             put(f"data/corpus/state/{iid}.json", {"id": iid, "stages": {"downloaded": {"files": {"djvu_txt": {"bytes": ia}} if ia else {}},
@@ -198,13 +245,14 @@ def selftest():
         put("config/corpus_set_aside.json", {"issues": [{"id": "f_aside"}]})
         put("config/corpus_kinds.json", {"kinds": {"d_thin": {"kind": "book"}}})
         issue("a_ok", {2, 19}, ia=8000)                       # two blank leaves; as much text as the archive has
-        issue("b_unread", set(range(2, 21)), ia=8000)
+        issue("b_unread", set(range(2, 21)), ia=8000, black=set(range(2, 20)))
         issue("c_gap", set(range(5, 14)), ia=4000)            # nine in a row
         issue("d_thin", {3}, ia=40000)                        # pages are read, the text is a fifth of the archive's
         issue("e_card", {1, 2, 3}, n=4)
         doc = build(root, workers=1)
         it = doc["items"]
         assert [it[i]["status"] for i in ("a_ok", "b_unread", "c_gap", "d_thin", "e_card", "g_nolayout")] == ["complete", "recognition_failed", "recognition_incomplete", "low_text_yield", "complete", "not_processed"], it
+        assert it["b_unread"]["black"] == 18 and it["a_ok"]["black"] == 0 and black_pages(root, "b_unread") == list(range(2, 20)) and doc["counts"]["black_pages"] == 18
         assert "f_aside" not in it and it["b_unread"]["empty"] == 19 and it["c_gap"]["longest_run"] == 9 and it["d_thin"]["ratio"] == 0.19
         assert doc["counts"]["magazine_issues"] == {"complete": 2, "not_processed": 1, "recognition_failed": 1, "recognition_incomplete": 1} and doc["counts"]["books_and_volumes"] == {"low_text_yield": 1}
         assert doc["counts"]["by_day_read"] == {"2026-10-06": 3} and it["b_unread"]["seconds_per_page"] == 0.575

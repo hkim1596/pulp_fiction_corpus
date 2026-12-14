@@ -463,12 +463,34 @@ def decode_jp2(data, working_h):
     return None
 
 
+NORMALISED = []          # (mode as decoded, grey levels found) of the leaves normalise_levels() changed in this process
+
+
+def normalise_levels(im):
+    """A leaf with one or two grey levels, the higher under 255, is a bitonal scan whose levels were not scaled: white
+    is given the value 255.
+
+    14 December 2026: the archive's "_bw_jp2.zip" masters, and single leaves in other masters, are 1-bit JPEG 2000.
+    Pillow decodes such a leaf with the values 0 and 1 (newer versions: 0 and 128); saved as they were, 92 items of
+    the corpus had black page images (a JPEG of 19 kB for a page of 1480 by 2200), the reading found nothing on them,
+    and the issues were recorded as read with no text (scripts/ocr_coverage.py; the build log). A page that is one
+    flat level, or has three levels or more, is left as it is."""
+    g = im if im.mode == "L" else im.convert("L")
+    used = [i for i, v in enumerate(g.histogram()) if v]
+    if len(used) == 2 and used[-1] < 255:
+        hi = used[-1]
+        NORMALISED.append((im.mode, used))
+        return g.point(lambda v: 255 if v >= hi else 0)
+    return im
+
+
 def _save_working(im, out_path, thumb_path, img):
     """One decoded page -> working JPEG at the working height + thumbnail."""
     from PIL import Image
     h = img["working_height_px"]
     if im.mode not in ("RGB", "L"):
         im = im.convert("RGB")
+    im = normalise_levels(im)
     if im.height > h:                      # never upscale: a small master stays at its own size
         w = max(1, round(im.width * h / im.height))
         im = im.resize((w, h), Image.LANCZOS)

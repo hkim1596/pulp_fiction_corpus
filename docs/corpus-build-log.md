@@ -2431,3 +2431,33 @@ these issues are published as "rules (not yet checked by the model)" and rule R-
 **Authors:** the pairing of misread forms is tightened to one edit (it took "robert casey" for "robert carse",
 which share a deletion and are two edits apart).
 
+### 2026-12-14 (afternoon, 3) — the trial of the re-reading: the cause is the page images, not the reading
+
+**The trial** (P52cw, 14:05–14:10; a new reading server `surya-vllm-8025` on GPU 3, half of the card): Argosy
+12 July 1930 came back with 146 of 148 pages without output, as before; Comet July 1941 with 131 of 132, as before;
+Startling Stories spring 1955 with 56 of 116, the same 56. The same pages, on another server, another card, two
+months later: the reading is not at fault, and what was written above about the reading server "answering with empty
+pages" is wrong as to the cause.
+
+**The cause.** The page images of those pages are black: data/pages/argosy_1930_07_0519300712/page_0002.jpg is a JPEG
+of 19.5 kB in which every pixel is dark; page 50 of the issue of 7 June 1930, read well, is 695 kB. The master of the
+failed issue is the archive's "_bw_jp2.zip": 1-bit JPEG 2000 leaves. Pillow decodes such a leaf with two values, 0
+and 1 (the version on the Mac: 0 and 128); pipeline/s01c_fetch._save_working saved them as they were — a page with
+ink at 0 and paper at 1, black to the eye and to the reading model. Checked on the leaf itself, fetched from the
+archive: decoded L, values {0, 128}; scaled, it is the Listerine advertisement of the inside cover; saved with the
+values 0 and 1 at 1480 by 2200 it is a JPEG of 17.7 kB. An issue scanned bitonal throughout is empty throughout; an
+issue with bitonal text leaves among greyscale picture leaves (Startling Stories 1955) is empty in part. The site
+has shown these pages black since October.
+
+**The repair** (patch 0067). pipeline/s01c_fetch.normalise_levels, called by _save_working: a leaf with two grey
+levels, the higher under 255, gets white at 255. scripts/ocr_coverage.py counts, among the pages without output,
+those whose image is black (`black`), in every item — also in the items classed complete, where single bitonal leaves
+may hide. scripts/reread_issues.py --reimage: the black images of an issue are moved to its "before" folder, the
+master is fetched again from the archive (it was deleted after the run; size and md5 are checked by the downloader),
+the imaging stage writes the missing pages — every other page image stays — and the master is removed again; then the
+reading and the assembly as before. An issue whose black images remain is not read; an issue that comes back with as
+many empty pages as before is not assembled, and what was moved aside for an issue that is not read anew is given
+back. From the trial: Argosy and Comet were not assembled (their model decisions and recurrence evidence, moved
+aside, concern two records of cover text); Startling Stories 1955 was assembled anew from the same reading and is
+live as "rules (not yet checked by the model)" until it is read again with its black pages repaired.
+

@@ -98,3 +98,29 @@ def test_an_empty_reading_is_refused(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="empty reading: the server returned no region for 147 of 148 pages"):
         S2.refuse_empty_reading("empty")
     assert S2.refuse_empty_reading("plates") == (148, 4) and S2.refuse_empty_reading("card") == (4, 4)
+
+
+def test_a_bitonal_leaf_is_given_white(tmp_path):
+    from PIL import Image
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
+    import s01c_fetch as F
+    import ocr_coverage as G
+    page = Image.new("L", (300, 440), 1)                       # a 1-bit leaf as Pillow decodes it: paper 1, ink 0
+    for x in range(40, 260):
+        for y in range(100, 104):
+            page.putpixel((x, y), 0)
+    img = {"working_height_px": 2200, "jpeg_quality": 85, "thumb_height_px": 100, "thumb_quality": 70}
+    out, th = str(tmp_path / "page_0001.jpg"), str(tmp_path / "thumb.jpg")
+    F._save_working(page, out, th, img)
+    lo, hi = Image.open(out).convert("L").getextrema()
+    assert lo < 40 and hi > 215 and not G.is_black(out)        # ink and paper, not a black page
+    for level in (0, 128):                                     # the same leaf as newer Pillow gives it (0 and 128), and in RGB
+        assert sorted(set(F.normalise_levels(page.point(lambda v: 128 if v else 0)).getextrema())) == [0, 255]
+    assert F.normalise_levels(page.convert("RGB")).getextrema() == (0, 255)
+    grey = Image.new("L", (300, 440), 180)
+    grey.putpixel((5, 5), 20); grey.putpixel((6, 6), 90)
+    assert F.normalise_levels(grey) is grey                    # three levels: a photograph, left alone
+    flat = Image.new("L", (300, 440), 0)
+    assert F.normalise_levels(flat) is flat                    # one level: a blank leaf, left alone
+    Image.new("L", (300, 440), 1).save(str(tmp_path / "black.jpg"), "JPEG")
+    assert G.is_black(str(tmp_path / "black.jpg"))             # what the run of October saved
