@@ -2484,3 +2484,35 @@ scaled back; a palette of three columns gives RGB). On the real leaf Pillow 10.4
 {0, 255} and, saved, the same file byte for byte (1,148,790 bytes; it was 19,535). And a tolerant decode that is
 black all over is no longer a page: the leaf goes to bad_leaves and the repair from the PDF, as leaves Pillow cannot
 decode always did.
+
+### 2026-12-14 (afternoon, 5) — the third trial: the three issues are read; the whole set follows
+
+**The third trial** (P52cy, patch 0068 pushed, 27621c1; 15:00–15:07):
+
+| issue | black page images | pages without output | text against the archive's | records | stories |
+|---|---|---|---|---|---|
+| Argosy, 12 July 1930 (148 pages) | 146 -> 0 | 146 -> 0 | 0.001 -> 0.931 | 37 | 9 |
+| Comet, July 1941 (132) | 131 -> 0 | 131 -> 0 | 0.000 -> 0.938 | 23 | 11 |
+| Startling Stories, spring 1955 (116) | 56 -> 0 | 56 -> 0 | 0.429 -> 0.915 | 56 | 13 |
+
+Page 2 of the Argosy issue is 1,308,692 bytes (it was 19,535). The reading took 0.7 to 1.6 s a page.
+
+**A fault of the script, found in what the site published.** The Argosy issue went live as "rules, with the model's
+changes applied", and for Startling Stories the publisher logged that the model's records could not be rebuilt on the
+new records. The model's decisions and the recurrence evidence of the old boxes were in place again: the first trial
+had moved them to "before", the second — which read nothing — had given them back, and the third did not move them
+again because the "before" folder was already there. So the three issues were assembled with evidence, and
+published with decisions, that name boxes of the old reading. Repaired (patch 0069): the move-aside is its own step
+(set_aside_box_data), done every time an issue is about to be read or assembled anew, and nothing is moved before
+that point, so nothing has to be given back; `--reassemble-only` makes the assembly of the three issues again from
+the reading they now have. With --reimage an issue without black page images is left entirely alone ("nothing
+done"): a run that is started again passes over what is already repaired, and no issue is read anew for nothing.
+
+**The whole set** (P52cz): the measure again, now with the count of black page images; then, in tmux `reread`, every
+item with status recognition_failed or with eight black page images or more, one after another — black images moved
+to "before", master fetched from the archive, missing pages imaged, master removed, read through surya-vllm-8025,
+cleaned, lemmatised, assembled. Items corrected by people are refused and listed. Items with fewer than eight black
+pages are left for a repair page by page, which leaves their other boxes as they are. To stop the run: the file
+data/corpus/STOP_REREAD. Afterwards for the set: the cross-issue pass, the recount of recurring boxes and a second
+assembly, the model's check, the measure, a candidate.
+
