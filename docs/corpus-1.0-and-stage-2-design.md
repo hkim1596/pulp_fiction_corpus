@@ -90,6 +90,8 @@ Found on 30 November from the explorer's records (pilot_export/kind-review-2026-
 
 The freeze waits for (a) to be applied and for (b) to reach at least step 4 (the causes counted), so that what the corpus lacks is stated with numbers even if a remedy comes in 1.1.
 
+**Closed for 1.0 on 14 December 2026.** (a) was applied on 2 December (176 items set aside, nine returned). (b): sample A read (106 of 200 stories), the causes counted, one remedy put to the check of step 6 — a narrative feature of 5,000 words or more is a story — and **not applied**: 89 of 100 (listed issues) and 78 of 100 (the rest of the corpus) of what it would retype are stories, under the bar of nine in ten set before the reading. Outcome (iv) of step 5 with a mark: the records are marked `story_likely` in the release and stated in the datasheet with these figures; the registered analysis runs on type "story", the marked records serve a sensitivity analysis. A remedy from positive evidence (the contents page, the by-line) and the splitting of merged records are work for 1.1. Note for every figure of this section: the table reads the rules' records; the release counts over the live records (build log, 14 December).
+
 ## 4. Evidence files and their standing
 | file | made by | used by | analysis? |
 |---|---|---|---|
@@ -111,6 +113,8 @@ Reprints consolidated under the earliest witness and reported apart (3.1) · clu
 
 ## 8. The freeze and the release
 Order: 2.14 → author_norm and the quality score → the release export (stories.jsonl, issues.csv, manifest.json) → manifest and datasheet (counts by decade, magazine, kind and set-aside class; the four evidence files; known limits: coverless files, issues without a contents page, OCR error rates) → **corpus 1.0** → Zenodo (restricted at first if needed) with the code tag and the settings file. A dated snapshot for the co-authors is the same export, labelled `1.0rc-<date>` and replaced by 1.0.
+
+**Amended 14 December 2026 (scripts/release_corpus.py, patch 0064).** The release is data/release/<label>/: stories.jsonl, parallel.jsonl, books.jsonl, issues.csv, authors.csv, author_variants.csv, tables/, manifest.json, DATASHEET.md (generated from the manifest). Order from here: (1) the candidate `1.0rc-<date>` is written and its figures read — the marks by decade and genre above all: a limit that sits in one decade or genre bears on the main result and is looked at before the freeze; (2) one page, "analysis population and sensitivity analyses", dated before any registered run: the main analysis on type "story"; the same with the `story_likely` records added; without the `merge_suspect` records; without the issues at earlier rules; without the titles presented as true; (3) `1.0` is written by the same script, the commit tagged `corpus-1.0`, the manifest's sha256 values recorded in the build log; (4) the co-authors are told and the corpus is shared with Prof. Tenen. The author table (section 6), the held-out contents check V1 and the control set V2 follow the freeze: they measure 1.0, they do not change it.
 
 ## 9. After acceptance
 The registered run from the settings file on corpus 1.0; V4 and V5; the model with weights and the sensitivity grid; the case studies; the Stage 2 manuscript with the deviation note (the two rehearsals, their dates, the figures that were read).

@@ -2308,3 +2308,54 @@ issues. Step 6 (site v0.32.0, patch 0063): two samples of 100 features the rule 
 reading: nine in ten stories in a sample for the rule to be applied there. Known and outside this remedy: a record
 that holds a whole issue or several stories becomes one "story" of 50–90 thousand words when retyped; such records
 need splitting or a flag that keeps them out of the reuse run.
+
+### 2026-12-14 — the check of the remedy read: the bar is not reached, nothing is retyped; the release export
+
+**The check (design 3.6, step 6).** Sujin Kang read the two validation samples on 14 December (206 readings; a copy
+in pilot_export/p52_takeover/remedy-check-2026-12-14/). The rule under check: a feature of 5,000 words or more whose
+text reads as narrative (6.0 or more), not a department by flag or title, is a story. The bar, set on 3 December
+before the reading: nine in ten stories in a sample for the rule to be applied there.
+
+| sample | read | story | article | department | true story | stories by words |
+|---|---|---|---|---|---|---|
+| listed issues, sample A left out | 100 | **89** | 7 | 3 | 1 | 94% |
+| the rest of the corpus | 100 | **78** | 12 | 5 | 5 | 82% |
+
+**Neither sample reaches the bar; the rule is not applied anywhere, and the bar is not moved after the reading.** The
+96% of sample A was the figure of the sample the rule was read off. Of the 33 records not read as stories, 15 carry
+Sujin's note of a merge (the record opens with an article or a department and runs on into fiction: a boundary, which
+a change of type cannot mend); the others are narrative non-fiction in general magazines (Bluebook 1953–54, The
+American Magazine, Cosmopolitan) and fact pieces in pulps. No single cut on length or score brings the rest of the
+corpus to nine in ten (8,000 words: 93% and 88%; narrative 10: 93% and 85% — looked at after the reading, as
+description; a rule drawn from these samples would need a third, unread one). All 18 records of 40,000 words or more
+are stories. This agrees with step 5 (ii) of the design, which allows a retyping "only where the contents page or the
+by-line gives positive evidence of a story, never on the narrative screen alone": a remedy from the contents page is
+left for 1.1.
+
+**What is done instead (Sujin Kang, 14 December: the work to the freeze goes on).** The records the rule names are
+*marked* in the release (`story_likely`), not retyped; the registered analysis runs on type "story" and the marked
+records serve a sensitivity analysis stated before the run.
+
+**Found while writing the export, to be kept in mind for every figure of 30 November to 3 December:**
+scripts/kind_review_table.py reads the rules' records (data/assembly_v2/rules/<id>/articles.json), not the live
+records the site, the explorer and the export show (data/articles/<id>/articles.json: the rules' records with the
+model's applied changes — splits, joins, advertising moved out — and people's corrections). For most records the two
+are the same; where the model split a record they are not (Scoops, 21 April 1934: the rules' one feature of 33,599
+words, read by Sujin as "article, whole-issue merge", is live as a feature of 431 words, a story of 15,085 and a
+feature of 17,948). The readings stand as readings of the text they showed; the counts "379 + 961 records the rule
+would retype" are counts over the rules' records (and over the twelve longest features of an issue). The release
+counts the mark over the live records.
+
+**scripts/release_corpus.py (patch 0064)** writes data/release/<label>/ from the per-issue export files:
+stories.jsonl (the story-level corpus: story records of fifty words or more, magazine issues), parallel.jsonl,
+books.jsonl, issues.csv (every item of the approved list, set aside or not), authors.csv, author_variants.csv,
+tables/ (by decade and genre, decade, genre, magazine), manifest.json (commit, sha256 of every file, counts, the
+settings of the marks, the readings, the evidence files) and DATASHEET.md generated from it. Added to every record,
+changing none: year and decade; `author_norm` (the by-line without "Author of …", titles and punctuation — pseudonyms
+not resolved; the pairs one letter apart are listed, none merged); `ocr_quality` (main.tex, section 2: the share of
+the record's tokens that are dictionary words; config/words.txt); `rules_version` and `paratext_postprocess`;
+`story_likely`; `contents_inside` and `merge_suspect` (a story the contents page lists begins inside the record and no
+record accounts for it — positive evidence only, precision not yet read, unknown for an issue without a contents
+reading); `reader_type` (Sujin's reading, where the live record is still the record read). A release is never written
+over; the script stops when an issue's export is older than its live records, or while an upgrade is under way. A
+candidate (`1.0rc-<date>`) and the frozen corpus (`1.0`) are the same export under two labels. No reuse stage is run.
