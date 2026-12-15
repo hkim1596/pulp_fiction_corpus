@@ -2,7 +2,7 @@
  "_comment": "Issues of the approved list set aside after the download (p50t; Heejin, 14 October 2026: 'Fetch the real scans, set the rest aside'). They stay in the approved list (its fingerprint is untouched); corpus_lib.set_aside() keeps every stage off them; the datasheet counts them by reason. Made by scripts/missing_issues.py from the run's events and the archive's item records.",
  "decided_by": "Heejin Kim",
  "decided": "2026-10-14",
- "written": "2026-12-02T19:12:57",
+ "written": "2026-12-15T22:43:51",
  "issues": [
   {
    "id": "about_the_pulps_newsletters__undated_aboutpulps",
@@ -10166,6 +10166,66 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-12-15",
    "note": "Sujin Kang, 15 December 2026 (in the chat: the recommendation followed). The archive's md5 of the file (1755bd71984c0c118776db14ab099051, 85,603,282 bytes) is that of the damaged file. Never imaged or read (the imaging failed on 17 October). Another scan of the issue exists on the archive outside the Pulp Magazine Collection (sim_astounding-science-fiction_1934-03_13_1, microfilm); it is not taken in its place."
+  },
+  {
+   "id": "amazing_stories_1951_ardstories",
+   "ia_identifier": "amazingstories1951novembersammerwinnolaconreviewl.ronhubbardstories",
+   "class": "excerpt of a magazine",
+   "reason": "excerpt of a magazine: pages cut out of a magazine issue; a duplicate of the issue when it is in the corpus",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "M4",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-15",
+   "note": "four pages cut out of Amazing Stories, November 1951 (the contents page, a convention report), not an issue; Sujin Kang, 15 December 2026 (in the chat), written by paste P52dg"
+  },
+  {
+   "id": "famous_fantastic_mysteries_1930_pulpmagart",
+   "ia_identifier": "Famous_Fantastic_Mysteries_1930s_pulp_mag_art",
+   "class": "not a text",
+   "reason": "not a text: an index, a checklist, a cover gallery or another item without reading text",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-15",
+   "note": "a gallery of pulp magazine art (38 page images with captions), not an issue; Sujin Kang, 15 December 2026 (in the chat), written by paste P52dg"
+  },
+  {
+   "id": "galaxy_science_fiction_santa_1950_overs1950s",
+   "ia_identifier": "Galaxy_Science_Fiction_Santa_Covers_1950s",
+   "class": "not a text",
+   "reason": "not a text: an index, a checklist, a cover gallery or another item without reading text",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-15",
+   "note": "a gallery of four Galaxy covers of the 1950s (4 page images), not an issue; Sujin Kang, 15 December 2026 (in the chat), written by paste P52dg"
+  },
+  {
+   "id": "the_burroughs_bulletin_1947_07_3facsimile",
+   "ia_identifier": "TheBurroughsBulletinV01n011947071963Facsimile",
+   "class": "outside the period",
+   "reason": "outside the period: a reprint, fanzine or magazine from after the period",
+   "kind_by_rule": "outside the period",
+   "signals": [
+    "N1",
+    "M5b",
+    "M9",
+    "M11"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-15",
+   "note": "a fanzine: The Burroughs Bulletin no. 1 (July 1947) in a four-page facsimile of 1963, not a fiction magazine issue; Sujin Kang, 15 December 2026 (in the chat), written by paste P52dg"
   }
  ],
  "decisions": [
@@ -10251,6 +10311,17 @@
     "outside the period": 9
    },
    "source": "/review/corpus clicks, applied by scripts/apply_kinds.py"
+  },
+  {
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-15",
+   "added": 4,
+   "by_class": {
+    "excerpt of a magazine": 1,
+    "not a text": 2,
+    "outside the period": 1
+   },
+   "source": "/review/nonmagazine clicks, applied by scripts/apply_kinds.py"
   }
  ],
  "returned": [

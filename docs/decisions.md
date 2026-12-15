@@ -400,3 +400,9 @@ Dropbox share carries the full context of each.
   pages 86–159 of 160 are lost. This is damage of the source, not a fault of the pipeline (the rule that no issue is
   set aside for a fault of the pipeline or the assembly stands). The other scan of that issue on the archive lies
   outside the Pulp Magazine Collection and is not taken in its place.
+- 2026-12-15 (Sujin) — **Four small items that are not issues are set aside** (they were the four magazine "issues"
+  of a few page images among those without a story record): two picture galleries as not texts (four Galaxy covers
+  of the 1950s; Famous Fantastic Mysteries pulp magazine art, 38 images), four pages cut out of Amazing Stories of
+  November 1951 as an excerpt of a magazine, and a four-page facsimile (1963) of the fanzine The Burroughs Bulletin
+  no. 1 (July 1947) as outside the period (the reason that names reprints and fanzines). They stay on disk and in
+  the approved list.
