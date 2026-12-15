@@ -2569,3 +2569,38 @@ black images) four magazine issues are of this kind: Argosy All-Story Weekly 4 N
 Magazine 12 December 1931 (42 of 172; 0.65). They are read again as they are, without --reimage. The other items
 with a few such pages are books whose text is whole (0.90 and more of the archive's): blank leaves and plates.
 
+### 2026-12-15 — the re-reading done; the candidate 1.0rc-2026-12-15; the repair page by page
+
+**The run** (14 December 15:31 to 21:00, three workers from 19:25; masters handed over from Sujin's Mac while the
+server's downloads from the archive were slow): of the 99 items, 94 read and assembled — 14,651 black page images
+made again, none left; 16,667 pages; 4,664 records, 1,225 story records; text read 4.4 MB before, 49.4 MB after;
+against the archive's OCR text of the same scans a median of 0.933 (a tenth under 0.871). **The finishing work**
+(15 December 15:09–15:24): the four books read anew and not assembled, assembled; of the four issues whose readable
+pages the reading had returned empty, three mended by a second reading (99, 59 and 42 pages without output -> 0;
+text 0.37, 0.60, 0.65 -> 0.93, 0.92, 0.92 of the archive's), one not (Argosy All-Story Weekly November 1922, 177 of
+374 pages: to be looked at). **OCR coverage now**: 2,399 of 910,660 pages without output (0.3%; it was 17,490); no
+item recognition_failed; 176 black page images left, in 55 items with one to seven each.
+
+**Candidate 1.0rc-2026-12-15** (commit 4bbb777): story-level 60,370 records, 404,781,280 words (59,544 and
+398,376,631 on 14 December); parallel 277,539 records, 85.9 million words; books and volumes 12,546 records, 27.5
+million; magazine issues without a story record 32 (83): four tiny items for the kind review and 28 fiction issues
+read as features. 277 merges of the author table applied. Interim: the items read anew have no cross-issue pass,
+no recurrence evidence and no model check yet.
+
+**The repair page by page** (patch 0073; Sujin Kang, 15 December: go on). For the 55 items with one to seven black
+page images their masters would be 5.9 GB; the 176 leaves are a few hundred kB each. pipeline/s01c_fetch.RangeFile
+reads a file on the archive by HTTP range requests, enough for `zipfile` to open a master's directory and take
+single leaves out (tried on the Argosy master of 12 July 1930: four requests, 0.8 MB fetched, the leaf identical to
+the one fetched whole); image_pages_remote images the named pages from their leaves (the n-th leaf by name, checked
+against the issue's page count and the master's recorded size; zipfile checks each leaf's CRC).
+pipeline/s02_layout_ocr.read_pages reads the named pages alone and writes only their layout and text.
+scripts/reread_issues.py --pages-only does both, then cleans and lemmatises; nothing is set aside, because the boxes
+of every other page — which records, corrections, the model's decisions and the recurrence evidence name — stay as
+they are; the assembly goes in through the continuity guard (scripts/upgrade_continuity.py --force), which holds an
+item people have corrected. Then, for the items read anew: the recount of recurring boxes
+(scripts/box_recurrence.py), a second assembly with it (`--reassemble-only --keep-box-data --from-report`), the
+cross-issue pass, the explorer. The model's check of those items follows when its server runs.
+
+**Authors:** five more merges confirmed (millon lesser, leslie gordon barmard, loning brent, bob hoslins, dave
+hommond) — 285 in config/author_table.json.
+

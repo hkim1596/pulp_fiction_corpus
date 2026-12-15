@@ -655,6 +655,106 @@ def image_issue(iid, root=None):
     return rec
 
 
+class RangeFile:
+    """A file on the archive read by HTTP range requests: enough of a file for `zipfile` to open a master's directory
+    and take single leaves out of it. 15 December 2026: 55 items had one to seven black page images each (176 pages);
+    their masters are 5.9 GB together, the 176 leaves a few hundred kB each. `fetch(start, end)` returns the bytes
+    start..end inclusive; the default asks the archive."""
+
+    def __init__(self, url, fetch=None, size=None, block=1 << 18):
+        self.url, self.block, self.pos, self.cache, self.requests, self.bytes = url, block, 0, {}, 0, 0
+        self._fetch = fetch or self._http
+        if size is None:
+            req = urllib.request.Request(url, headers=headers({"Range": "bytes=0-0"}))
+            with urllib.request.urlopen(req, timeout=120) as r:
+                self.url = r.geturl()                                  # the data node, so that later requests do not redirect
+                m = re.search(r"/(\d+)\s*$", r.headers.get("Content-Range") or "")
+                if r.status != 206 or not m:
+                    raise RuntimeError(f"the archive does not serve ranges of {url}")
+                size = int(m.group(1))
+        self.size = size
+
+    def _http(self, start, end):
+        dl = settings()["download"]
+        for attempt in range(dl["retry_max"] + 1):
+            try:
+                req = urllib.request.Request(self.url, headers=headers({"Range": f"bytes={start}-{end}"}))
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    data = r.read()
+                if len(data) != end - start + 1:
+                    raise RuntimeError(f"range {start}-{end}: {len(data)} bytes came")
+                return data
+            except Exception as e:
+                if attempt >= dl["retry_max"]:
+                    raise
+                time.sleep(retry_wait(attempt, e))
+
+    def seekable(self):
+        return True
+
+    def readable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, offset, whence=0):
+        self.pos = offset if whence == 0 else self.pos + offset if whence == 1 else self.size + offset
+        return self.pos
+
+    def read(self, n=-1):
+        end = self.size if n is None or n < 0 else min(self.size, self.pos + n)
+        out = []
+        while self.pos < end:
+            k = self.pos // self.block
+            if k not in self.cache:
+                first = k * self.block
+                self.cache[k] = self._fetch(first, min(self.size, first + self.block) - 1)
+                self.requests += 1
+                self.bytes += len(self.cache[k])
+                if len(self.cache) > 64:
+                    del self.cache[next(iter(self.cache))]
+            off = self.pos - k * self.block
+            piece = self.cache[k][off:off + (end - self.pos)]
+            out.append(piece)
+            self.pos += len(piece)
+        return b"".join(out)
+
+
+def image_pages_remote(iid, pages, opener=None):
+    """The named pages of an issue imaged again from their leaves, each leaf taken out of the master on the archive by
+    range requests (the master is not fetched). Only for an issue whose master is a zip of JP2 leaves; the page
+    numbering is the imaging stage's — the n-th leaf in the order of the names — and is checked against the number of
+    pages the issue has. zipfile checks each leaf's CRC. -> {"pages", "leaf_bytes", "requests", "fetched_bytes"}"""
+    img = settings()["images"]
+    paths = issue_dirs(iid)
+    st = (load_state(iid).get("stages") or {})
+    dl = st.get("downloaded") or {}
+    m = (dl.get("files") or {}).get("master") or {}
+    if dl.get("src") != "jp2" or not m.get("name") or not dl.get("ia_identifier"):
+        raise RuntimeError(f"{iid}: the master on record is not a zip of JP2 leaves")
+    url = "https://archive.org/download/" + quote(dl["ia_identifier"]) + "/" + quote(m["name"])
+    rf = opener(url) if opener else RangeFile(url)
+    if m.get("bytes") and rf.size != m["bytes"]:
+        raise RuntimeError(f"{iid}: the master on the archive has {rf.size} bytes, the state file records {m['bytes']}")
+    have = (st.get("imaged") or {}).get("pages")
+    leaf_bytes = 0
+    with zipfile.ZipFile(rf) as z:
+        names = sorted(nm for nm in z.namelist() if nm.lower().endswith(".jp2"))
+        if have and len(names) != have:
+            raise RuntimeError(f"{iid}: the master holds {len(names)} leaves, the issue has {have} pages")
+        for k in sorted(pages):
+            if not 1 <= k <= len(names):
+                raise RuntimeError(f"{iid}: no leaf for page {k}")
+            data = z.read(names[k - 1])
+            leaf_bytes += len(data)
+            im = decode_jp2(data, img["working_height_px"])
+            if im is None:
+                raise RuntimeError(f"{iid}: leaf {names[k - 1]} could not be decoded")
+            _save_working(im, os.path.join(paths["pages"], f"page_{k:04d}.jpg"), os.path.join(paths["thumbs"], f"page_{k:04d}.jpg"), img)
+    return {"pages": len(pages), "leaf_bytes": leaf_bytes, "requests": rf.requests, "fetched_bytes": rf.bytes}
+
+
 def archive_kind(path):
     """'zip', 'rar' or '7z' by the file's first bytes; None for anything else."""
     try:

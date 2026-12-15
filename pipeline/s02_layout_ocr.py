@@ -329,6 +329,58 @@ def refuse_empty_reading(iid):
     return n, empty
 
 
+def read_pages(iid, pages):
+    """Read again only the named pages of an issue; the layout and the text of every other page stay as they are, so
+    the boxes that records, corrections, the model's decisions and the recurrence evidence name do not change.
+    15 December 2026: for the items with a few black page images made again. The pages are copied to a folder of
+    their own, read there, checked (one result for each, no other), and written. -> {page: regions}"""
+    pages_dir = os.path.join(ROOT, "data", "pages", iid)
+    sources = source_pages(pages_dir)
+    pages = sorted(set(int(p) for p in pages))
+    missing = [p for p in pages if p not in sources]
+    if missing:
+        raise RuntimeError(f"{iid}: no page image for pages {missing[:10]}")
+    if not surya_bin("surya_ocr"):
+        raise RuntimeError("surya is not installed")
+    work = os.path.join(ROOT, "data", "work_surya", iid)
+    os.makedirs(work, exist_ok=True)
+    attempt = tempfile.mkdtemp(prefix="pages-", dir=work)
+    try:
+        src = os.path.join(attempt, "in")
+        os.makedirs(src)
+        for p in pages:
+            shutil.copy2(os.path.join(pages_dir, sources[p]), os.path.join(src, sources[p]))
+        run_surya(src, attempt)
+        rj = _find_results_json(os.path.join(attempt, "ocr"))
+        if not rj:
+            raise RuntimeError(f"no results.json under {attempt}/ocr")
+        with open(rj, encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            raise RuntimeError("OCR results must be keyed by source image")
+        parsed = {}
+        for key, value in data.items():
+            pno = _page_number(key)
+            objects = value if isinstance(value, list) else [value]
+            if pno in parsed or len(objects) != 1 or not isinstance(objects[0], dict):
+                raise RuntimeError(f"expected one OCR result for image {key!r}")
+            parsed[pno] = parse_page(objects[0], pno)
+        if set(parsed) != set(pages):
+            raise RuntimeError(f"incomplete OCR reading of the pages: missing {sorted(set(pages) - set(parsed))[:20]}, unexpected {sorted(set(parsed) - set(pages))[:20]}")
+        outdir_json = os.path.join(ROOT, "data", "layout", iid)
+        outdir_txt = os.path.join(ROOT, "data", "text", iid, "routeA")
+        for pno in pages:
+            page = dict(parsed[pno], source_image=sources[pno])
+            write_json_atomic(os.path.join(outdir_json, f"page_{pno:04d}.json"), page)
+            _write_text_atomic(os.path.join(outdir_txt, f"page_{pno:04d}.txt"), _page_text(page))
+        complete = os.path.join(outdir_json, "ocr_complete.json")
+        if os.path.exists(complete):                      # the completion record names the page images: they changed
+            write_json_atomic(complete, {"adapter": 2, "source_images": _source_signature(pages_dir, sources)})
+        return {p: len(parsed[p].get("regions") or []) for p in pages}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def run_issue(iid, force=False):
     pages_dir = os.path.join(ROOT, "data", "pages", iid)
     if not os.path.isdir(pages_dir):
