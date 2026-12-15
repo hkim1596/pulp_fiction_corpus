@@ -105,3 +105,52 @@ def test_named_pages_are_read_and_the_others_left(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "data" / "layout" / iid / "page_0003.json").read_text())["regions"][0]["text"] == "old"     # a failed reading writes nothing
     with pytest.raises(RuntimeError, match="no page image for pages \\[9\\]"):
         S2.read_pages(iid, [9])
+
+
+def test_the_first_request_is_tried_again_on_a_server_error(monkeypatch):
+    import urllib.error
+    import urllib.request
+    import s01c_fetch as F
+    calls = []
+
+    class Resp:
+        status = 206
+        headers = {"Content-Range": "bytes 0-0/1000"}
+
+        def geturl(self):
+            return "http://node/m.zip"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def urlopen(req, timeout=0):
+        calls.append(req.full_url)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError(req.full_url, 500, "Internal Server Error", {}, None)
+        return Resp()
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(F.RangeFile, "PROBE_WAITS", (0, 0, 0))
+    rf = F.RangeFile("http://archive/m.zip")
+    assert rf.size == 1000 and rf.url == "http://node/m.zip" and len(calls) == 3
+    # a 404 is not a server error: not tried again; and a server error that stays is raised after the last try
+    calls.clear()
+
+    def gone(req, timeout=0):
+        calls.append(1)
+        raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, None)
+    monkeypatch.setattr(urllib.request, "urlopen", gone)
+    with pytest.raises(urllib.error.HTTPError):
+        F.RangeFile("http://archive/m.zip")
+    assert len(calls) == 1
+    calls.clear()
+
+    def down(req, timeout=0):
+        calls.append(1)
+        raise urllib.error.HTTPError(req.full_url, 503, "Service Unavailable", {}, None)
+    monkeypatch.setattr(urllib.request, "urlopen", down)
+    with pytest.raises(urllib.error.HTTPError):
+        F.RangeFile("http://archive/m.zip")
+    assert len(calls) == 4

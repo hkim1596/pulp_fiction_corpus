@@ -679,17 +679,29 @@ class RangeFile:
     their masters are 5.9 GB together, the 176 leaves a few hundred kB each. `fetch(start, end)` returns the bytes
     start..end inclusive; the default asks the archive."""
 
+    PROBE_WAITS = (20, 60, 180)        # seconds between the tries of the first request
+
     def __init__(self, url, fetch=None, size=None, block=1 << 18):
         self.url, self.block, self.pos, self.cache, self.requests, self.bytes = url, block, 0, {}, 0, 0
         self._fetch = fetch or self._http
         if size is None:
-            req = urllib.request.Request(url, headers=headers({"Range": "bytes=0-0"}))
-            with urllib.request.urlopen(req, timeout=120) as r:
-                self.url = r.geturl()                                  # the data node, so that later requests do not redirect
-                m = re.search(r"/(\d+)\s*$", r.headers.get("Content-Range") or "")
-                if r.status != 206 or not m:
-                    raise RuntimeError(f"the archive does not serve ranges of {url}")
-                size = int(m.group(1))
+            # the first request finds the data node and the size; it is tried again when the archive answers with a
+            # server error (15 December 2026: two of 55 items failed here on "HTTP Error 500", untried a second time)
+            for attempt, wait in enumerate(self.PROBE_WAITS + (None,)):
+                try:
+                    req = urllib.request.Request(url, headers=headers({"Range": "bytes=0-0"}))
+                    with urllib.request.urlopen(req, timeout=120) as r:
+                        self.url = r.geturl()                          # the data node, so that later requests do not redirect
+                        m = re.search(r"/(\d+)\s*$", r.headers.get("Content-Range") or "")
+                        if r.status != 206 or not m:
+                            raise RuntimeError(f"the archive does not serve ranges of {url}")
+                        size = int(m.group(1))
+                    break
+                except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                    code = getattr(e, "code", None)
+                    if wait is None or (code is not None and code < 500 and code != 429):
+                        raise
+                    time.sleep(wait)
         self.size = size
 
     def _http(self, start, end):

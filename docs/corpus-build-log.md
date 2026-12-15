@@ -2636,3 +2636,8 @@ assembles it: for these three and for the Argosy All-Story Weekly of 4 November 
 `scripts/release_corpus.py`: `pages_lost_at_source` in issues.csv and in the datasheet; the datasheet's note on OCR
 coverage no longer names the reading server as the cause of pages without output (the cause found on 14 December was
 the imaging stage's decoder).
+
+**The page-by-page repair, two items left** (15 December, 18:25): The Circle of March 1910 and Thrilling Wonder
+Stories of December 1939 failed on "HTTP Error 500" from the archive at RangeFile's first request, which was not
+tried again; their black page images were put back. Patch 0076: that request is tried again after 20, 60 and 180
+seconds on a server error. The same command takes the two items up again (it selects what is still black).
