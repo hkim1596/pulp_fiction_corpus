@@ -20,8 +20,9 @@ the rules of this working tree) — and nothing for any other issue. Per issue, 
      the missing pages; every other page image stays; the master is removed again. An issue whose black images
      remain is not read;
   3. the reading: `s02_layout_ocr.py --issue <id> --force` with SURYA_INFERENCE_URL set to --server;
-  4. the reading is measured (scripts/ocr_coverage.py): an issue that comes back `recognition_failed` again, or with
-     as many pages without output as before, is reported and not assembled;
+  4. the reading is measured (scripts/ocr_coverage.py); an issue that comes back `recognition_failed` again, or with
+     as many pages without output as before, is reported as such — and still taken through to its records, because
+     the reading on disk is the new one;
   5. the state file: "read" written again (with reread, the server, and the earlier record), "cleaned", "lemmatized",
      "assembled" and "linked" taken out (kept under "before_reread"), then run_corpus._post_job cleans, lemmatises
      and assembles and marks each;
@@ -244,12 +245,13 @@ def read_one(root, iid, server, timeout=3600, runner=None):
     return round(time.time() - t0, 1)
 
 
-def assemble_again(root, meta, post=None):
+def assemble_again(root, meta, post=None, from_clean=False):
     """--reassemble-only: the assembly of an issue made again from the reading it has, with the old box data out of the
-    way (the three issues of the third trial of 14 December)."""
+    way (the three issues of the third trial of 14 December). With --from-clean the cleaning and the lemmatising are
+    done again too: for an issue that was read anew and not taken further."""
     iid = meta["id"]
     rec = {"id": iid, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "set_aside": set_aside_box_data(root, iid)}
-    reset_state(root, iid, None, redo=("assembled", "linked"))
+    reset_state(root, iid, None, redo=REDO if from_clean else ("assembled", "linked"))
     if post is None:
         import run_corpus
         post = run_corpus._post_job
@@ -290,15 +292,19 @@ def reread(root, meta, server, assemble=True, allow_corrected=False, runner=None
     a = COV.one((iid, root))[1] or {}
     rec["after"] = {k: a.get(k) for k in ("pages", "empty", "black", "longest_run", "text_bytes", "ratio", "status")}
     rec["seconds"], rec["seconds_per_page"] = secs, round(secs / a["pages"], 2) if a.get("pages") else None
+    # Once an item has been read anew it is always taken through to its records: the layout on disk is the new
+    # reading, and records of the old one must not stay over it. What the reading achieved is said in the result.
+    # (14 December: "not assembled" was the rule for a reading that came back failed or no better; it left a book of
+    # 1931 and The English Illustrated Magazine of 1899 — black leaves made again, blank when read — with old records
+    # over a new reading, finished by hand with --reassemble-only --from-clean.)
+    note = ""
     if a.get("status") == "recognition_failed":
-        rec["result"] = "recognition_failed again: not assembled"
-        return rec
-    if b.get("empty") and (a.get("empty") or 0) >= b["empty"]:
-        rec["result"] = "no improvement: not assembled"          # the trial of 14 December: the same pages came back empty
-        return rec
+        note = " (recognition_failed again)"
+    elif b.get("empty") and (a.get("empty") or 0) >= b["empty"]:
+        note = " (as many pages without output as before)"
     reset_state(root, iid, {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "pages": a.get("pages"), "seconds": secs, "server": server, "reread": True})
     if not assemble:
-        rec["result"] = "read"
+        rec["result"] = "read" + note
         return rec
     if post is None:
         import run_corpus
@@ -309,7 +315,7 @@ def reread(root, meta, server, assemble=True, allow_corrected=False, runner=None
         return rec
     st = (read_json(os.path.join(root, "data", "corpus", "state", f"{iid}.json")) or {}).get("stages", {})
     rec["records"], rec["story_records"] = (st.get("assembled") or {}).get("records"), (st.get("assembled") or {}).get("story_records")
-    rec["result"] = "read and assembled"
+    rec["result"] = "read and assembled" + note
     return rec
 
 
@@ -401,9 +407,18 @@ def selftest():
         r = reread(root, todo[2], "http://x/v1", runner=lambda iid: None, post=post, do_reimage=True, imager=lambda iid, black: blacken(iid, black) or {"pages": 12})
         assert r["result"] == "black page images remain: not read", r
         r = reread(root, todo[2], "http://x/v1", runner=lambda iid: None, post=post)
+        assert r["result"] == "read and assembled (recognition_failed again)" and r["story_records"] == 9, r
         layout("a_failed", {3, 4, 5})
         r3 = reread(root, todo[0], "http://x/v1", runner=lambda iid: None, post=post)
-        assert r3["result"] == "no improvement: not assembled", r3
+        assert r3["result"] == "read and assembled (as many pages without output as before)", r3
+        blacken("a_failed", [3, 4, 5])                                   # three black leaves that are blank when made again
+        r4 = reread(root, todo[0], "http://x/v1", runner=lambda iid: None, post=post, do_reimage=True, imager=lambda iid, black: blacken(iid, black, level=250) or {"pages": 12})
+        assert r4["result"].startswith("read and assembled") and r4["after"]["empty"] == 3 and r4["imaging"]["black_after"] == 0, r4
+        st4 = json.load(open(os.path.join(root, "data/corpus/state/a_failed.json")))
+        st4["stages"].update(cleaned={}, lemmatized={}); json.dump(st4, open(os.path.join(root, "data/corpus/state/a_failed.json"), "w"))
+        seen = []
+        assemble_again(root, todo[0], post=lambda iid, meta: (seen.append(sorted(json.load(open(os.path.join(root, "data/corpus/state/a_failed.json")))["stages"])), (iid, "assembled", None))[1], from_clean=True)
+        assert "cleaned" not in seen[0] and "lemmatized" not in seen[0] and "read" in seen[0], seen
         good("a_failed")
         r2 = reread(root, todo[0], "http://x/v1", runner=good, post=post)                                # a second run keeps the first copy
         assert json.load(open(os.path.join(d, "layout", "page_0002.json")))["regions"] == [] and r2["before"]["status"] == "complete"
@@ -444,6 +459,7 @@ def main():
     ap.add_argument("--skip", default="", help="ids to leave out, comma-separated")
     ap.add_argument("--shard", default="", help="k/n: this worker takes every n-th issue of the list, from the k-th (0-based); n workers side by side take it all")
     ap.add_argument("--reassemble-only", action="store_true", help="no imaging, no reading: the assembly again, with the old box data set aside")
+    ap.add_argument("--from-clean", action="store_true", help="with --reassemble-only: clean and lemmatise again first")
     ap.add_argument("--also", default="", help="more ids, comma-separated")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-assemble", action="store_true", help="read and measure only")
@@ -481,7 +497,7 @@ def main():
             print("STOP_REREAD is there: stopped before", m["id"])
             break
         if a.reassemble_only:
-            r = {"result": "refused: corrected by people", "id": m["id"]} if corrected(ROOT, m["id"]) and not a.allow_corrected else assemble_again(ROOT, m)
+            r = {"result": "refused: corrected by people", "id": m["id"]} if corrected(ROOT, m["id"]) and not a.allow_corrected else assemble_again(ROOT, m, from_clean=a.from_clean)
         else:
             r = reread(ROOT, m, a.server, assemble=not a.no_assemble, allow_corrected=a.allow_corrected, do_reimage=a.reimage)
         with open(rep, "a", encoding="utf-8") as f:

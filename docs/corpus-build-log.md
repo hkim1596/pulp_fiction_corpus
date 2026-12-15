@@ -2549,3 +2549,23 @@ with data/corpus/STOP_REREAD and started again as three); and a run that was cut
 were moved away no longer leaves the item with pages missing — the next run takes the pages without an image as
 work to do.
 
+### 2026-12-14 (night) — the re-reading at 20:47; a second, smaller cause; the script takes every new reading through
+
+**At 20:47**, three workers since 19:25: of the 99 items, 88 read and assembled, 8 still to come (1,598 pages), one
+left alone, two read anew and not assembled.
+
+**The two** (a book of 1931, 13 black leaves; The English Illustrated Magazine April–September 1899, 17): the leaves
+were made again and are blank or plates — nothing to read — so the count of pages without output did not fall and
+the script, by its rule for a reading that is no better, did not assemble them. Wrong: their reading on disk is the
+new one. Patch 0072: an item that has been read anew is always taken through to its records, and the result says
+what the reading achieved ("recognition_failed again", "as many pages without output as before");
+`--reassemble-only --from-clean` finishes the two.
+
+**The one left alone, and a second cause.** argosy_all_story_weekly_1924_11_ly19241101: 99 of its 166 pages have no
+region, and none of them is a black image — page 11, looked at, is a clean colour scan of two columns of text. For
+this issue the reading did return nothing for a readable page. By the measure (pages without output that are not
+black images) four magazine issues are of this kind: Argosy All-Story Weekly 4 November 1922 (176 of 374 pages),
+1 November 1924 (99 of 166), 6 September 1924 (59 of 180; status complete, text 0.60 of the archive's) and Love Story
+Magazine 12 December 1931 (42 of 172; 0.65). They are read again as they are, without --reimage. The other items
+with a few such pages are books whose text is whole (0.90 and more of the archive's): blank leaves and plates.
+
