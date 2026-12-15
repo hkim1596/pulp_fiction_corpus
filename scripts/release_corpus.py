@@ -550,6 +550,7 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
     tmp = tempfile.mkdtemp(prefix=".parts-", dir=out_root)
     gaps_doc = read_json(os.path.join(root, "data", "corpus", "p52-2026-10-16", "ocr_coverage.json")) or {}
     gaps = gaps_doc.get("items") or {}
+    lost = {i: len(d.get("lost") or []) for i, d in ((read_json(os.path.join(root, "config", "damaged_masters.json")) or {}).get("masters") or {}).items()}
     kchunks = [[(m, kinds.get(m["id"], "magazine")) for m in ch] for ch in chunks]
     t0 = time.time()
     pool = Pool(workers) if workers > 1 else None
@@ -608,13 +609,13 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
             row.update(status="in the corpus" if s.get("state") == "ok" else f"in the corpus, {s.get('state')}", kind=s.get("kind"),
                        rules_version=s.get("rules_version"), paratext_postprocess=s.get("paratext_postprocess"), contents_reading=s.get("contents"),
                        corrected_by_people=s.get("corrected"), pages=(gaps.get(iid) or {}).get("pages"), empty_pages=(gaps.get(iid) or {}).get("empty"),
-                       ocr_status=(gaps.get(iid) or {}).get("status"), records=c["records"], words=c["words"], story_records=c["story_records"],
+                       ocr_status=(gaps.get(iid) or {}).get("status"), pages_lost_at_source=lost.get(iid), records=c["records"], words=c["words"], story_records=c["story_records"],
                        story_words=c["story_words"], story_share=round(c["story_words"] / c["words"], 3) if c["words"] else None,
                        story_likely_records=c["story_likely_records"], story_likely_words=c["story_likely_words"],
                        merge_suspect_records=c["merge_suspect_records"], read_records=c["read_records"], needs_look=c["needs_look"], verified=c["verified"])
         issue_rows.append(row)
     cols = ["id", "ia_identifier", "magazine", "cover_date", "year", "decade", "genre", "format", "status", "set_aside_class", "kind", "rules_version",
-            "paratext_postprocess", "contents_reading", "corrected_by_people", "pages", "empty_pages", "ocr_status", "records", "words", "story_records", "story_words", "story_share",
+            "paratext_postprocess", "contents_reading", "corrected_by_people", "pages", "empty_pages", "ocr_status", "pages_lost_at_source", "records", "words", "story_records", "story_words", "story_share",
             "story_likely_records", "story_likely_words", "merge_suspect_records", "read_records", "needs_look", "verified"]
     write_csv(os.path.join(out, "issues.csv"), issue_rows, cols)
 
@@ -688,6 +689,7 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
         "ocr_coverage": {"measured": gaps_doc.get("written"), "rules": gaps_doc.get("rules"),
                          "magazine_issues": dict(Counter(r.get("ocr_status") for r in in_mag if r.get("ocr_status")).most_common()),
                          "pages": sum(r.get("pages") or 0 for r in in_mag), "pages_without_output": sum(r.get("empty_pages") or 0 for r in in_mag),
+                         "pages_lost_at_source": {r["id"]: r["pages_lost_at_source"] for r in issue_rows if r.get("pages_lost_at_source")},
                          "pages_without_output_in_failed_and_incomplete": sum(r.get("empty_pages") or 0 for r in in_mag
                                                                               if r.get("ocr_status") in ("recognition_failed", "recognition_incomplete"))},
         "magazine_issues_earlier_rules": {"all": sum(1 for r in in_mag if r["status"] == "in the corpus" and r.get("rules_version") != "2.15"),
@@ -779,8 +781,12 @@ def datasheet(man):
           "6. **OCR coverage.** " + (f"Measured {c['ocr_coverage']['measured']} (scripts/ocr_coverage.py): magazine issues by OCR status — "
           + ", ".join(f"{k} {v:,}" for k, v in c["ocr_coverage"]["magazine_issues"].items()) + f". {c['ocr_coverage']['pages_without_output']:,} of {c['ocr_coverage']['pages']:,} "
           f"pages are without OCR output, {c['ocr_coverage']['pages_without_output_in_failed_and_incomplete']:,} of them in the issues with status recognition_failed or "
-          "recognition_incomplete (`ocr_status` in issues.csv, `issue_ocr_status` on the records): the reading server answered with empty pages and the run recorded them as "
-          "read. Until those issues are read again their text is missing from the corpus." if c["ocr_coverage"]["measured"] else "Not measured for this release."), "",
+          "recognition_incomplete (`ocr_status` in issues.csv, `issue_ocr_status` on the records). A page without output is a blank leaf, a plate, or a page that was not "
+          "read; the text of an issue with one of those two statuses is incomplete. (On 14 and 15 December 2026 the issues whose page images had been written black by the "
+          "imaging stage — a palettised bitonal scan the decoder could not read — were imaged and read again; docs/corpus-build-log.md.)"
+          + (" Pages that cannot be had because the master is damaged at the archive itself are blank pages in their place (`pages_lost_at_source` in issues.csv; "
+             "config/damaged_masters.json): " + ", ".join(f"{i} {n}" for i, n in sorted(c["ocr_coverage"].get("pages_lost_at_source", {}).items())) + "."
+             if c["ocr_coverage"].get("pages_lost_at_source") else "") if c["ocr_coverage"]["measured"] else "Not measured for this release."), "",
           "## Measured elsewhere", ""] + [f"- {m['what']}: {m['figure']} ({m['source']})." for m in man["measured_elsewhere"]] + ["",
           f"The readings of long features: {rd['readings']:,} records read by Sujin Kang; {rd['attached_to_live_records']:,} are attached to the live record as `reader_type`.", "",
           "## Files", "", "| file | lines | bytes | sha256 |", "|---|---|---|---|"]
@@ -919,6 +925,7 @@ def selftest():
         put("config/author_table.json", {"merges": {"john smyth": "john smith", "mary jones": "john smyth"}, "rejected": [["a b", "c d"]]})
         put("data/corpus/p52-2026-10-16/ocr_coverage.json", {"written": "2026-12-14T13:00:00", "rules": {}, "items": {
             "aa_1930_01": {"pages": 20, "empty": 1, "status": "complete"}, "aa_1941_05": {"pages": 30, "empty": 29, "status": "recognition_failed"}}})
+        put("config/damaged_masters.json", {"masters": {"aa_1930_01": {"md5": "x", "lost": ["p034.jpg", "p035.jpg", "p036.jpg"]}}})
         for iid in ("aa_1930_01",):
             os.utime(os.path.join(root, "data", "export", "corpus", f"{iid}.jsonl"), (time.time() + 120, time.time() + 120))
         m4, out4 = build(root, "1.0rc-test4", workers=1, log=lambda *_: None)
@@ -926,6 +933,8 @@ def selftest():
         assert P4["aa_1930_01_a002"]["author_norm"] == "john smyth" and P4["aa_1930_01_a002"]["author_id"] == "john smith" and P4["aa_1941_05_a001"]["author_id"] == "john smith"
         assert P4["aa_1941_05_a001"]["issue_ocr_status"] == "recognition_failed" and m4["counts"]["ocr_coverage"]["magazine_issues"] == {"complete": 1, "recognition_failed": 1}
         assert m4["counts"]["authors"]["merges_applied_from_the_reviewed_table"] == 2 and "recognition_failed 1" in open(os.path.join(out4, "DATASHEET.md"), encoding="utf-8").read()
+        assert m4["counts"]["ocr_coverage"]["pages_lost_at_source"] == {"aa_1930_01": 3} and "damaged at the archive itself are blank pages in their place (`pages_lost_at_source` in issues.csv; config/damaged_masters.json): aa_1930_01 3." in open(os.path.join(out4, "DATASHEET.md"), encoding="utf-8").read()
+        assert {r["id"]: r["pages_lost_at_source"] for r in csv.DictReader(open(os.path.join(out4, "issues.csv"), encoding="utf-8"))}["aa_1930_01"] == "3"
         assert author_norm("By Dr. H. Bedford-Jones") == "h bedford jones" and author_norm("Author of \"X\"") is None and author_norm("A. B.") is None
         assert rules_version("rules_v2.15") == "2.15" and rules_version("rules_v2.6 + the model's changes (join)") == "2.6"
         assert same_title("FLIGHT FROM FARISHA", "Flight from Farisha (Short Novel)") and not same_title("A Bedtime Story", "Flight from Farisha")

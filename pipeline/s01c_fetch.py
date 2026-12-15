@@ -606,6 +606,7 @@ def image_issue(iid, root=None):
     t0 = time.time()
     sizes = []
     bad_leaves = []
+    lost_pages = []
     n = 0
     low = master.lower()
     if low.endswith(".zip") and not _zip_has_jp2(master):            # p50t: a cbz-like zip, a raw zip, or our zip of loose images
@@ -613,7 +614,11 @@ def image_issue(iid, root=None):
     elif low.endswith((".cbz", ".cbr", ".rar")):
         # by the file's first bytes, not its name: the archive holds .cbr files that are zips and .cbz files that are
         # RARs (17 October 2026: eight "no tool could unpack the RAR" and four "File is not a zip file")
-        n, sizes = _image_from_archive(master, "zip" if archive_kind(master) == "zip" else "rar", pages_dir, thumbs_dir, img)
+        declared = damaged_master(iid, root)
+        if declared and declared.get("md5") and _file_md5(master) != declared["md5"]:
+            raise RuntimeError(f"{iid}: declared damaged in {DAMAGED_MASTERS} with another md5 than this master has: the declaration is for another file")
+        n, sizes = _image_from_archive(master, "zip" if archive_kind(master) == "zip" else "rar", pages_dir, thumbs_dir, img,
+                                       declared=declared, lost_out=lost_pages)
     elif low.endswith(".zip"):
         with zipfile.ZipFile(master) as z:
             names = sorted(nm for nm in z.namelist() if nm.lower().endswith(".jp2"))
@@ -661,6 +666,8 @@ def image_issue(iid, root=None):
     rec = {"pages": n, "master_px": list(med) if med else None, "ppi": ppi, "ppi_source": ppi_source, "seconds": round(time.time() - t0, 1)}
     if bad_leaves:
         rec["bad_leaves"] = bad_leaves                      # blank pages to repair from the PDF (s01c --repair)
+    if lost_pages:
+        rec["lost_pages"] = lost_pages                      # blank pages for page files damaged at the archive itself (config/damaged_masters.json)
     if ppi and med:
         rec["trim_in"] = [round(med[0] / ppi, 2), round(med[1] / ppi, 2)]     # the scanned leaf in inches (from a nominal dpi: a hint, not a measurement)
     return rec
@@ -790,24 +797,108 @@ def _zip_has_jp2(path):
         return False
 
 
-def _extract_rar(path, into):
-    """A RAR (Comic Book RAR) unpacked with whichever tool the machine has: bsdtar (libarchive), 7z, unrar."""
+DAMAGED_MASTERS = os.path.join("config", "damaged_masters.json")
+
+
+def damaged_master(iid, root=None):
+    """The declaration of a master that is damaged at the archive itself, from config/damaged_masters.json, or None:
+    {"md5": the archive's md5 of the file, "lost": [the page files that cannot be had, by their path in the archive],
+    "note": ...}. Only a declared master is imaged with pages missing, and only with exactly the pages declared."""
+    try:
+        doc = json.load(open(os.path.join(root or ROOT, DAMAGED_MASTERS), encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return (doc.get("masters") or {}).get(iid)
+
+
+def _file_md5(path):
+    h = hashlib.md5()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _extract_libarchive(path, into):
+    """A RAR or 7z unpacked with libarchive through its Python binding (pip: libarchive-c; the library itself is on
+    most Linux systems). File by file: a file whose data is damaged is left out and named, and what follows it is
+    still taken where the archive lets it. -> (files written, [names of damaged files], the archive's error or None).
+    Raises ImportError when the binding is not there."""
+    import libarchive
+    done, damaged, err = 0, [], None
+    try:
+        with libarchive.file_reader(path) as arch:
+            for entry in arch:
+                if not entry.isfile:
+                    continue
+                name = entry.pathname.replace("\\", "/")
+                parts = [x for x in name.split("/") if x not in ("", ".")]
+                if not parts or ".." in parts:
+                    continue
+                out = os.path.join(into, *parts)
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                try:
+                    with open(out + ".part", "wb") as fh:
+                        for block in entry.get_blocks():
+                            fh.write(block)
+                    os.replace(out + ".part", out)
+                    done += 1
+                except Exception as e:                       # this file's data; the next header may still be readable
+                    damaged.append(name)
+                    err = f"{type(e).__name__}: {str(e)[:160]}"
+                    if os.path.exists(out + ".part"):
+                        os.remove(out + ".part")
+    except ImportError:
+        raise
+    except Exception as e:                                   # the archive ends early or its headers are broken
+        err = f"{type(e).__name__}: {str(e)[:160]}"
+    return done, damaged, err
+
+
+def _extract_rar(path, into, tolerant=False):
+    """A RAR or 7z (Comic Book RAR; the archive holds 7z files under the name .cbr too) unpacked with whichever tool
+    the machine has: bsdtar (libarchive), 7z, unrar, or libarchive through Python. -> (tool, clean). `clean` is False
+    when the archive could only be unpacked in part — accepted with `tolerant` alone (a master declared damaged in
+    config/damaged_masters.json); the caller then checks every page file against the declaration."""
     tools = (["bsdtar", "-xf", path, "-C", into], ["7z", "x", "-y", f"-o{into}", path], ["7za", "x", "-y", f"-o{into}", path],
              ["unrar", "x", "-o+", "-y", path, into + os.sep])
+    is_rar = archive_kind(path) == "rar"
     tried = []
     for cmd in tools:
-        if shutil.which(cmd[0]) is None:
+        if shutil.which(cmd[0]) is None or (cmd[0] == "unrar" and not is_rar):
             continue
         r = subprocess.run(cmd, capture_output=True, text=True)
         tried.append(f"{cmd[0]} exit {r.returncode}")
         if r.returncode == 0:
-            return cmd[0]
-    raise RuntimeError("no tool could unpack the RAR (install bsdtar, p7zip or unrar): " + (", ".join(tried) or "none installed"))
+            return cmd[0], True
+    for root_dir, _d, fs in os.walk(into):                    # what a failed tool left behind is not built on
+        for x in fs:
+            os.remove(os.path.join(root_dir, x))
+    try:
+        done, damaged, err = _extract_libarchive(path, into)
+        tried.append(f"libarchive (python): {done} files, {len(damaged)} damaged" + (f", {err}" if err else ""))
+        if done and not damaged and not err:
+            return "libarchive (python)", True
+        if done and tolerant:
+            return "libarchive (python)", False
+    except ImportError:
+        tried.append("libarchive (python) not installed")
+        if tolerant and is_rar and shutil.which("unrar"):
+            r = subprocess.run(["unrar", "x", "-kb", "-o+", "-y", path, into + os.sep], capture_output=True, text=True)   # -kb keeps what it can
+            tried.append(f"unrar -kb exit {r.returncode}")
+            if any(fs for _r, _d, fs in os.walk(into)):
+                return "unrar -kb", False
+    raise RuntimeError("no tool could unpack the RAR (install bsdtar, p7zip or unrar; or pip install libarchive-c): " + (", ".join(tried) or "none installed"))
 
 
-def _image_from_archive(master, kind, pages_dir, thumbs_dir, img):
+def _image_from_archive(master, kind, pages_dir, thumbs_dir, img, declared=None, lost_out=None):
     """Page images inside a zip (cbz, a raw zip, our zip of loose images) or a RAR (cbr) -> working JPEGs and thumbs,
-    in the natural order of the file names (page_2 before page_10). Returns (pages, sizes)."""
+    in the natural order of the file names (page_2 before page_10). Returns (pages, sizes).
+
+    `declared` (damaged_master) allows a RAR that unpacks only in part: the pages named in its "lost" are written
+    blank at the median size, in their place in the order of names, so that the numbering stays that of the issue
+    (the rule of 4 October for a leaf that cannot be decoded), and are appended to `lost_out`. A page file that is
+    damaged and not declared, or declared and intact, stops the imaging: the declaration is checked, not trusted."""
     from PIL import Image
     n, sizes = 0, []
     tmp = os.path.join(pages_dir, "_unpack")
@@ -830,18 +921,45 @@ def _image_from_archive(master, kind, pages_dir, thumbs_dir, img):
                     _save_working(im, out, os.path.join(thumbs_dir, f"page_{i:04d}.jpg"), img)
                     n += 1
         else:
-            _extract_rar(master, tmp)
-            files = []
+            _tool, clean = _extract_rar(master, tmp, tolerant=bool(declared))
+            rels = []
             for root_dir, _d, fs in os.walk(tmp):
-                files += [os.path.join(root_dir, x) for x in fs if page_leaf(os.path.relpath(os.path.join(root_dir, x), tmp))]
-            files.sort(key=lambda p: _natkey(os.path.relpath(p, tmp)))
-            if not files:
+                rels += [os.path.relpath(os.path.join(root_dir, x), tmp).replace(os.sep, "/") for x in fs]
+            rels = [r for r in rels if page_leaf(r)]
+            if not rels:
                 raise RuntimeError("the RAR holds no page images")
-            for i, p in enumerate(files, 1):
+            lost = set()
+            if declared or not clean:
+                want = set((declared or {}).get("lost") or [])
+                broken = set()
+                for r in rels:                                # every page file is opened: a file kept in part is a lost page
+                    try:
+                        with Image.open(os.path.join(tmp, *r.split("/"))) as probe:
+                            probe.load()
+                    except Exception:
+                        broken.add(r)
+                intact_declared = sorted(want & (set(rels) - broken))
+                if broken - want or intact_declared:
+                    raise RuntimeError(f"the damage of the master is not as declared in {DAMAGED_MASTERS}: damaged and not declared "
+                                       f"{sorted(broken - want)[:5]}; declared and intact {intact_declared[:5]}")
+                lost = want
+                rels = sorted(set(rels) | want)
+            rels.sort(key=_natkey)
+            for i, r in enumerate(rels, 1):                   # first the sizes, so that a lost first page has a median too
+                if r not in lost:
+                    with Image.open(os.path.join(tmp, *r.split("/"))) as probe:
+                        sizes.append(probe.size)
+            med = sorted(sizes)[len(sizes) // 2] if sizes else (1500, 2200)
+            for i, r in enumerate(rels, 1):
                 out = os.path.join(pages_dir, f"page_{i:04d}.jpg")
+                if r in lost and lost_out is not None:
+                    lost_out.append({"page": i, "name": r, "lost": True})
                 if os.path.exists(out) and os.path.exists(os.path.join(thumbs_dir, f"page_{i:04d}.jpg")):
                     n += 1; continue
-                im = Image.open(p); im.load(); sizes.append(im.size)
+                if r in lost:
+                    im = Image.new("L", (max(100, med[0]), max(100, med[1])), 255)
+                else:
+                    im = Image.open(os.path.join(tmp, *r.split("/"))); im.load()
                 _save_working(im, out, os.path.join(thumbs_dir, f"page_{i:04d}.jpg"), img)
                 n += 1
     finally:

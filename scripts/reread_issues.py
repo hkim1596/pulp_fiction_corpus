@@ -81,8 +81,9 @@ def corrected(root, iid):
         return False
 
 
-def selection(root, ids=None, from_coverage=False, statuses=("recognition_failed",), also=(), limit=0, min_black=0, skip=(), shard=None, max_black=0):
-    """(the issues to read with their meta, the ones refused with the reason)."""
+def selection(root, ids=None, from_coverage=False, statuses=("recognition_failed",), also=(), limit=0, min_black=0, skip=(), shard=None, max_black=0, need_pages=True):
+    """(the issues to read with their meta, the ones refused with the reason). `need_pages` False for --image-anew:
+    an item never imaged has no page images, and that is why it is named."""
     sel = {m["id"]: m for m in json.load(open(os.path.join(root, "config", "corpus_issues.json"), encoding="utf-8"))["issues"]}
     aside = {e["id"] for e in (read_json(os.path.join(root, "config", "corpus_set_aside.json")) or {}).get("issues", [])}
     want = list(ids or [])
@@ -100,7 +101,7 @@ def selection(root, ids=None, from_coverage=False, statuses=("recognition_failed
             refused.append((iid, "not in the corpus list"))
         elif iid in aside:
             refused.append((iid, "set aside"))
-        elif not os.path.isdir(os.path.join(root, "data", "pages", iid)) or not any(n.lower().endswith((".jpg", ".jpeg", ".png")) for n in os.listdir(os.path.join(root, "data", "pages", iid))):
+        elif need_pages and (not os.path.isdir(os.path.join(root, "data", "pages", iid)) or not any(n.lower().endswith((".jpg", ".jpeg", ".png")) for n in os.listdir(os.path.join(root, "data", "pages", iid)))):
             refused.append((iid, "no page images on disk"))
         else:
             todo.append(sel[iid])
@@ -215,6 +216,50 @@ def reimage(root, meta, imager=None, leaves=False):
     out["page_numbers"] = sorted(black + cut_off)
     still = [k for k in cut_off + black if not os.path.exists(os.path.join(root, "data", "pages", iid, f"page_{k:04d}.jpg"))]
     out["black_after"] = len(COV.black_pages(root, iid)) + len(still)
+    return out
+
+
+def image_whole(root, meta, imager=None):
+    """The whole item imaged anew from its master (--image-anew): for an item that was never imaged (a master the
+    imaging could not unpack on 17 October) and for one imaged with files that are not pages (the Argosy All-Story
+    Weekly of 4 November 1922: 187 thumbnails of a viewer before the 187 pages). Everything that is numbered by page
+    — page images, thumbs, the layout, the text — is moved into the item's "before" folder (nothing is deleted), the
+    master is fetched again, imaged and removed. A failure puts back what was moved."""
+    iid = meta["id"]
+    keep = os.path.join(root, WORK, iid, "before", "whole-" + time.strftime("%Y%m%dT%H%M%S"))
+    k = 1
+    while os.path.exists(keep):                              # a second imaging within the second: never into the first one's folder
+        k += 1
+        keep = os.path.join(root, WORK, iid, "before", "whole-" + time.strftime("%Y%m%dT%H%M%S") + f"-{k}")
+    pairs = [(os.path.join(root, "data", sub, iid), sub) for sub in ("pages", "thumbs", "layout", "text")]
+    out = {"pages_before": len([n for n in os.listdir(pairs[0][0]) if n.endswith(".jpg")]) if os.path.isdir(pairs[0][0]) else 0}
+    moved = []
+    for src, name in pairs:
+        if os.path.isdir(src) and os.listdir(src):
+            os.makedirs(keep, exist_ok=True)
+            shutil.move(src, os.path.join(keep, name))
+            moved.append((os.path.join(keep, name), src))
+    out["moved"] = [os.path.basename(d) for d, _s in moved]
+    try:
+        if imager:
+            rec = imager(iid)
+        else:
+            import s01c_fetch as F
+            from corpus_lib import mark
+            import run_corpus
+            dl = F.fetch_issue(meta)
+            rec = F.image_issue(iid)
+            mark(iid, "imaged", **rec, imaged_anew=True)
+            out.update(master=dl.get("master"), master_bytes=(dl.get("files") or {}).get("master", {}).get("bytes"))
+            run_corpus.remove_master(iid)
+    except Exception:
+        for dst, src in moved:
+            shutil.rmtree(src, ignore_errors=True)               # what a failed imaging began
+            shutil.move(dst, src)
+        raise
+    out["pages"] = (rec or {}).get("pages")
+    if (rec or {}).get("lost_pages"):
+        out["lost_pages"] = [x["page"] for x in rec["lost_pages"]]
     return out
 
 
@@ -342,7 +387,7 @@ def assemble_again(root, meta, post=None, from_clean=False, keep_box_data=False)
     return rec
 
 
-def reread(root, meta, server, assemble=True, allow_corrected=False, runner=None, post=None, log=print, do_reimage=False, imager=None):
+def reread(root, meta, server, assemble=True, allow_corrected=False, runner=None, post=None, log=print, do_reimage=False, imager=None, image_anew=False):
     iid = meta["id"]
     rec = {"id": iid, "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "server": server}
     if corrected(root, iid) and not allow_corrected:
@@ -351,7 +396,16 @@ def reread(root, meta, server, assemble=True, allow_corrected=False, runner=None
     b = COV.one((iid, root))[1] or {}
     rec["before"] = {k: b.get(k) for k in ("pages", "empty", "black", "longest_run", "text_bytes", "ia_bytes", "ratio", "status")}
     keep_before(root, iid)
-    if do_reimage:
+    if image_anew:
+        try:
+            rec["imaging"] = image_whole(root, meta, imager=imager)
+        except Exception as e:
+            rec["result"] = f"imaging failed: {type(e).__name__}: {str(e)[:400]}"
+            return rec
+        if not rec["imaging"].get("pages"):
+            rec["result"] = "imaging gave no pages: not read"
+            return rec
+    elif do_reimage:
         try:
             rec["imaging"] = reimage(root, meta, imager=imager)
         except Exception as e:
@@ -406,6 +460,10 @@ def line(r):
         reg = r.get("regions") or {}
         return (f"{r['id']}: {r.get('result')} | black images {im.get('black_before')} -> {im.get('black_after', '-')} | pages read {len(reg)}, with text {sum(1 for v in reg.values() if v)} | "
                 f"fetched {round((im.get('fetched_bytes') or 0) / 1e6, 1)} MB | without output {b.get('empty')} -> {a.get('empty')} | text against the archive's {b.get('ratio')} -> {a.get('ratio')}")
+    if "pages_before" in im:
+        return (f"{r['id']}: {r.get('result')} | imaged anew: pages {im.get('pages_before')} -> {im.get('pages')}"
+                f"{' | lost at the archive, written blank: pages ' + str(im['lost_pages']) if im.get('lost_pages') else ''} | without output {b.get('empty')} -> {a.get('empty')} | "
+                f"text {b.get('text_bytes')} -> {a.get('text_bytes')} bytes | {r.get('seconds_per_page')} s a page | records {r.get('records')}, stories {r.get('story_records')}")
     return (f"{r['id']}: {r.get('result')} | pages {a.get('pages', b.get('pages'))} | black images {im.get('black_before', b.get('black'))} -> {im.get('black_after', '-')}"
             f"{' (decoded as ' + str(im['decoded_as'][0]) + ')' if im.get('decoded_as') else ''} | without output {b.get('empty')} -> {a.get('empty')} | text against the archive's "
             f"{b.get('ratio')} -> {a.get('ratio')} | {r.get('seconds_per_page')} s a page | records {r.get('records')}, stories {r.get('story_records')}")
@@ -583,6 +641,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-assemble", action="store_true", help="read and measure only")
     ap.add_argument("--reimage", action="store_true", help="first make the black page images again from the master (fetched again from the archive)")
+    ap.add_argument("--image-anew", action="store_true", help="the whole item imaged anew from its master (pages, thumbs, layout and text moved to its before folder), "
+                    "then read and assembled: for an item never imaged, or imaged with files that are not pages")
     ap.add_argument("--allow-corrected", action="store_true")
     ap.add_argument("--plan", action="store_true", help="print what would be read; touch nothing")
     ap.add_argument("--selftest", action="store_true")
@@ -593,11 +653,11 @@ def main():
         sys.exit("STOP: config/corpus_issues.json is not here: the corpus list and its data are on the server")
     todo, refused = selection(ROOT, [x for x in a.issues.split(",") if x] + (read_anew(ROOT) if a.from_report else []), a.from_coverage, tuple(a.status.split(",")), a.also.split(","), a.limit,
                               min_black=a.min_black, skip=[x for x in a.skip.split(",") if x],
-                              shard=tuple(int(x) for x in a.shard.split("/")) if a.shard else None, max_black=a.max_black)
+                              shard=tuple(int(x) for x in a.shard.split("/")) if a.shard else None, max_black=a.max_black, need_pages=not a.image_anew)
     for iid, why in refused:
         print(f"refused: {iid}: {why}")
     held = [m["id"] for m in todo if corrected(ROOT, m["id"])] if not a.pages_only else []
-    print(f"{'to assemble again' if a.reassemble_only else 'to repair page by page' if a.pages_only else 'to read'}: {len(todo)} issues, {sum(len(os.listdir(os.path.join(ROOT, 'data', 'pages', m['id']))) for m in todo):,} page images"
+    print(f"{'to assemble again' if a.reassemble_only else 'to repair page by page' if a.pages_only else 'to read'}: {len(todo)} issues, {sum(len(os.listdir(d)) for d in (os.path.join(ROOT, 'data', 'pages', m['id']) for m in todo) if os.path.isdir(d)):,} page images"
           + (f"; corrected by people (refused unless --allow-corrected): {held}" if held else ""))
     if a.plan:
         for m in todo:
@@ -624,7 +684,7 @@ def main():
         elif a.reassemble_only:
             r = {"result": "refused: corrected by people", "id": m["id"]} if corrected(ROOT, m["id"]) and not a.allow_corrected else assemble_again(ROOT, m, from_clean=a.from_clean, keep_box_data=a.keep_box_data)
         else:
-            r = reread(ROOT, m, a.server, assemble=not a.no_assemble, allow_corrected=a.allow_corrected, do_reimage=a.reimage)
+            r = reread(ROOT, m, a.server, assemble=not a.no_assemble, allow_corrected=a.allow_corrected, do_reimage=a.reimage, image_anew=a.image_anew)
         with open(rep, "a", encoding="utf-8") as f:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
         event("reread", issue=m["id"], result=r.get("result"), before=(r.get("before") or {}).get("empty"), after=(r.get("after") or {}).get("empty"))

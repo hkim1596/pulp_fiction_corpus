@@ -391,3 +391,12 @@ Dropbox share carries the full context of each.
   Detective Cases, Women in Crime, Startling Detective — 12 issues. True Detective Mysteries (28 issues, 1925–1930, the
   years in which it mixed fiction and fact) stays in the corpus and is to be checked, with the other titles listed in
   docs/true-story-magazines.md.
+- 2026-12-15 (Sujin) — **The four items never processed** (Comic Book RAR masters the imaging could not unpack on
+  17 October; looked at on 15 December). Three are taken into the corpus: Astounding of November 1934 (a 7z archive
+  under the name .cbr, intact, 164 pages), Other Worlds no. 20 (one page file of 165 damaged) and Spaceway, British
+  edition, of February 1954 (cut off at the archive: 3 of 132 pages lost). The pages that cannot be had are blank
+  pages in their place, declared in config/damaged_masters.json and reported per issue (`pages_lost_at_source`).
+  Astounding of March 1934 is **set aside as an incomplete scan**: its master is cut off at the archive itself and
+  pages 86–159 of 160 are lost. This is damage of the source, not a fault of the pipeline (the rule that no issue is
+  set aside for a fault of the pipeline or the assembly stands). The other scan of that issue on the archive lies
+  outside the Pulp Magazine Collection and is not taken in its place.

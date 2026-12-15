@@ -2619,3 +2619,20 @@ only unrar); Other Worlds no. 20 has one damaged page of 165 (page 59); Spaceway
 is cut off at the archive, 3 pages of 133 lost (34–36); Astounding of March 1934 is cut off at the archive, pages
 86–159 of 160 lost. The files are damaged at the archive itself (the md5 of the archive's own record agrees with the
 damaged file). What is done with them is Sujin Kang's decision.
+
+**The four items never processed, decided** (Sujin Kang, 15 December: the recommendation followed; patch 0075).
+Three are taken in, one is set aside (docs/decisions.md). A correction to the paragraph above: Spaceway has 132 page
+files (p000, p000a, p001–p128, p128a, p128b), not 133; three are lost. In the code: `s01c_fetch._extract_rar` falls
+back to libarchive through its Python binding (libarchive-c) when no tool unpacks an archive — that reads the 7z —
+and, for a master declared in config/damaged_masters.json alone, accepts an archive that unpacks in part (libarchive
+file by file, or `unrar -kb`). `_image_from_archive` then opens every page file, stops unless the damage is exactly
+the declared one (a file damaged and not declared, or declared and intact, is an error; the declaration carries the
+master's md5), and writes the declared pages blank at the median size in their place in the order of names, as the
+rule of 4 October does for a leaf that cannot be decoded; they are recorded as `lost_pages` in the state file. Tried
+on the three real masters from the archive (on the Mac's VM, 15 December): Astounding November 1934 164 pages; Other
+Worlds 165 pages, page 60 blank; Spaceway 132 pages, pages 36–38 blank. `scripts/reread_issues.py --image-anew`
+images a whole item anew (pages, thumbs, layout and text moved into its "before" folder, nothing deleted), reads and
+assembles it: for these three and for the Argosy All-Story Weekly of 4 November 1922, which becomes 187 pages.
+`scripts/release_corpus.py`: `pages_lost_at_source` in issues.csv and in the datasheet; the datasheet's note on OCR
+coverage no longer names the reading server as the cause of pages without output (the cause found on 14 December was
+the imaging stage's decoder).

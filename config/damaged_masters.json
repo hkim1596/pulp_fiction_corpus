@@ -1,0 +1,27 @@
+{
+ "_comment": "Masters that are damaged at the archive itself (the md5 of the archive's own file record is that of the damaged file) and are imaged with the pages that cannot be had written blank in their place: pipeline/s01c_fetch.damaged_master. 'lost' names the page files by their path in the archive; the imaging stops if the damage it finds is not exactly this. Decided by Sujin Kang, 15 December 2026 (three of the four items never processed are taken in; Astounding of March 1934, with pages 86-159 of 160 lost, is set aside as an incomplete scan).",
+ "decided_by": "Sujin Kang",
+ "decided": "2026-12-15",
+ "masters": {
+  "other_worlds_undated_5gorgon776": {
+   "ia_identifier": "Other_Worlds_20v04n05_Gorgon776",
+   "file": "Other_Worlds_20v04n05_Gorgon776.cbr",
+   "md5": "fb550efa505d6eb66de4e2e8dbb12a40",
+   "lost": [
+    "Other Worlds 20 page 059.jpg"
+   ],
+   "note": "one page file of 165 is damaged inside the RAR (the archive is complete to its end)"
+  },
+  "spaceway_british_ed_1954_02_1n02195402": {
+   "ia_identifier": "Spaceway_British_Ed._v01n02_1954-02",
+   "file": "Spaceway_British_Ed._v01n02_1954-02.cbr",
+   "md5": "83b36f8bd7d6caa43c117139d0b7d221",
+   "lost": [
+    "Spaceway 1954-02 v1n2 UK ed/Spaceway 1954-02p034.jpg",
+    "Spaceway 1954-02 v1n2 UK ed/Spaceway 1954-02p035.jpg",
+    "Spaceway 1954-02 v1n2 UK ed/Spaceway 1954-02p036.jpg"
+   ],
+   "note": "the RAR is cut off at 66,048,000 bytes: of 132 page files (p000, p000a, p001-p128, p128a, p128b) p034 is damaged and p035, p036 are past the cut"
+  }
+ }
+}
