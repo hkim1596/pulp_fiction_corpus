@@ -226,6 +226,17 @@ IMAGE_FORMATS = ("JPEG", "PNG", "TIFF", "JPEG 2000")
 MIN_LOOSE_PAGES = 20            # fewer loose images than this is a cover or an illustration, not a scanned issue (p50t)
 
 
+def page_leaf(name):
+    """Is this file of an archive a page of the scan? An image by its ending that is not inside a hidden folder and is
+    not a hidden file: a raw zip can carry the thumbnails an image viewer wrote beside the pages (.xvpics/ in the
+    Argosy All-Story Weekly of 4 November 1922: 187 thumbnails of 41 by 60 were taken for 187 more pages, found on
+    15 December 2026) or the resource forks of a Mac (__MACOSX/, ._name)."""
+    parts = [x for x in name.replace("\\", "/").split("/") if x]
+    if not parts or name.endswith("/") or not name.lower().endswith(IMAGE_EXT):
+        return False
+    return not any(x.startswith(".") or x.lower() == "__macosx" for x in parts)
+
+
 def page_sequence(files):
     """The largest group of numbered image files in one folder of the item, as (files sorted by number, the number of
     distinct numbers, the span of the numbers), or (None, 0, 0). The archive's derivatives (JPEG Thumb, Item Tile,
@@ -419,7 +430,7 @@ def fetch_issue(issue, root=None):
             kind = archive_kind(dest)
             if kind == "zip":
                 with zipfile.ZipFile(dest) as z:
-                    leaves = sum(1 for nm in z.namelist() if nm.lower().endswith(IMAGE_EXT) and not nm.endswith("/"))
+                    leaves = sum(1 for nm in z.namelist() if page_leaf(nm))
                 if not leaves:
                     raise RuntimeError(f"{ident}: the zip {f['name']} holds no page images")
             elif kind in ("rar", "7z"):
@@ -805,7 +816,7 @@ def _image_from_archive(master, kind, pages_dir, thumbs_dir, img):
     try:
         if kind == "zip":
             with zipfile.ZipFile(master) as z:
-                names = [nm for nm in z.namelist() if nm.lower().endswith(IMAGE_EXT) and not nm.endswith("/") and "__macosx" not in nm.lower()]
+                names = [nm for nm in z.namelist() if page_leaf(nm)]
                 names.sort(key=_natkey)
                 for i, nm in enumerate(names, 1):
                     out = os.path.join(pages_dir, f"page_{i:04d}.jpg")
@@ -822,7 +833,7 @@ def _image_from_archive(master, kind, pages_dir, thumbs_dir, img):
             _extract_rar(master, tmp)
             files = []
             for root_dir, _d, fs in os.walk(tmp):
-                files += [os.path.join(root_dir, x) for x in fs if x.lower().endswith(IMAGE_EXT) and not x.startswith(".")]
+                files += [os.path.join(root_dir, x) for x in fs if page_leaf(os.path.relpath(os.path.join(root_dir, x), tmp))]
             files.sort(key=lambda p: _natkey(os.path.relpath(p, tmp)))
             if not files:
                 raise RuntimeError("the RAR holds no page images")
@@ -1031,9 +1042,12 @@ def selftest():
         with zipfile.ZipFile(os.path.join(paths["master"], "issue.cbz"), "w") as z:
             z.writestr("Issue/page 10.jpg", jpg(200)); z.writestr("Issue/page 2.jpg", jpg(100)); z.writestr("Issue/page 1.jpg", jpg(50))
             z.writestr("Issue/readme.txt", "x"); z.writestr("__MACOSX/Issue/._page 1.jpg", b"junk")
+            z.writestr("Issue/.xvpics/page 1.jpg", jpg(10)); z.writestr("Issue/.xvpics/page 2.jpg", jpg(10))   # a viewer's thumbnails
         r = image_issue(iid, root=tmp)
         assert r["pages"] == 3 and sorted(os.listdir(paths["pages"])) == ["page_0001.jpg", "page_0002.jpg", "page_0003.jpg"], r
         assert Image.open(os.path.join(paths["pages"], "page_0003.jpg")).getpixel((5, 5))[0] > 150   # page 10 came last
+        assert page_leaf("Issue/page 1.jpg") and page_leaf("p.JP2") and not page_leaf("Issue/.xvpics/page 1.jpg") and not page_leaf("__MACOSX/Issue/._page 1.jpg")
+        assert not page_leaf("Issue/._page 1.jpg") and not page_leaf("Issue/readme.txt") and not page_leaf("Issue/") and page_leaf("A.B/v1.2/p 1.png")
         # a .cbr that is in fact a zip (17 October 2026) is read as a zip
         os.remove(os.path.join(paths["master"], "issue.cbz"))
         shutil.rmtree(paths["pages"]); shutil.rmtree(paths["thumbs"], ignore_errors=True)

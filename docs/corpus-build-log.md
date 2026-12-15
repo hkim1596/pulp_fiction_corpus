@@ -2604,3 +2604,18 @@ cross-issue pass, the explorer. The model's check of those items follows when it
 **Authors:** five more merges confirmed (millon lesser, leslie gordon barmard, loning brent, bob hoslins, dave
 hommond) — 285 in config/author_table.json.
 
+
+**What the remaining items without a reading are** (15 December, evening; looked at from outside, through the data
+door and on the archive, while the page-by-page repair ran). *Argosy All-Story Weekly of 4 November 1922*
+(`argosy_allstory_weekly_1922_11_ages202305`, status recognition_incomplete, 177 of 374 pages without output): not a
+fault of the reading. Its master is a raw zip whose folder holds a hidden `.xvpics/` folder — the thumbnails an image
+viewer wrote, one of 41 by 60 pixels for each of the 187 pages; the fetch stage took every image for a page, so pages
+1–187 of the item are thumbnails and pages 188–374 are the issue. pipeline/s01c_fetch.page_leaf (patch 0074) leaves
+out anything inside a hidden folder, and scripts/ocr_coverage.py counts, per item, the pages without output that are
+under 300 pixels (`small`), so that the corpus can be searched for more of the kind; the issue itself is to be imaged
+and read again as 187 pages. *The four items not_processed* are Comic Book RAR masters the imaging could not unpack
+on 17 October: Astounding of November 1934 is a 7z archive under the name .cbr, intact, 164 pages (the server has
+only unrar); Other Worlds no. 20 has one damaged page of 165 (page 59); Spaceway (British edition) of February 1954
+is cut off at the archive, 3 pages of 133 lost (34–36); Astounding of March 1934 is cut off at the archive, pages
+86–159 of 160 lost. The files are damaged at the archive itself (the md5 of the archive's own record agrees with the
+damaged file). What is done with them is Sujin Kang's decision.
