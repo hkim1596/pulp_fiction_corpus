@@ -406,3 +406,22 @@ Dropbox share carries the full context of each.
   November 1951 as an excerpt of a magazine, and a four-page facsimile (1963) of the fanzine The Burroughs Bulletin
   no. 1 (July 1947) as outside the period (the reason that names reprints and fanzines). They stay on disk and in
   the approved list.
+- 2026-12-22 (Sujin) — **The model's check is run on the issues read anew in December** (paste P52dj; 108 of 108
+  checked), so that every issue of the corpus has been through the same stages; and the direction for the freeze is
+  the stricter one advised on 15 December ("권고 방향 정해서, 진행해주세요"): the analysis version `1.0` is named in the
+  Stage 1 revision with its label, commit and sha256 values and deposited then; snapshots shared before are
+  `1.0rc-<date>`; after in-principle acceptance a change to the corpus is put to the editor or goes into a version
+  1.1 reported as exploratory; the page on the analysis population and the statement on the rehearsals go to the
+  co-authors and into the Stage 1 revision (docs/analysis-population-and-sensitivity.md,
+  docs/statement-on-reuse-rehearsals.md — drafts until the three authors have agreed).
+- 2026-12-23 (Sujin) — **Magazines of true stories are in the corpus.** "실화, 각색이지 뉴스는 아니므로 제외하지 않도록
+  합니다": a magazine that tells true cases as stories is not set aside; news and reportage are not in the corpus.
+  This replaces the rule of 2 December. The five detective titles read on 22 December stay (True Detective
+  Mysteries 28, Startling Detective Adventures 4, Inside Detective, Best True Fact Detective, Sensational Crime
+  Confessions), although their own pages present them as true. **The twelve issues set aside on 2 December as
+  true-story magazines return to the corpus**, so that one rule holds for every title (Complete Detective Cases 4,
+  Master Detective 3, True Detective, Amazing Detective Cases, Startling Detective, Uncensored Detective Magazine,
+  Women in Crime). Inside Detective of April 1939, nine page images, is set aside as an excerpt of a magazine. The
+  titles presented as true form a named group, 88 issues, and the registered analysis is run once without them
+  (S4). Open: seven issues of detective titles set aside as "not a fiction magazine" by the kind review are to be
+  looked at under the same rule (docs/true-story-magazines.md).

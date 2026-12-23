@@ -1,24 +1,57 @@
-# True-story magazines: what is classed apart, what stays, what is still to be checked
+# Magazines of true stories: what is in the corpus, and how it is carried
 
-Decided by Sujin Kang on 2 December 2026, while the kind review of the corpus (/review/corpus) was being applied.
+Two decisions of Sujin Kang: 2 December 2026 (a class of true-story magazines set apart) and **23 December 2026,
+which replaces it** (they are not set apart).
 
-## The rule
+## The rule (23 December 2026)
 
-- The corpus is American pulp **fiction** magazines. A magazine of stories that are **true by the magazine's own
-  published statement** — true crime above all — is not part of it. It is set aside under a reason of its own,
-  **"true-story magazine"** (`true_story` in the review log and in scripts/apply_kinds.py), so that these magazines
-  stay together as a group: they may be studied for reuse on their own later.
-- **"Verified as true" means the magazine's own announced standard** (Sujin: "실화 확인이라 함은 해당 매거진의 공표
-  기준입니다"): what its pages say of its stories — a statement of policy, an editor's note that real names were
-  changed, a call for writers with access to official records. Not what a later reader believes of it.
-- A magazine that is **presented as true and is fiction by its nature** (true by packaging) **stays in the corpus**.
-  Ghost Stories is the case named (2 December).
-- How the true-story group is used is decided after the corpus has been shared with Prof. Tenen once. Until then the
-  classification is kept, nothing is deleted, and the items stay assembled on disk like every set-aside item.
+- **A magazine that tells true cases as stories is in the corpus.** Sujin, 23 December: "실화, 각색이지 뉴스는 아니므로
+  제외하지 않도록 합니다" — true stories, dramatized; not news; not to be excluded. What decides is the kind of
+  writing: narrative prose written for the pulp market, with scenes, dialogue and a told plot, whether or not the
+  events happened. **News and reportage are not in the corpus** (they are set aside in the kind review as "not a
+  fiction magazine").
+- **The rule is one rule for every title.** The twelve issues set aside on 2 December as "true-story magazines" are
+  of the same kind as the titles kept on 23 December and **return to the corpus** (Sujin, 23 December). The reason
+  "true-story magazine" stays in the code and in the review log for the record; no item is set aside under it now.
+- **What the magazines say of themselves is kept**, because it defines a group: the titles **presented as true**.
+  The registered analysis runs with them (main population) and once without them (sensitivity analysis S4,
+  `docs/analysis-population-and-sensitivity.md`), so that a reader who would draw the line elsewhere can see what
+  follows from it.
+- A fragment is a fragment whatever its title: Inside Detective, April 1939 (nine page images) is set aside as an
+  excerpt of a magazine (Sujin, 23 December).
 
-## Classed as true-story magazines (set aside, 2 December 2026)
+## The titles presented as true (the group of S4)
 
-The statement quoted was found in the issue named, in the corpus's own text; one issue per title was read for it.
+Counts are magazine issues in the corpus once the decisions of 23 December are applied.
+
+| group | titles | issues |
+|---|---|---|
+| detective and crime, kept on 23 December | True Detective Mysteries 28 (1925–1930); Startling Detective Adventures 4 (1930–1932); Inside Detective 2 (1946, 1950); Best True Fact Detective 1 (1950); Sensational Crime Confessions 1 (1946) | 36 |
+| detective and crime, returned on 23 December | Complete Detective Cases 4 (1939–1947); Master Detective 3 (1939, 1947, 1955); True Detective 1 (1954); Amazing Detective Cases 1 (1948); Startling Detective 1 (1936); Uncensored Detective Magazine 1 (1946); Women in Crime 1 (1948) | 12 |
+| Ghost Stories (decided 2 December) | Ghost Stories 17 (1926–1931) | 17 |
+| confession magazines | True Story and True Story Magazine 7; True Confessions 6; Modern Romances 3; True Romances 2; True Experiences 1; True Strange Stories 1 | 20 |
+| men's magazines | True (1955); True—The Man's Magazine (1947); Real (1954) | 3 |
+| | | **88** |
+
+The list is fixed here before the analysis version is named. Still to be looked at for it: Amorous Confessions
+(1 issue, c. 1948), by its title a confession magazine.
+
+Not concerned: Real Western, Real Western Romances, Real Western Stories, Real Detective Tales and Mystery Stories,
+Real Breezy Romances — fiction magazines with "real" in the name.
+
+## What the magazines say of themselves
+
+**The five titles read on 22 December** (37 issues; `pilot_export/p52_takeover/true-story-check-2026-12-22/` in the
+shared folder: evidence.md with the statements by issue and page, table.json with every hit of the search). In
+short: True Detective Mysteries presents its pieces as true throughout 1925–1930 (a house notice of July 1926 that
+every one of the stories is true; a call of September 1929 for fact stories of crime; notes that names were changed
+in a true account; by-lines of named officials; no piece labelled fiction in any of the 28 issues). Startling
+Detective Adventures declares itself "a magazine of fiction" in March and July 1930, with true and fiction sections,
+and by 1932 heads its contents as true mysteries from police records. Inside Detective (1946, 1950) and Best True
+Fact Detective (1950) carry editor's notes that names are fictitious to spare innocent persons. Sensational Crime
+Confessions (1946) is first-person confessions "as told to" a writer.
+
+**The seven titles read on 2 December** (one issue per title searched):
 
 | title | issues | the magazine's statement |
 |---|---|---|
@@ -30,46 +63,31 @@ The statement quoted was found in the issue named, in the corpus's own text; one
 | Women in Crime | 1 (1948) | June 1948: a name "is fictitious in order to protect the identity of an innocent person" |
 | Startling Detective | 1 (1936) | October 1936: "Newspaper reporters, police officials, free lance writers and others who have access to official records and sources of material on outstanding solved crime cases are asked to write the editor"; notes that names are fictitious "for the protection of innocent persons" |
 
-Twelve issues. Four of them (True Detective, Amazing Detective Cases, Women in Crime, Startling Detective) had been
-clicked "not a fiction magazine" on the review page and are re-labelled.
+**The confession and men's magazines** were not read for a statement: Encyclopedia.com, "Confession Magazines":
+True Story began with readers' manuscripts; after a libel suit of 1927 professionals were hired to rewrite and
+create stories.
 
-## Still to be checked against the magazine's own statement
+## Open under the rule of 23 December
 
-No statement was found in the one issue searched (a search of the assembled text for a few phrases, not a reading of
-the masthead). Each stays as it is until its statement is read.
+Seven issues of detective titles are set aside as "not a fiction magazine" by a click of the kind review (30
+November – 2 December), not under the true-story reason: **Front Page Detective 3 (1949–1955), Real Detective 1
+(1932), American Detective 1 (1936), True Crime Detective 1 (1944), True Police Cases 1 (1954)**. If they tell cases
+as stories they are of the kind that is now in the corpus; if they are reportage they stay where they are. They are
+to be looked at before the analysis version is named, so that the rule is applied to every title. (Secondary
+accounts name several of these as "fact crime" magazines: Jim Fisher, "True Detective Magazine's Golden Era", 2011;
+U.S. National Library of Medicine, Visible Proofs.)
 
-| title | issues | where it stands now |
-|---|---|---|
-| **True Detective Mysteries** | 28 (1925–1930) | **in the corpus** (Sujin, 2 December, on the recommendation: the magazine began in 1924 with mystery fiction and fact mixed and dropped fiction in the 1930s — Wikipedia, "True Detective (magazine)"; the corpus's issues are of the mixed years). To be read issue by issue. |
-| Startling Detective Adventures | 4 (1930–1932) | in the corpus |
-| Inside Detective | 3 (1939–1950) | in the corpus |
-| Best True Fact Detective | 1 (1950) | in the corpus |
-| Sensational Crime Confessions | 1 (1946) | in the corpus |
-| Front Page Detective | 3 (1949–1955) | set aside as "not a fiction magazine" (Sujin's click) |
-| Real Detective | 1 (1932) | set aside as "not a fiction magazine" |
-| American Detective | 1 (1936) | set aside as "not a fiction magazine" |
-| True Crime Detective | 1 (1944) | set aside as "not a fiction magazine" |
-| True Police Cases | 1 (1954) | set aside as "not a fiction magazine" |
+## The earlier rule (2 December 2026), for the record
 
-Secondary accounts name several of these as "fact crime" magazines (Jim Fisher, "True Detective Magazine's Golden Era",
-2011: True Detective Mysteries, Master Detective, Front Page Detective, Official Detective; U.S. National Library of
-Medicine, Visible Proofs: Inside Detective, May 1935, a "true crime" magazine). By the rule above that is a reason to
-look, not the verification.
-
-## Presented as true, staying in the corpus
-
-Ghost Stories (17 issues, 1926–1931; Macfadden) — decided. By the same reading, unless their own statement says
-otherwise when read: the confession magazines True Story and True Story Magazine (7), True Confessions (6), Modern
-Romances (3), True Romances (2), True Experiences (1), True Strange Stories (1) — Encyclopedia.com, "Confession
-Magazines": True Story began with readers' manuscripts; after a libel suit of 1927 professionals were hired to rewrite
-and create stories — and the men's magazines True (1955), True—The Man's Magazine (1947), Real (1954). In all of
-these the assembly reads the pieces as stories, so their story share is high and the review page never listed them.
-
-Not concerned: Real Western, Real Western Romances, Real Western Stories, Real Detective Tales and Mystery Stories —
-fiction magazines with "real" in the name.
+On 2 December a magazine whose stories are true by its own published statement ("실화 확인이라 함은 해당 매거진의 공표
+기준입니다") was set aside under a reason of its own, "true-story magazine", so that these magazines would stay
+together and could be studied apart; a magazine presented as true and fiction by its nature (Ghost Stories) stayed.
+Twelve issues were set aside so. True Detective Mysteries was kept then on a secondary account (that it began in
+1924 with fiction and fact mixed); its own pages, read on 22 December, do not show the mixture. The decision of 23
+December ends the class: membership no longer turns on whether the stories are true.
 
 ## Where it is recorded
 
-config/corpus_set_aside.json (class "true-story magazine"); data/review/nonmagazine_review.jsonl (the decisions, with
-the statement in the note); docs/decisions.md and docs/corpus-build-log.md (2 December 2026); the datasheet counts the
-class apart.
+config/corpus_set_aside.json (the twelve entries moved to "returned"; Inside Detective April 1939 under "excerpt of
+a magazine"); data/review/nonmagazine_review.jsonl (the marks, with notes); docs/decisions.md and
+docs/corpus-build-log.md (2 and 23 December 2026).

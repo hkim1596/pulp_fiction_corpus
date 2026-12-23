@@ -2641,3 +2641,25 @@ the imaging stage's decoder).
 Stories of December 1939 failed on "HTTP Error 500" from the archive at RangeFile's first request, which was not
 tried again; their black page images were put back. Patch 0076: that request is tried again after 20, 60 and 180
 seconds on a server error. The same command takes the two items up again (it selects what is still black).
+
+**The model's check of the issues read anew; candidate 1.0rc-2026-12-22** (22 December; paste P52dj, tmux llm1222,
+18:01–21:34). The model's server (pulp-llm-8023: qwen3-14b in vllm/vllm-openai:latest, image 228113d30448; bfloat16,
+max-model-len 32768, max-num-seqs 128, reasoning-parser qwen3, as in the corpus run; on GPU 3 at 0.70 of the card,
+the model folder read-only, the port on localhost) was up at 18:02; the follower (`s12_llm_link.py --follow`) took
+the 108 issues without model data — exactly the ones read anew on 14–15 December — and checked all 108 by 20:55
+(about 1.6 minutes an issue; none failed); the server was stopped, the container kept. The cross-issue pass
+(20:55–21:19), the explorer, the site's restart, a quiet site refresh, then the release: approved 7,440; set aside
+880; magazine issues 5,925; books and volumes 635; story-level 60,468 records, 405,000,608 words; parallel 277,924
+records, 85,946,774 words; books 12,570 records, 27,525,669 words; rules 2.15 on 5,464 issues, 461 at earlier
+rules; no story record 27; story_likely 1,300 records, 18,901,533 words; merge_suspect 260 story records. (An
+earlier note of this log's writer that the model could not run beside another user's 10 GB on GPU 3 was wrong: the
+cards have 96 GB.) The site refresh had stopped on 16 December without a reboot of the server and was started again
+on 22 December (paste P52di); what ends it is not known.
+
+**The magazines of true stories** (22–23 December). The five detective titles left "to be checked" on 2 December
+were searched for their own statements (37 issues; the shared folder,
+pilot_export/p52_takeover/true-story-check-2026-12-22/): by their own pages most present their stories as true.
+Sujin Kang decided on 23 December that this does not take a magazine out of the corpus — true cases told as stories
+are in, news is not — and that the twelve issues set aside on 2 December return (docs/decisions.md,
+docs/true-story-magazines.md). Patch 0077 carries the documents; the marks, the return of the twelve and the excerpt
+(Inside Detective, April 1939) go through scripts/apply_kinds.py with paste P52dl.
