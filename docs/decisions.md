@@ -473,3 +473,11 @@ Dropbox share carries the full context of each.
   before the dry runs and most have story records, so "no story record" and "read later" explain a few of them
   only. To be found out before the reuse stages are relied on (scripts/duplicate_items.py and the pair table it
   read).
+- 2026-12-23 (Sujin), evening — **Cover dates read from the issue.** The thirteen kept scans of the duplicate
+  pairs whose duplicate carried the better date take that date: for eleven the first pages print it (the archive
+  item's own name says another issue in seven of them), for the two Avon readers no date is printed and the year
+  comes from the other scans of the same issue. The approved list is not changed: config/cover_dates_read.json is
+  laid over it by the release, with `cover_date_source` and `cover_date_archive`. (The question put to her spoke of
+  fifteen issues; they are fifteen pairs and thirteen issues.)
+- 2026-12-23 (Sujin), evening — **One more author merge:** "bando binder" (2 records) into "eando binder" (113), a
+  misreading of the by-line; added to config/author_table.json.

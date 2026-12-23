@@ -2729,3 +2729,34 @@ undoes such an issue from live.before.json. Applied on a private copy of the fif
 changed, 174 records added (138 from stories, 36 from features), 7,754 words out of the stories, every piece's
 identity, title, author, type and status as before, a second pass finds nothing to do. Paste P52dr applies it to
 the 30 issues that remain (75 pieces, 185 boxes, 9,050 words, 153 records) when the server's plan agrees.
+
+**Candidate 1.0rc-2026-12-23c; why October missed the duplicates; the release's additions** (23 December, evening).
+Paste P52dr (job 15:25–16:11): the server's plan gave the 165 confirmed decisions and took the ten by hand; the 175
+set aside (set aside 1,036; magazine issues 5,769); the post-process written on the 30 remaining corrected issues
+(live files carrying it: 34 of 49; their story words 7,468 fewer than in the candidate before); coverage, the
+cross-issue pass, the explorer; the release from commit c9c041c: story-level 59,292 records, 395,249,968 words;
+parallel 274,328 / 84,534,883; rules 2.15 on 5,313 issues, 456 at earlier rules (345 post-processed); no story
+record 25; story_likely 1,298 records, 18,590,845 words; merge_suspect 262; undated issues 139.
+
+*Why October's search did not find the 175.* Read from the files of the dry run of 27 October
+(data/reuse/corpus_dryrun/: duplicates/story_pairs.jsonl, issue_pairs.json, machine_k6_story_share.json — the
+stories' ids and shares only). Of the 165 pairs decided by rule, both issues were in the dry run for 150 (for 15
+one or both had no story then). In 146 of the 150 the stories of both issues were almost wholly covered by matches
+(median share 0.8 or more): **the matching had found the shared text.** What failed is the rule that turned matches
+into pairs of issues (scripts/duplicate_items.py): it needs pairs of *stories* that cover each other to 0.8 with
+a match of 200 tokens, and half of the smaller issue's stories so joined. For 73 pairs no story pair passed; for 77
+some did, but too few (1 of 5, 2 of 7, …). Two scans of one issue are often cut into stories differently (the
+numbers of stories differ in 77 of the 165), and a story of one scan then never covers a story of the other. The
+correction of this afternoon stands (an earlier entry gave "no story record" and "read later" as the cause; that
+holds for 15). For the reuse stages: the engine's recall is not put in doubt by this, but any step that decides
+"the same text twice" from whole stories — the consolidation of reprints under the earliest witness — has the same
+weakness and is to be designed on passages or on issues, not on stories.
+
+*Patch 0081, scripts/release_corpus.py.* (1) config/presented_as_true.json, the 96 issues of the group of S4:
+`presented_as_true` in issues.csv and on the records, counted in the manifest. (2) config/cover_dates_read.json,
+thirteen issues: the date laid over the approved list, `cover_date_source` and `cover_date_archive` in issues.csv,
+the records' year, decade and date following. (3) The datasheet: the sentence on true-story magazines as a class
+set aside, out of date since the morning, replaced; a limit on dates and identity and one on reprints; the fields
+of every file described; terms of use and citation printed from docs/release-terms.md (a draft for the authors).
+(4) One author merge added to the reviewed table. The read of the first eight scans of the thirteen issues and the
+figures above: pilot_export/p52_takeover/diagnoses-2026-12-23/ in the shared folder.

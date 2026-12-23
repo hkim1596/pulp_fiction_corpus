@@ -93,7 +93,61 @@ MEASURED = [
 EVIDENCE = ["config/corpus_set_aside.json", "config/corpus_kinds.json", "config/corpus_approval.json", "config/words.txt",
             "data/corpus/p52-2026-10-16/duplicates_plan.json", "data/reuse/corpus_dryrun/story_text_diagnosis.json",
             "data/corpus/p52-2026-10-16/box_recurrence.json", "data/corpus/p52-2026-10-16/kind_review.json",
-            "data/review/feature_reading.jsonl", "data/review/assembly_flags.jsonl", "data/review/nonmagazine_review.jsonl"]
+            "data/review/feature_reading.jsonl", "data/review/assembly_flags.jsonl", "data/review/nonmagazine_review.jsonl",
+            "config/presented_as_true.json", "config/cover_dates_read.json", "config/author_table.json", "docs/release-terms.md",
+            "data/corpus/p52-2026-10-16/issue_duplicates/plan.json"]
+
+# 23 December 2026: what a reader of the files needs to know of their fields (the datasheet prints it)
+FIELDS = [
+    ("stories.jsonl, parallel.jsonl, books.jsonl — one record a line", [
+        ("story_id, issue", "the record's id, <issue>_a<number>, and the id of its issue (issues.csv)"),
+        ("magazine, cover_date, genre, format", "of the issue, from the approved list; cover_date_source is set when the date was read from the issue itself"),
+        ("year, decade", "from cover_date; empty for an undated issue"),
+        ("type", "story · poem · feature · letters · house · ad · toc · other, typed by the assembly and correctable by people; stories.jsonl holds the records of type story of the magazine issues"),
+        ("title, author", "as printed, with people's corrections; title_as_printed and author_as_printed keep the page's own forms when the contents page gave the title or author (title_source, author_source)"),
+        ("author_norm, authors_norm, author_id", "the by-line normalised mechanically; the names of a joint by-line; the name after the merges a person confirmed (a name, not yet a writer)"),
+        ("text, n_words, text_sha1", "the reading text of the record, its word count and checksum"),
+        ("pages, fragments", "the scans the record spans and its regions on them (page:region), in reading order"),
+        ("date, date_source", "the story's date; 'issue' means the issue's cover date"),
+        ("teaser, subtitle, author_credit, illustrator, synopsis, chapters", "matter printed with a story and kept apart from its text"),
+        ("department, serial", "the standing department a record belongs to; a serial instalment's part and its neighbours"),
+        ("ad_class, advertiser, announces, contains_excerpt, excerpt_of", "advertisements and house announcements only"),
+        ("status, modified_by, flags, needs_look", "auto · modified · verified; who corrected it; the assembly's notes; an open flag of the automation (not a judgment that the record is wrong)"),
+        ("rules_version, paratext_postprocess", "the rules that assembled the issue as it stands; set when the paratext post-process of rules 2.15 changed an issue held at earlier rules"),
+        ("ocr_quality, issue_ocr_status", "the share of the record's alphabetic tokens that are dictionary words; the issue's OCR status (complete, recognition_incomplete, low_text_yield)"),
+        ("story_likely, narrative_per100, reader_type", "a long feature that reads as narrative (a mark, not a retyping); the measure behind it; what a reader judged it to be, where one read it"),
+        ("merge_suspect, contents_inside", "the contents page lists a story that begins inside this record and no record accounts for it"),
+        ("presented_as_true", "the issue belongs to a title that presents its stories as true")]),
+    ("issues.csv — one row for every item of the approved list", [
+        ("id, ia_identifier, magazine, genre, format", "the item, with its identifier at the Internet Archive"),
+        ("cover_date, cover_date_source, cover_date_archive, year, decade", "the date; when it was read from the issue, how, and what the archive's record said"),
+        ("status, set_aside_class, kind", "in the corpus or set aside, with the class of the reason; magazine, book or volume"),
+        ("presented_as_true", "yes for the issues of titles that present their stories as true"),
+        ("rules_version, paratext_postprocess, contents_reading, corrected_by_people", "how the issue was assembled; whether a contents page was read; whether people corrected it"),
+        ("pages, empty_pages, ocr_status, pages_lost_at_source", "scans, scans without OCR output, the OCR status, pages lost because the archive's master is damaged"),
+        ("records, words, story_records, story_words, story_share", "counts over the issue's records"),
+        ("story_likely_records, story_likely_words, merge_suspect_records, read_records, needs_look, verified", "the marks and the reading, counted")]),
+    ("authors.csv, author_variants.csv, author_merges.csv, author_merges_proposed.csv", [
+        ("authors.csv", "every author_id among the stories with its records and printed forms"),
+        ("author_variants.csv, author_merges_proposed.csv", "pairs of names one letter apart; merges the release proposes and does not apply"),
+        ("author_merges.csv", "the merges applied, from config/author_table.json")]),
+    ("tables/", [("by_decade.csv, by_genre.csv, by_decade_genre.csv, by_magazine.csv", "issues, story records and words, the marks and the reading quality, over the magazine issues")]),
+]
+
+
+def overlay(m, date_read, as_true):
+    """The issue's entry with two corrections that are kept apart from the approved list (whose text is not changed):
+    a cover date read from the issue (config/cover_dates_read.json) and the mark of the titles that present their
+    stories as true (config/presented_as_true.json)."""
+    d = date_read.get(m["id"])
+    if not d and m["id"] not in as_true:
+        return m
+    m = dict(m)
+    if d:
+        m["cover_date_archive"], m["cover_date"], m["cover_date_source"] = m.get("cover_date"), d["cover_date"], d.get("source") or "read from the issue"
+    if m["id"] in as_true:
+        m["presented_as_true"] = True
+    return m
 
 
 def wordlist(root=ROOT):
@@ -291,6 +345,11 @@ def augment(recs, meta, live, toc, readings, read_words, line, wl, table=None, o
         r["issue_ocr_status"] = ocr_status
         r["ocr_quality"] = ocr_quality(text, wl)
         r["rules_version"], r["paratext_postprocess"] = rv, pp
+        r["presented_as_true"] = bool(meta.get("presented_as_true"))
+        if meta.get("cover_date_source"):
+            r["cover_date"], r["cover_date_source"] = meta.get("cover_date"), meta["cover_date_source"]
+            if (r.get("date_source") or "issue") == "issue":
+                r["date"] = meta.get("cover_date")
         r["narrative_per100"] = None
         r["story_likely"] = False
         if r.get("type") == "feature" and n >= LONG_FEATURE:
@@ -536,6 +595,9 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
     if not os.path.exists(os.path.join(root, "config", "corpus_issues.json")):
         return None, "config/corpus_issues.json is not here: the corpus list and its data are on the server"
     sel = json.load(open(os.path.join(root, "config", "corpus_issues.json"), encoding="utf-8"))["issues"]
+    date_read = (read_json(os.path.join(root, "config", "cover_dates_read.json")) or {}).get("issues") or {}
+    as_true = set((read_json(os.path.join(root, "config", "presented_as_true.json")) or {}).get("issues") or [])
+    sel = [overlay(m, date_read, as_true) for m in sel]
     aside_doc = read_json(os.path.join(root, "config", "corpus_set_aside.json")) or {}
     aside = {e["id"]: e for e in aside_doc.get("issues", []) if e.get("id")}
     kinds = {i: (e.get("kind") if isinstance(e, dict) else e) for i, e in ((read_json(os.path.join(root, "config", "corpus_kinds.json")) or {}).get("kinds") or {}).items()}
@@ -601,7 +663,8 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
         iid = m["id"]
         y = year_of(m.get("cover_date"))
         row = {"id": iid, "ia_identifier": m.get("ia_identifier"), "magazine": m.get("magazine"), "cover_date": m.get("cover_date"), "year": y,
-               "decade": decade_of(y), "genre": m.get("genre"), "format": m.get("format")}
+               "decade": decade_of(y), "genre": m.get("genre"), "format": m.get("format"), "cover_date_source": m.get("cover_date_source"),
+               "cover_date_archive": m.get("cover_date_archive") if m.get("cover_date_source") else None, "presented_as_true": "yes" if m.get("presented_as_true") else None}
         if iid in aside:
             row.update(status="set aside", set_aside_class=aside[iid].get("class"), kind=aside[iid].get("kind") or "")
         else:
@@ -614,7 +677,8 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
                        story_likely_records=c["story_likely_records"], story_likely_words=c["story_likely_words"],
                        merge_suspect_records=c["merge_suspect_records"], read_records=c["read_records"], needs_look=c["needs_look"], verified=c["verified"])
         issue_rows.append(row)
-    cols = ["id", "ia_identifier", "magazine", "cover_date", "year", "decade", "genre", "format", "status", "set_aside_class", "kind", "rules_version",
+    cols = ["id", "ia_identifier", "magazine", "cover_date", "cover_date_source", "cover_date_archive", "year", "decade", "genre", "format", "status", "set_aside_class", "kind",
+            "presented_as_true", "rules_version",
             "paratext_postprocess", "contents_reading", "corrected_by_people", "pages", "empty_pages", "ocr_status", "pages_lost_at_source", "records", "words", "story_records", "story_words", "story_share",
             "story_likely_records", "story_likely_words", "merge_suspect_records", "read_records", "needs_look", "verified"]
     write_csv(os.path.join(out, "issues.csv"), issue_rows, cols)
@@ -696,6 +760,12 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
                                           "with_the_2.15_postprocess": sum(1 for r in in_mag if r.get("rules_version") != "2.15" and r.get("paratext_postprocess")),
                                           "corrected_by_people": sum(1 for r in in_mag if r["status"] == "in the corpus" and r.get("rules_version") != "2.15" and r.get("corrected_by_people"))},
     }
+    true_rows = [r for r in issue_rows if r.get("presented_as_true") and str(r.get("status", "")).startswith("in the corpus") and r.get("kind") == "magazine"]
+    counts["presented_as_true"] = {"listed": len(as_true), "issues": len(true_rows), "story_records": sum(r.get("story_records") or 0 for r in true_rows),
+                                   "story_words": sum(r.get("story_words") or 0 for r in true_rows)}
+    counts["cover_dates_read"] = {"listed": len(date_read), "issues": sum(1 for r in issue_rows if r.get("cover_date_source")),
+                                  "by_source": dict(Counter(r["cover_date_source"] for r in issue_rows if r.get("cover_date_source")).most_common())}
+    counts["magazine_issues_undated"] = sum(1 for r in in_mag if r["status"] == "in the corpus" and not r.get("year"))
     sl = counts["story_likely"]
     if counts["story_level"]["words"] + sl["words"]:
         sl["share_of_story_words_if_all_were_stories"] = round(sl["words"] / (counts["story_level"]["words"] + sl["words"]), 4)
@@ -714,6 +784,10 @@ def build(root, label, out_root=None, workers=4, line=None, allow_stale=False, l
            "counts": counts, "readings_of_long_features": reading_figures(root, sum(1 for x in light if x[9])),
            "measured_elsewhere": [{"what": a, "figure": b, "source": c} for a, b, c in MEASURED],
            "files": files, "evidence": evidence, "tables": {k: v for k, v in tabs.items() if k != "by_magazine"}}
+    try:
+        man["terms"] = open(os.path.join(root, "docs", "release-terms.md"), encoding="utf-8").read().strip()
+    except OSError:
+        man["terms"] = None
     with open(os.path.join(out, "DATASHEET.md"), "w", encoding="utf-8") as f:
         f.write(datasheet(man))
     files["DATASHEET.md"] = {"lines": sum(1 for _ in open(os.path.join(out, "DATASHEET.md"), encoding="utf-8")), "bytes": os.path.getsize(os.path.join(out, "DATASHEET.md")),
@@ -731,6 +805,7 @@ def pct(a, b):
 def datasheet(man):
     c = man["counts"]
     s, p, sl, ms, rd = c["story_level"], c["parallel"], c["story_likely"], c["merge_suspect"], man["readings_of_long_features"]
+    t, dr = c.get("presented_as_true") or {}, c.get("cover_dates_read") or {}
     L = [f"# Pulp-magazine text-reuse corpus — release {man['label']}", "",
          f"Written {man['written']} by {man['script']} at commit {(man['code'].get('commit') or 'unknown')[:10]}"
          + (" (with uncommitted changes)" if man["code"].get("uncommitted") else "") + ". Source: " + man["source"] + ".",
@@ -747,8 +822,14 @@ def datasheet(man):
          f"- books.jsonl — {c['books']['records']:,} records, {c['books']['words']:,} words, of the books and bound volumes: not part of the protocol's corpus, kept as "
          "the other side of a match.", "",
          "## Set aside", ""] + [f"- {k}: {v:,}" for k, v in c["set_aside_by_class"].items()] + ["",
-         "The true-story magazines (true by the magazine's own statement) are a class of their own, kept for separate study; docs/true-story-magazines.md "
-         "names them and the titles still to be checked.", "",
+         "Nothing set aside is deleted: every item stays in issues.csv with its class, and a duplicate scan, an edition or an excerpt names the issue it stands "
+         "for (config/corpus_set_aside.json, `duplicate_of`). Issues the collection holds twice were searched for twice: from pairs of story records "
+         "(4 November 2026) and from the issues' whole texts (23 December 2026, scripts/issue_duplicates.py).", "",
+         "**Magazines of true stories are in the corpus** (decision of 23 December 2026; docs/true-story-magazines.md): narrative prose of the pulp market belongs "
+         "to it whether or not the magazine presents it as true; news and reportage do not. "
+         + (f"{t['issues']:,} magazine issues of the titles presented as true ({t['story_records']:,} story records, {t['story_words']:,} words) are marked "
+            "`presented_as_true` in issues.csv and on their records, so that an analysis can be run without them." if t.get("listed") else
+            "The titles presented as true are named in docs/true-story-magazines.md."), "",
          "## How it was assembled", "",
          "- Magazine issues by the rules that assembled them: " + ", ".join(f"{k}: {v:,}" for k, v in c["magazine_issues_by_rules"].items())
          + f". {c['magazine_issues_earlier_rules']['all']:,} issues are live at earlier rules (held by the continuity guard, or corrected by people before a later install: "
@@ -787,8 +868,18 @@ def datasheet(man):
           + (" Pages that cannot be had because the master is damaged at the archive itself are blank pages in their place (`pages_lost_at_source` in issues.csv; "
              "config/damaged_masters.json): " + ", ".join(f"{i} {n}" for i, n in sorted(c["ocr_coverage"].get("pages_lost_at_source", {}).items())) + "."
              if c["ocr_coverage"].get("pages_lost_at_source") else "") if c["ocr_coverage"]["measured"] else "Not measured for this release."), "",
+          f"7. **Dates and identity.** `cover_date` is the archive's record of the item. {c.get('magazine_issues_undated', 0):,} magazine issues in the corpus are undated. "
+          + (f"For {dr['issues']:,} issues the date was corrected ("
+             + ", ".join(f"{k}: {v:,}" for k, v in dr["by_source"].items()) + "; `cover_date_source`, `cover_date_archive`; config/cover_dates_read.json). " if dr.get("issues") else "")
+          + "An archive item can carry the name and date of another issue than the one it holds: this was seen among the duplicate scans of 23 December 2026, where two "
+          "items named for different issues held the same text; it has not been checked for the other issues.",
+          "8. **Reprints.** A story printed again in another issue or another magazine is in the corpus each time; reprints are not consolidated in this release.", "",
           "## Measured elsewhere", ""] + [f"- {m['what']}: {m['figure']} ({m['source']})." for m in man["measured_elsewhere"]] + ["",
           f"The readings of long features: {rd['readings']:,} records read by Sujin Kang; {rd['attached_to_live_records']:,} are attached to the live record as `reader_type`.", "",
+          "## The fields", ""]
+    for name, fields in FIELDS:
+        L += [f"**{name}**", ""] + [f"- `{'`, `'.join(k.split(', '))}` — {v}" for k, v in fields] + [""]
+    L += ["## Terms of use and citation", "", man.get("terms") or "Not written for this release (docs/release-terms.md).", "",
           "## Files", "", "| file | lines | bytes | sha256 |", "|---|---|---|---|"]
     L += [f"| {k} | {v['lines']:,} | {v['bytes']:,} | {v['sha256'][:16]}… |" for k, v in man["files"].items()]
     L += ["", "## Evidence the assembly and the review read (deposited with the corpus)", ""] + [f"- {k} ({v['bytes']:,} bytes, sha256 {v['sha256'][:16]}…)" for k, v in man["evidence"].items()]
@@ -875,10 +966,24 @@ def selftest():
         put("data/corpus/p52-2026-10-16/kind_review.json", {"narrative_threshold": 6.0, "titles": [], "validation": {
             "listed": [{"id": "aa_1930_01", "feature": {"aid": "aa_1930_01_a002", "words": len(tale.split())}}],
             "elsewhere": [{"id": "aa_1941_05", "feature": {"aid": "aa_1941_05_a002", "words": 100}}]}})
+        put("config/presented_as_true.json", {"issues": ["aa_1941_05", "not_in_the_list"]})
+        put("config/cover_dates_read.json", {"issues": {"aa_1941_05": {"cover_date": "1941-06", "source": "read from the issue"}}})
+        put("docs/release-terms.md", "Terms: a test.", raw=True)
         _WORDS = None
         man, out = build(root, "1.0rc-test", workers=1, log=lambda *_: None)
         assert man, out
         c = man["counts"]
+        assert c["presented_as_true"]["listed"] == 2 and c["presented_as_true"]["issues"] == 1 and c["presented_as_true"]["story_records"] == 1, c["presented_as_true"]
+        assert c["cover_dates_read"] == {"listed": 1, "issues": 1, "by_source": {"read from the issue": 1}}, c["cover_dates_read"]
+        import csv as _csv
+        _rows = {r["id"]: r for r in _csv.DictReader(open(os.path.join(out, "issues.csv"), encoding="utf-8"))}
+        assert (_rows["aa_1941_05"]["cover_date"], _rows["aa_1941_05"]["cover_date_archive"], _rows["aa_1941_05"]["cover_date_source"]) == ("1941-06", "1941-05", "read from the issue")
+        assert _rows["aa_1941_05"]["presented_as_true"] == "yes" and _rows["aa_1930_01"]["presented_as_true"] == "" and _rows["aa_1930_01"]["cover_date_source"] == ""
+        _s41 = [json.loads(l) for l in open(os.path.join(out, "stories.jsonl"), encoding="utf-8") if '"aa_1941_05_a001"' in l][0]
+        assert _s41["presented_as_true"] is True and _s41["cover_date"] == "1941-06" and _s41["cover_date_source"] == "read from the issue" and _s41["year"] == 1941, _s41
+        _sheet = open(os.path.join(out, "DATASHEET.md"), encoding="utf-8").read()
+        assert "## The fields" in _sheet and "Terms: a test." in _sheet and "1 magazine issues of the titles presented as true" in _sheet and "kept for separate study" not in _sheet
+        assert "7. **Dates and identity.**" in _sheet and "read from the issue: 1" in _sheet
         assert c["approved_list"] == 5 and c["set_aside"] == 1 and c["magazine_issues"] == 3 and c["books_and_volumes"] == {"book": 1}, c
         assert c["items_without_records"] == ["zz_undated"]
         assert c["story_level"]["records"] == 3 and c["parallel"]["records"] == 4 and c["books"]["records"] == 1, c

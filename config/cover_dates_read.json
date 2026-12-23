@@ -1,0 +1,72 @@
+{
+ "_comment": "Cover dates that correct the archive's record of an item. The approved list (config/corpus_issues.json) is not changed; scripts/release_corpus.py lays these over it and writes cover_date_source and cover_date_archive. First entries: the kept scans of duplicate pairs of 23 December 2026 whose duplicate carried the better date; the first eight scans of each were read.",
+ "decided_by": "Sujin Kang",
+ "decided": "2026-12-23",
+ "issues": {
+  "argosy_and_railroad_man_s_ma_1919_ril5th1919": {
+   "cover_date": "1919-04",
+   "source": "read from the issue",
+   "evidence": "the first pages print April 1919; the scan set aside as its duplicate was dated 1919-04"
+  },
+  "astounding_stories_of_super__1930_cience1930": {
+   "cover_date": "1930-01",
+   "source": "read from the issue",
+   "evidence": "the first pages print January 1930, Vol. I No. 1; the duplicate was dated 1930-01"
+  },
+  "other_worlds_undated_5gorgon776": {
+   "cover_date": "1952-07",
+   "source": "read from the issue",
+   "evidence": "the first pages print July 1952, Vol. 4 No. 5; the duplicate was dated 1952-07"
+  },
+  "wonder_stories_quarterly_undated_011931fall": {
+   "cover_date": "1929-10s",
+   "source": "read from the issue",
+   "evidence": "the first pages print Fall 1929, Vol. 1 No. 1 (Science Wonder Quarterly); the item's name says fall 1931; the duplicate was dated 1929-10s"
+  },
+  "science_wonder_stories_undated_1n02192907": {
+   "cover_date": "1929-06",
+   "source": "read from the issue",
+   "evidence": "the first pages print June 1929, Vol. 1 No. 1; the item's name says no. 2, July 1929; the duplicate was dated 1929-06"
+  },
+  "startling_stories_1_undated_2n01193907": {
+   "cover_date": "1939-01",
+   "source": "read from the issue",
+   "evidence": "the first pages print January 1939, Vol. I No. 1; the item's name says July 1939; the duplicate was dated 1939-01"
+  },
+  "startling_stories_2_undated_011943fall": {
+   "cover_date": "1940-01",
+   "source": "read from the issue",
+   "evidence": "the first pages print January 1940, Vol. 3 No. 1; the item's name says fall 1943; the duplicate was dated 1940-01"
+  },
+  "thrilling_wonder_stories_1_undated_3n02193904": {
+   "cover_date": "1936-08",
+   "source": "read from the issue",
+   "evidence": "the first pages print August 1936; the item's name says April 1939; the duplicate was dated 1936-08"
+  },
+  "unknown_1_undated_1n02193904": {
+   "cover_date": "1939-03",
+   "source": "read from the issue",
+   "evidence": "the first pages print March 1939; the item's name says no. 2, April 1939; the duplicate was dated 1939-03"
+  },
+  "western_magazine_undated_rnmagazine": {
+   "cover_date": "1950-04",
+   "source": "read from the issue",
+   "evidence": "the first pages print April 1950; the duplicate was dated 1950-04"
+  },
+  "weird_tales_1925_5n03192503": {
+   "cover_date": "1925-01",
+   "source": "read from the issue",
+   "evidence": "the first pages print January 1925, Vol. V No. 1; the item's name says no. 3, March 1925; the duplicate was dated 1925-01"
+  },
+  "avon_fantasy_reader_17_cape__undated_17cape1736": {
+   "cover_date": "1951",
+   "source": "from another scan of the same issue (year only)",
+   "evidence": "no date is printed on the first pages; two scans of the same issue set aside as its duplicates were dated 1951"
+  },
+  "avon_science_fiction_reader_undated_03cape1736": {
+   "cover_date": "1952",
+   "source": "from another scan of the same issue (year only)",
+   "evidence": "no date of the issue is printed on the first pages; two scans of the same issue set aside as its duplicates were dated 1952"
+  }
+ }
+}
