@@ -2,7 +2,7 @@
  "_comment": "Issues of the approved list set aside after the download (p50t; Heejin, 14 October 2026: 'Fetch the real scans, set the rest aside'). They stay in the approved list (its fingerprint is untouched); corpus_lib.set_aside() keeps every stage off them; the datasheet counts them by reason. Made by scripts/missing_issues.py from the run's events and the archive's item records.",
  "decided_by": "Heejin Kim",
  "decided": "2026-10-14",
- "written": "2026-12-23T11:00:50",
+ "written": "2026-12-23T13:10:17",
  "issues": [
   {
    "id": "about_the_pulps_newsletters__undated_aboutpulps",
@@ -7860,23 +7860,6 @@
    "decided": "2026-12-02"
   },
   {
-   "id": "american_detective_1936_08_jvhexciter",
-   "ia_identifier": "AmericanDetectiveV05n03193608jvhEXciter",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "N3",
-    "S1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "[by title: American Detective]"
-  },
-  {
    "id": "american_motorcycling_1955_01_9n01195501",
    "ia_identifier": "AmericanMotorcyclingV09n01195501",
    "class": "not a fiction magazine",
@@ -8223,51 +8206,6 @@
    ],
    "decided_by": "Sujin Kang",
    "decided": "2026-12-02"
-  },
-  {
-   "id": "front_page_detective_1949_12_elldregspi",
-   "ia_identifier": "Front_Page_Detective_v13n08_1949-12.Dell_DREGS_P.I.",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": "book",
-   "signals": [
-    "N1",
-    "N4",
-    "A4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "[by title: Front Page Detective]"
-  },
-  {
-   "id": "front_page_detective_1955_03_195503dell",
-   "ia_identifier": "Front_Page_Detective_v14n12_1955-03.Dell",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": "book",
-   "signals": [
-    "N1",
-    "N4",
-    "A4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "[by title: Front Page Detective]"
-  },
-  {
-   "id": "front_page_detective_1955_05_195505dell",
-   "ia_identifier": "Front_Page_Detective_v14n14_1955-05.Dell",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": "book",
-   "signals": [
-    "N1",
-    "N4",
-    "A4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "[by title: Front Page Detective]"
   },
   {
    "id": "fun_section_1914_06_7nyworlddm",
@@ -9011,23 +8949,6 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-12-02",
    "note": "[by title: Real America Magazine]"
-  },
-  {
-   "id": "real_detective_1932_11_193211p916",
-   "ia_identifier": "RealDetectiveV27N01193211P916",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": "not a fiction magazine",
-   "signals": [
-    "N1",
-    "N3",
-    "M9",
-    "S1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02"
   },
   {
    "id": "sensation_1939_11_ationmccoy",
@@ -9797,35 +9718,6 @@
    "decided": "2026-12-02"
   },
   {
-   "id": "true_crime_detective_1944_06_inationdpp",
-   "ia_identifier": "True_Crime_Detective_1944-06.Picture_Scoop_Darwination-DPP_",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": null,
-   "signals": [
-    "M3",
-    "S1",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02"
-  },
-  {
-   "id": "true_mystic_confessions_1937_oodoodregs",
-   "ia_identifier": "True_Mystic_Confessions_v01n01_1937.Country_Pressdamaged_coverHoodoo-DREGS",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "S1",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "[by title: True Mystic Confessions]"
-  },
-  {
    "id": "true_mystic_science_1939_03_aldarwinia",
    "ia_identifier": "true-mystic-science-v-01n-04-1939-03.-continental-darwin-ia",
    "class": "not a fiction magazine",
@@ -9854,23 +9746,6 @@
    ],
    "decided_by": "Sujin Kang",
    "decided": "2026-12-02"
-  },
-  {
-   "id": "true_police_cases_1954_07_rged202312",
-   "ia_identifier": "pdf24_images_merged_202312",
-   "class": "not a fiction magazine",
-   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
-   "kind_by_rule": "book",
-   "signals": [
-    "M3",
-    "N3",
-    "M4",
-    "S1",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "[by title: True Police Cases]"
   },
   {
    "id": "true_west_undated_west202604",
@@ -10159,6 +10034,15 @@
    "returned": 12,
    "by_class": {
     "true-story magazine": 12
+   },
+   "source": "/review/corpus clicks, applied by scripts/apply_kinds.py"
+  },
+  {
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "returned": 8,
+   "by_class": {
+    "not a fiction magazine": 8
    },
    "source": "/review/corpus clicks, applied by scripts/apply_kinds.py"
   }
@@ -10585,6 +10469,163 @@
    "returned_by": "Sujin Kang",
    "kind": "magazine",
    "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "american_detective_1936_08_jvhexciter",
+   "ia_identifier": "AmericanDetectiveV05n03193608jvhEXciter",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: American Detective]",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a detective magazine that tells true cases as stories (Sujin Kang, 23 December 2026: \"탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
+  },
+  {
+   "id": "front_page_detective_1949_12_elldregspi",
+   "ia_identifier": "Front_Page_Detective_v13n08_1949-12.Dell_DREGS_P.I.",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Front Page Detective]",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a detective magazine that tells true cases as stories (Sujin Kang, 23 December 2026: \"탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
+  },
+  {
+   "id": "front_page_detective_1955_03_195503dell",
+   "ia_identifier": "Front_Page_Detective_v14n12_1955-03.Dell",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Front Page Detective]",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a detective magazine that tells true cases as stories (Sujin Kang, 23 December 2026: \"탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
+  },
+  {
+   "id": "front_page_detective_1955_05_195505dell",
+   "ia_identifier": "Front_Page_Detective_v14n14_1955-05.Dell",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "N1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: Front Page Detective]",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a detective magazine that tells true cases as stories (Sujin Kang, 23 December 2026: \"탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
+  },
+  {
+   "id": "real_detective_1932_11_193211p916",
+   "ia_identifier": "RealDetectiveV27N01193211P916",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a detective magazine that tells true cases as stories (Sujin Kang, 23 December 2026: \"탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
+  },
+  {
+   "id": "true_crime_detective_1944_06_inationdpp",
+   "ia_identifier": "True_Crime_Detective_1944-06.Picture_Scoop_Darwination-DPP_",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a detective magazine that tells true cases as stories (Sujin Kang, 23 December 2026: \"탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
+  },
+  {
+   "id": "true_mystic_confessions_1937_oodoodregs",
+   "ia_identifier": "True_Mystic_Confessions_v01n01_1937.Country_Pressdamaged_coverHoodoo-DREGS",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: True Mystic Confessions]",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a confession magazine, first-person confessions told as stories, of the kind kept in the corpus (Sujin Kang, 23 December 2026, in the chat: \"함께 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
+  },
+  {
+   "id": "true_police_cases_1954_07_rged202312",
+   "ia_identifier": "pdf24_images_merged_202312",
+   "class": "not a fiction magazine",
+   "reason": "not a fiction magazine: a magazine that is not a fiction magazine (news, politics, general interest without fiction)",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "M4",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "[by title: True Police Cases]",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a detective magazine that tells true cases as stories (Sujin Kang, 23 December 2026: \"탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀\"); set aside in the kind review as not a fiction magazine; one of the titles presented as true (sensitivity analysis S4); written by paste P52dn"
   }
  ]
 }
