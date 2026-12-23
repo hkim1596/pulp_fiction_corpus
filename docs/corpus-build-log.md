@@ -2663,3 +2663,13 @@ Sujin Kang decided on 23 December that this does not take a magazine out of the 
 are in, news is not — and that the twelve issues set aside on 2 December return (docs/decisions.md,
 docs/true-story-magazines.md). Patch 0077 carries the documents; the marks, the return of the twelve and the excerpt
 (Inside Detective, April 1939) go through scripts/apply_kinds.py with paste P52dl.
+
+**Candidate 1.0rc-2026-12-23; the rule carried through the class "not a fiction magazine"** (23 December). Paste
+P52dl returned the twelve issues of 2 December and set the fragment of Inside Detective aside (set aside 869;
+magazine issues 5,936); the guard left Master Detective of March 1939 at rules 2.6 (post-processed in November);
+coverage, the cross-issue pass, the explorer; the release, written 11:37 from commit 3f9e1fb: story-level 60,554
+records, 405,402,621 words; parallel 278,948 / 86,301,752; rules 2.15 on 5,474 issues, 462 at earlier rules;
+story_likely 1,319 records, 19,040,945 words; merge_suspect 264; the twelve in it with 87 story records and 405,067
+story words. Then all 139 items set aside as "not a fiction magazine" were read by the narrative measure
+(pilot_export/p52_takeover/fact-detective-check-2026-12-23/ in the shared folder): seven issues of detective titles
+and one confession magazine are of the kind the rule keeps, and return by Sujin Kang's decision (paste P52dn).

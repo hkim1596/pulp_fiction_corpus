@@ -27,14 +27,15 @@ Counts are magazine issues in the corpus once the decisions of 23 December are a
 | group | titles | issues |
 |---|---|---|
 | detective and crime, kept on 23 December | True Detective Mysteries 28 (1925–1930); Startling Detective Adventures 4 (1930–1932); Inside Detective 2 (1946, 1950); Best True Fact Detective 1 (1950); Sensational Crime Confessions 1 (1946) | 36 |
-| detective and crime, returned on 23 December | Complete Detective Cases 4 (1939–1947); Master Detective 3 (1939, 1947, 1955); True Detective 1 (1954); Amazing Detective Cases 1 (1948); Startling Detective 1 (1936); Uncensored Detective Magazine 1 (1946); Women in Crime 1 (1948) | 12 |
+| detective and crime, returned on 23 December from the class of 2 December | Complete Detective Cases 4 (1939–1947); Master Detective 3 (1939, 1947, 1955); True Detective 1 (1954); Amazing Detective Cases 1 (1948); Startling Detective 1 (1936); Uncensored Detective Magazine 1 (1946); Women in Crime 1 (1948) | 12 |
+| detective and crime, returned on 23 December from "not a fiction magazine" | Front Page Detective 3 (1949, 1955); American Detective 1 (1936); True Crime Detective 1 (1944); True Police Cases 1 (1954); Real Detective 1 (1932; "for now" — it also carries comment and news columns) | 7 |
 | Ghost Stories (decided 2 December) | Ghost Stories 17 (1926–1931) | 17 |
-| confession magazines | True Story and True Story Magazine 7; True Confessions 6; Modern Romances 3; True Romances 2; True Experiences 1; True Strange Stories 1 | 20 |
+| confession magazines | True Story and True Story Magazine 7; True Confessions 6; Modern Romances 3; True Romances 2; True Experiences 1; True Strange Stories 1; True Mystic Confessions 1 (1937; returned on 23 December from "not a fiction magazine") | 21 |
 | men's magazines | True (1955); True—The Man's Magazine (1947); Real (1954) | 3 |
-| | | **88** |
+| | | **96** |
 
 The list is fixed here before the analysis version is named. Still to be looked at for it: Amorous Confessions
-(1 issue, c. 1948), by its title a confession magazine.
+(1 issue, c. 1948), in the corpus, by its title a confession magazine.
 
 Not concerned: Real Western, Real Western Romances, Real Western Stories, Real Detective Tales and Mystery Stories,
 Real Breezy Romances — fiction magazines with "real" in the name.
@@ -67,15 +68,24 @@ Confessions (1946) is first-person confessions "as told to" a writer.
 True Story began with readers' manuscripts; after a libel suit of 1927 professionals were hired to rewrite and
 create stories.
 
-## Open under the rule of 23 December
+## The class "not a fiction magazine" looked at under the rule (23 December)
 
-Seven issues of detective titles are set aside as "not a fiction magazine" by a click of the kind review (30
-November – 2 December), not under the true-story reason: **Front Page Detective 3 (1949–1955), Real Detective 1
-(1932), American Detective 1 (1936), True Crime Detective 1 (1944), True Police Cases 1 (1954)**. If they tell cases
-as stories they are of the kind that is now in the corpus; if they are reportage they stay where they are. They are
-to be looked at before the analysis version is named, so that the rule is applied to every title. (Secondary
-accounts name several of these as "fact crime" magazines: Jim Fisher, "True Detective Magazine's Golden Era", 2011;
-U.S. National Library of Medicine, Visible Proofs.)
+So that the rule is applied to every title, all 139 items set aside in the kind review as "not a fiction magazine"
+were read by the narrative measure of the kind review, and the openings of the longest pieces of the titles at its
+top were read (the shared folder, `pilot_export/p52_takeover/fact-detective-check-2026-12-23/`: evidence.md, the
+figures of every item, the script).
+
+- **Seven issues of detective titles** read like the detective titles in the corpus (narrative median 10.7–13.7
+  over their long pieces; Inside Detective 11.1, Master Detective 12.8, and a fiction issue of Adventure 9.7 for
+  comparison): cases told as stories. Real Detective of November 1932 is mixed — it also carries a column of
+  political comment and one of crime news. **All seven return** (Sujin, 23 December: "탐정 잡지는 복귀를 하고, Real
+  Detective 1932 도 일단 복귀").
+- **True Mystic Confessions (1937)** is a confession magazine — first-person confessions told as stories — and
+  **returns** with them (Sujin, 23 December).
+- Left where they are: True West (undated; accounts of the old West, memoir and practical articles: history for a
+  magazine founded in 1953), True Mystic Science (2; articles on psychic matters), Real America Magazine (comment
+  and exposure), The National Police Gazette (2; news), and the men's, general, humour, society, hobby and service
+  magazines of the class, which were set aside as kinds of magazine and not for being true.
 
 ## The earlier rule (2 December 2026), for the record
 
@@ -88,6 +98,6 @@ December ends the class: membership no longer turns on whether the stories are t
 
 ## Where it is recorded
 
-config/corpus_set_aside.json (the twelve entries moved to "returned"; Inside Detective April 1939 under "excerpt of
-a magazine"); data/review/nonmagazine_review.jsonl (the marks, with notes); docs/decisions.md and
+config/corpus_set_aside.json (the twelve and the eight entries moved to "returned"; Inside Detective April 1939 under
+"excerpt of a magazine"); data/review/nonmagazine_review.jsonl (the marks, with notes); docs/decisions.md and
 docs/corpus-build-log.md (2 and 23 December 2026).

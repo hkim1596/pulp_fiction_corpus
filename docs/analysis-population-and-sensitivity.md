@@ -4,7 +4,7 @@
 방향 정해서, 진행해주세요": the stricter choices advised on 15 December). It is still a draft: it binds nothing until
 the three authors have seen it and it is deposited with a date (section 7). Once deposited it is not changed; a later
 change is a deviation, recorded with its date and reason. It is fixed **before any reuse stage runs on the corpus**,
-so that no choice below can be made with a result in view. Figures are those of the candidate `1.0rc-2026-12-22`
+so that no choice below can be made with a result in view. Figures are those of the candidate `1.0rc-2026-12-23`
 and are replaced by those of the analysis version when it is named.
 
 ## 1. What this page is for
@@ -61,10 +61,10 @@ P0 in one stated way.
 
 | | population | why | size in the candidate |
 |---|---|---|---|
-| **S1** | P0 **plus** the records marked `story_likely` | long narrative features, most of them stories the assembly typed as features (read on unread samples: 89 of 100 in the listed issues, 78 of 100 elsewhere — under the bar of nine in ten, so nothing was retyped). They are unevenly spread: their share of story words rises from 2 % in the 1900s–1910s to over 5 % in the 1940s–1950s | 1,300 records, 18.9 million words, 911 issues (4.5 % of story words) |
-| **S2** | P0 **without** the story records marked `merge_suspect` | the contents page shows another story beginning inside the record: two works counted as one would inflate reuse between "one" story and others, and blur authorship. The mark's precision has not been measured by a reading | 260 story records, 2.3 million words, 237 issues |
-| **S3** | P0 **without** the issues live at earlier rules | the continuity guard refused the installation of rules 2.15 on them; they keep records of rules 2.5–2.14 with the paratext post-process. Tests whether the mixture of rule versions matters | 461 of 5,925 magazine issues |
-| **S4** | P0 **without** the titles presented as true | they are in the corpus as narrative prose (decision of 23 December); a reader who would draw the line at truth can see what follows from it. The list is fixed in `docs/true-story-magazines.md` before the version is named | 88 issues once the decisions of 23 December are applied: detective and crime titles 48 (True Detective Mysteries 28), Ghost Stories 17, confession titles 20, men's titles 3 |
+| **S1** | P0 **plus** the records marked `story_likely` | long narrative features, most of them stories the assembly typed as features (read on unread samples: 89 of 100 in the listed issues, 78 of 100 elsewhere — under the bar of nine in ten, so nothing was retyped). They are unevenly spread: their share of story words rises from 2 % in the 1900s–1910s to over 5 % in the 1940s–1950s | 1,319 records, 19.0 million words, 919 issues (4.5 % of story words) |
+| **S2** | P0 **without** the story records marked `merge_suspect` | the contents page shows another story beginning inside the record: two works counted as one would inflate reuse between "one" story and others, and blur authorship. The mark's precision has not been measured by a reading | 264 story records, 2.4 million words, 240 issues |
+| **S3** | P0 **without** the issues live at earlier rules | the continuity guard refused the installation of rules 2.15 on them; they keep records of rules 2.5–2.14 with the paratext post-process. Tests whether the mixture of rule versions matters | 462 of 5,936 magazine issues |
+| **S4** | P0 **without** the titles presented as true | they are in the corpus as narrative prose (decision of 23 December); a reader who would draw the line at truth can see what follows from it. The list is fixed in `docs/true-story-magazines.md` before the version is named | 96 issues once the returns of 23 December are all applied: detective and crime titles 55 (True Detective Mysteries 28), Ghost Stories 17, confession titles 21, men's titles 3. The 88 of them in this candidate: 1,297 story records, 5.7 million story words (1.4 % of the story words) |
 | **S5** | P0 **without** the issues whose reading is incomplete | OCR status other than `complete`, and issues with pages lost at the source (`pages_lost_at_source`) | 2 issues (one `recognition_incomplete`, one `low_text_yield`) + 2 with lost pages (1 and 3 pages) |
 
 Not a sensitivity analysis, because the protocol already carries it: OCR quality (a condition of the model), masked
@@ -100,13 +100,12 @@ that is measured without comparing stories.
    the cover letter of the revision says what was added and why.
 4. Where it is unclear whether something is a deviation, the editor is asked.
 
-Open at this writing: the seven issues of detective titles set aside as "not a fiction magazine", to be looked at
-under the rule of 23 December; the twelve returned issues to be taken into a candidate; then the last candidate
-and the figures of this page.
+Open at this writing: the eight issues returned on 23 December from the class "not a fiction magazine" to be taken
+into a candidate; then the last candidate and the figures of this page.
 
 ## 8. Figures of the candidate, by decade
 
-From `tables/by_decade.csv` of `1.0rc-2026-12-22` (magazine issues; story words; share of `story_likely` words if
+From `tables/by_decade.csv` of `1.0rc-2026-12-23` (magazine issues; story words; share of `story_likely` words if
 all were stories; `merge_suspect` story records; issues at earlier rules; stories with `ocr_quality` under 0.90).
 
 | decade | issues | story words | story_likely share | merge-suspect stories | earlier rules | stories under 0.90 |
@@ -115,9 +114,9 @@ all were stories; `merge_suspect` story records; issues at earlier rules; storie
 | 1900s | 91 | 9,100,983 | 0.021 | 3 | 7 | 9 |
 | 1910s | 314 | 34,437,429 | 0.021 | 23 | 27 | 24 |
 | 1920s | 939 | 82,987,800 | 0.041 | 56 | 102 | 146 |
-| 1930s | 1,305 | 90,029,801 | 0.036 | 69 | 116 | 53 |
-| 1940s | 1,640 | 103,461,273 | 0.052 | 40 | 119 | 50 |
-| 1950s | 1,456 | 75,434,492 | 0.054 | 67 | 82 | 28 |
+| 1930s | 1,307 | 90,098,063 | 0.036 | 71 | 117 | 53 |
+| 1940s | 1,647 | 103,715,710 | 0.052 | 42 | 119 | 50 |
+| 1950s | 1,458 | 75,513,806 | 0.055 | 67 | 82 | 28 |
 | undated | 162 | 8,856,419 | 0.077 | 2 | 5 | 7 |
 
 Two things stand out and are the reason S1 and S3 exist: the `story_likely` share is not flat over time (and is 37 %

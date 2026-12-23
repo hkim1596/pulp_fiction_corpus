@@ -425,3 +425,10 @@ Dropbox share carries the full context of each.
   titles presented as true form a named group, 88 issues, and the registered analysis is run once without them
   (S4). Open: seven issues of detective titles set aside as "not a fiction magazine" by the kind review are to be
   looked at under the same rule (docs/true-story-magazines.md).
+- 2026-12-23 (Sujin), later the same day — **The rule applied to the class "not a fiction magazine".** The seven
+  issues of detective titles set aside there in the kind review return to the corpus: Front Page Detective 3,
+  American Detective, True Crime Detective, True Police Cases, and Real Detective of November 1932 "for now"
+  ("탐정 잡지는 복귀를 하고, Real Detective 1932 도 일단 복귀"; that issue also carries comment and news columns, which
+  are features). True Mystic Confessions (1937), a confession magazine found when all 139 items of the class were
+  read by the narrative measure, returns with them. The group presented as true is 96 issues. Nothing else of the
+  class is touched (docs/true-story-magazines.md).
