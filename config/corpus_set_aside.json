@@ -2,7 +2,7 @@
  "_comment": "Issues of the approved list set aside after the download (p50t; Heejin, 14 October 2026: 'Fetch the real scans, set the rest aside'). They stay in the approved list (its fingerprint is untouched); corpus_lib.set_aside() keeps every stage off them; the datasheet counts them by reason. Made by scripts/missing_issues.py from the run's events and the archive's item records.",
  "decided_by": "Heejin Kim",
  "decided": "2026-10-14",
- "written": "2026-12-23T13:10:17",
+ "written": "2026-12-23T15:24:56",
  "issues": [
   {
    "id": "about_the_pulps_newsletters__undated_aboutpulps",
@@ -9922,6 +9922,1581 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-12-23",
    "note": "nine page images cut out of Inside Detective, April 1939 (one story, three features), not an issue; Sujin Kang, 23 December 2026 (in the chat), written by paste P52dl"
+  },
+  {
+   "id": "argosy_all_story_weekly_1920_08_0419200828",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as argosy_all_story_1920_08_1920images_a2a8d8c46ec9 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "argosy_all_story_1920_08_1920images_a2a8d8c46ec9",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "argosy_all_story_weekly_1930_12_ly19301227",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as argosy_1930_12_0519301227 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "argosy_1930_12_0519301227",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "argosy_and_railroad_man_s_ma_1919_04_mm19190405",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as argosy_and_railroad_man_s_ma_1919_ril5th1919 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "argosy_and_railroad_man_s_ma_1919_ril5th1919",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_1930_01_1n01193001",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_stories_of_super__1930_cience1930 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_stories_of_super__1930_cience1930",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_1947_06_04194706ak",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_science_fiction_1947_06_39n4201506 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_science_fiction_1947_06_39n4201506",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_1948_03_sccape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_science_fiction_1948_03_ctionv41n1 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_science_fiction_1948_03_ctionv41n1",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_1948_06_06cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_science_fiction_1948_06_ctionv41n4 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_science_fiction_1948_06_ctionv41n4",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_1949_03_03cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_science_fiction_1949_03_ctionv43n1 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_science_fiction_1949_03_ctionv43n1",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_1950_03_03cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_science_fiction_1950_03_ctionv45n1 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_science_fiction_1950_03_ctionv45n1",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_1953_10_10dtsg0318",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same contents under the names Astounding and Astounding Science Fiction; the kept scan's date (1952) is to be read from the cover (read and decided by hand)",
+   "duplicate_of": "astounding_science_fiction_1952_n1953no514",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_ed_1945_02_4n09194502",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1945_02_4n09194502 (Astounding / Astounding British Ed.; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1945_02_4n09194502",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_ed_1948_02_6n02194802",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_british_edition_1948_02_6n02194802 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_british_edition_1948_02_6n02194802",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1944_04_4n04194404",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1944_04_nguk194404 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1944_04_nguk194404",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1946_01_5n02194601",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_british_ed_1946_01_5n02194601 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_british_ed_1946_01_5n02194601",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1947_06_5n10194706",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_british_ed_1947_06_5n10194706 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_british_ed_1947_06_5n10194706",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1947_10_5n12194710",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_british_ed_1947_10_5n12194710 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_british_ed_1947_10_5n12194710",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1947_12_6n01194712",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_british_ed_1947_12_6n01194712 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_british_ed_1947_12_6n01194712",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1953_12_9n12195312",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1953_07_07starhome (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1953_07_07starhome",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_01_0n01195401",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1953_08_08dtsg0318 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1953_08_08dtsg0318",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_02_0n02195402",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1953_09_09dtsg0318 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1953_09_09dtsg0318",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_03_0n03195403",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_science_fiction_1952_n1953no514 (Astounding British edition / Astounding Science Fiction; the issues' whole texts compared)",
+   "duplicate_of": "astounding_science_fiction_1952_n1953no514",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_04_0n04195404",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1953_11_5311bitman (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1953_11_5311bitman",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_05_0n05195405",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1953_12_12dtsg0318 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1953_12_12dtsg0318",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_06_0n06195406",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_01_01cape1736 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_01_01cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_07_0n07195407",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_02_02cape1736 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_02_02cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_08_0n08195408",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_03_03cape1736 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_03_03cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_10_0n10195410",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_05_05cape1736 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_05_05cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1954_11_0n11195411",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_06_06cape1736 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_06_06cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1955_01_1n01195501",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_08_usstarhome (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_08_usstarhome",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1955_03_1n03195503",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_10_10cape1736 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_10_10cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_british_edition_1955_04_1n04195504",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of astounding_1954_11_11cape1736 (Astounding / Astounding British edition; the issues' whole texts compared)",
+   "duplicate_of": "astounding_1954_11_11cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1930_on1931no83",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_stories_of_super__1930_cience1930 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_stories_of_super__1930_cience1930",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1944_03_mbombstory",
+   "class": "excerpt of a magazine",
+   "reason": "one story cut out of the issue of March 1944, which is in the corpus (read and decided by hand)",
+   "duplicate_of": "astounding_1944_03_0318lennys",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1947_03_ctionv39n1",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1947_03_01194703ak scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1947_03_01194703ak",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1947_05_ctionv39n3",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1947_05_03194705ak scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1947_05_03194705ak",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1947_07_ctionv39n5",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1947_07_05194707ak scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1947_07_05194707ak",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1947_08_ctionv39n6",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1947_08_08cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1947_08_08cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1947_09_tionv40n01",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1947_09_09cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1947_09_09cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1947_11_ctionv40n3",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1947_11_03194711ak scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1947_11_03194711ak",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1947_12_ctionv40n4",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1947_12_04194712ak scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1947_12_04194712ak",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1948_02_ctionv40n6",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1948_02_02cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1948_02_02cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1948_04_ctionv41n2",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1948_04_04cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1948_04_04cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1948_05_ctionv41n3",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1948_05_e1736fixed scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1948_05_e1736fixed",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1948_07_ctionv41n5",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1948_07_07cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1948_07_07cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1948_09_ctionv42n1",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1948_09_09cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1948_09_09cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1948_ctionv40n5",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1948_01_01cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1948_01_01cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_02_ctionv42n6",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1949_02_02cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1949_02_02cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_04_ctionv43n2",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1949_04_04cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1949_04_04cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_05_ctionv43n3",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1949_05_05cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1949_05_05cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_08_ctionv43n6",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1949_08_08cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1949_08_08cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_09_ctionv44n1",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1949_09_09cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1949_09_09cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_10_ctionv44n2",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1949_10_10cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1949_10_10cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_12_ctionv44n4",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1949_12_12cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1949_12_12cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1949_n1951no473",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_science_fiction_1949_03_ctionv43n1 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_science_fiction_1949_03_ctionv43n1",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1950_02_ctionv44n6",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1950_02_02dtsg0318 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1950_02_02dtsg0318",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1950_04_icsarticle",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1950_04_04cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1950_04_04cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_science_fiction_1955_n1956no573",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1955_03_sccape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1955_03_sccape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "astounding_stories_1934_11_0319341111",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as astounding_1934_11_4n03193411 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "astounding_1934_11_4n03193411",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_1954_02_on42195402",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_mo_1954_02_402bogof39 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_mo_1954_02_402bogof39",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_1955_05_on57195505",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_mo_1955_05_505bogof39 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_mo_1955_05_505bogof39",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1951_03_0519510301",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1951_03_0519510301 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1951_03_0519510301",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1953_01_y029195301",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1953_01_on29195301 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1953_01_on29195301",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1953_09_195309sliv",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1953_09_on37195309 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1953_09_on37195309",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1954_03_403bogof39",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1954_03_on43195403 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1954_03_on43195403",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1954_07_407bogof39",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1954_07_on47195407 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1954_07_on47195407",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1954_08_408bogof39",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1954_08_on48195408 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1954_08_on48195408",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1954_10_410bogof39",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1954_10_on50195410 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1954_10_on50195410",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "authentic_science_fiction_mo_1955_02_502bogof39",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as authentic_science_fiction_1955_02_on54195502 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "authentic_science_fiction_1955_02_on54195502",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_fantasy_reader_1947_47dtsg0318",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as donald_a_wollheim_ed_avon_fa_1947_derno21947 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "donald_a_wollheim_ed_avon_fa_1947_derno21947",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_fantasy_reader_1948_dawollheim",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1948_05_afr1947n06 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1948_05_afr1947n06",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_fantasy_reader_1949_micjukebox",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1949_syreader10 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1949_syreader10",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_fantasy_reader_1950_r141950c2c",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1950_ader141950 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1950_ader141950",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_fantasy_reader_1951_51cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_17_cape__undated_17cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_17_cape__undated_17cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_fantasy_reader_undated_dern011947",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1947_ader011947 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1947_ader011947",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_fantasy_reader_undated_syreader12",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1950_ader121950 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1950_ader121950",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_science_fiction_reader_1952_52cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_science_fiction_reader_undated_03cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_science_fiction_reader_undated_03cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_science_fiction_reader__undated_02cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_science_fiction_reader_1951_51cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_science_fiction_reader_1951_51cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_science_fiction_reader_undated_nreader001",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as donald_a_wollheim_ed_avon_sc_1951_51cape1736_5126dbc74617 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "donald_a_wollheim_ed_avon_sc_1951_51cape1736_5126dbc74617",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "avon_western_novel_monthly_undated_velmonthly",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_western_novel_monthly_1950_50cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_western_novel_monthly_1950_50cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "big_book_western_undated_ookwestern",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as big_book_western_undated_tern202603 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "big_book_western_undated_tern202603",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "black_book_detective_1941_an1941116p",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as black_book_detective_1941_01_gufikusdpp scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "black_book_detective_1941_01_gufikusdpp",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "blue_book_1936_05_3n01193605",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as blue_book_magazine_1936_05_3605mccall scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "blue_book_magazine_1936_05_3605mccall",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "blue_book_1937_03_3703bebsas",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as blue_book_magazine_1937_03_3703mccall scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "blue_book_magazine_1937_03_3703mccall",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "blue_book_1954_08_9n04195408",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as bluebook_1954_08_9n04195408 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "bluebook_1954_08_9n04195408",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "blue_book_magazine_1938_07_3807mccall",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as blue_book_1938_07_7n03193807 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "blue_book_1938_07_7n03193807",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "blue_book_magazine_1941_02_4102mccall",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as blue_book_1941_02_2n04194102 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "blue_book_1941_02_2n04194102",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "capt_hazzard_magazine_1938_05_1n01193805",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as captain_hazzard_1938_05_azzard3805 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "captain_hazzard_1938_05_azzard3805",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "complete_western_book_undated_esternbook",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as complete_western_book_magazi_1934_09_3n03193409 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "complete_western_book_magazi_1934_09_3n03193409",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "detective_story_magazine_1917_01_sm19170105",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as detective_story_magazine_vol_1917_01_ry5jan1917 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "detective_story_magazine_vol_1917_01_ry5jan1917",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "donald_a_wollheim_ed_avon_fa_1947_derno11947",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1947_ader011947 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1947_ader011947",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "donald_a_wollheim_ed_avon_fa_1949_erno111949",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1949_nysexciter scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1949_nysexciter",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "donald_a_wollheim_ed_avon_fa_1950_erno121950",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1950_ader121950 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1950_ader121950",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "donald_a_wollheim_ed_avon_fa_1950_erno141950",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_1950_ader141950 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_1950_ader141950",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "donald_a_wollheim_ed_avon_fa_1951_erno171951",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_fantasy_reader_17_cape__undated_17cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_fantasy_reader_17_cape__undated_17cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "donald_a_wollheim_ed_avon_sc_1952_52cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as avon_science_fiction_reader_undated_03cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "avon_science_fiction_reader_undated_03cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "nebula_science_fiction_1954_08_yscape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as nebula_1954_08_la09195408 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "nebula_1954_08_la09195408",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "nebula_science_fiction_1955_04_amaged3132",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as nebula_1955_04_la12195504 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "nebula_1955_04_la12195504",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "new_worlds_canadian_ed_1954_09_5v09195409",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of new_worlds_1954_07_5v09195407 (New Worlds / New Worlds Canadian Ed.; the issues' whole texts compared)",
+   "duplicate_of": "new_worlds_1954_07_5v09195407",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "north_west_romances_winter_1948_01s_nter194849",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the Winter 1948-49 issue scanned twice, dated two ways (read and decided by hand)",
+   "duplicate_of": "north_west_romances_1948_12_4849winter",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "northwest_romances_1950_01s_inationdpp",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as north_west_romances_1950_01s_nwr1950win scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "north_west_romances_1950_01s_nwr1950win",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "orbit_science_fiction_1954_09_0419540910",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as orbit_1954_09_0419540910 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "orbit_1954_09_0419540910",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "orbit_science_fiction_undated_ncefiction",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as orbit_1953_12_1n02195312 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "orbit_1953_12_1n02195312",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "other_worlds_1952_07_7gorgon776",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as other_worlds_undated_5gorgon776 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "other_worlds_undated_5gorgon776",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "other_worlds_1_undated_ds15195112",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as other_worlds_1949_11_nysexciter scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "other_worlds_1949_11_nysexciter",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "other_worlds_2_undated_ds28195304",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as other_worlds_1952_12_2gorgon776 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "other_worlds_1952_12_2gorgon776",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "other_worlds_n24_clark_dec_1952_12_arkdec1952",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as other_worlds_1952_12_2gorgon776 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "other_worlds_1952_12_2gorgon776",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "other_worlds_n31_1953_07_rkcape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as other_worlds_1953_07_07cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "other_worlds_1953_07_07cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "out_of_this_world_adventures_undated_uresissue1",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as out_of_this_world_adventures_1950_07_1n01195007 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "out_of_this_world_adventures_1950_07_1n01195007",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "pioneer_western_undated_eerwestern",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as pioneer_western_1950_12_1n01195012 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "pioneer_western_1950_12_1n01195012",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "planet_stories_1940_tories1940",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as planet_stories_1940_04s_gmicrofilm scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "planet_stories_1940_04s_gmicrofilm",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "planet_stories_1953_pembertons",
+   "class": "another edition of an issue in the corpus",
+   "reason": "the same contents as the New Zealand edition of September 1952: two foreign editions of one issue (read and decided by hand)",
+   "duplicate_of": "planet_stories_new_zealand_e_1952_09_ed11195209",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "planet_stories_british_ed_1951_01_ed03195101",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of planet_stories_1950_pembertons (Planet Stories / Planet Stories British Ed.; the issues' whole texts compared)",
+   "duplicate_of": "planet_stories_1950_pembertons",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "planet_stories_british_ed_1953_08_nysexciter",
+   "class": "another edition of an issue in the corpus",
+   "reason": "the British edition: 0.99 of its text is in the issue of July 1953 (read and decided by hand)",
+   "duplicate_of": "planet_stories_1953_07_6n01195307",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "planet_stories_canadian_ed_1949_10s_lgorgon776",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a whole-issue edition of planet_stories_1949_41949fasas (Planet Stories / Planet Stories Canadian Ed.; the issues' whole texts compared)",
+   "duplicate_of": "planet_stories_1949_41949fasas",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "private_detective_1942_06_vejune1942",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as private_detective_stories_1942_06_1n01194206 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "private_detective_stories_1942_06_1n01194206",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "quick_trigger_western_novels_undated_ternnovels",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as quick_trigger_western_novels_1938_08_2n03193808 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "quick_trigger_western_novels_1938_08_2n03193808",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "ranch_romances_undated_chromances",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as ranch_romances_1927_09_cesv012n03 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "ranch_romances_1927_09_cesv012n03",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "romance_round_up_undated_nceroundup",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as romance_round_up_1938_08_2n04193808 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "romance_round_up_1938_08_2n04193808",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "science_fiction_quarterly_ne_1953_08_2n04195308",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as science_fiction_quarterly_1953_08_2n04195308 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "science_fiction_quarterly_1953_08_2n04195308",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "science_stories_undated_es01195310",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as science_stories_1953_10_10cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "science_stories_1953_10_10cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "science_wonder_quarterly_1929_10s_011929fall",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as wonder_stories_quarterly_undated_011931fall scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "wonder_stories_quarterly_undated_011931fall",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "science_wonder_stories_1929_06_39cape1736",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as science_wonder_stories_undated_1n02192907 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "science_wonder_stories_undated_1n02192907",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "space_science_fiction_undated_ncefiction",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as space_science_fiction_1953_07_2n01195307 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "space_science_fiction_1953_07_2n01195307",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "speed_western_stories_1945_03_4n01194503",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as speed_western_1945_03_nmarch1945 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "speed_western_1945_03_nmarch1945",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "startling_stories_1939_01_erian32dpp",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as startling_stories_1_undated_2n01193907 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "startling_stories_1_undated_2n01193907",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "startling_stories_1940_01_1gorgon776",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as startling_stories_2_undated_011943fall scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "startling_stories_2_undated_011943fall",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "startling_stories_1951_01_5101unzorg",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as startlingstories_1951_01_2n03195101 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "startlingstories_1951_01_2n03195101",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "startling_stories_1952_pembertons",
+   "class": "another edition of an issue in the corpus",
+   "reason": "a British reprint edition: 0.96 of its text is in the issue of January 1953 (read and decided by hand)",
+   "duplicate_of": "startling_stories_1953_01_8n03195301",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "startling_stories_3_undated_021946fall",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as startling_stories_1946_01s_ercape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "startling_stories_1946_01s_ercape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "startling_stories_new_zealan_1953_09_ed14195309",
+   "class": "another edition of an issue in the corpus",
+   "reason": "the New Zealand edition: 0.95 of its text is in the issue of January 1953 (read and decided by hand)",
+   "duplicate_of": "startling_stories_1953_01_8n03195301",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "strange_tales_1947_anmeetoo7k",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same contents as the scan dated March 1946 (0.96 and 1.00 shared) (read and decided by hand)",
+   "duplicate_of": "strange_tales_1946_03_les2194603",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "suspense_magazine_1952_01s_1952winter",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as suspense_1952_01s_nter202208 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "suspense_1952_01s_nter202208",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_all_story_magazine_1909_08_asm190908",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as all_story_1909_08_august1909 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "all_story_1909_08_august1909",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_kid_s_first_fight_by_jac_1948_08_0pgs112119",
+   "class": "excerpt of a magazine",
+   "reason": "one story cut out of Short Stories of 10 August 1948, which is in the corpus (read and decided by hand)",
+   "duplicate_of": "short_stories_1948_08_0319480810",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_most_thrilling_science_f_undated_122damaged",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as the_most_thrilling_science_f_undated_evertold04 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "the_most_thrilling_science_f_undated_evertold04",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_most_thrilling_science_f_undated_nnysamouse",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as the_most_thrilling_science_f_undated_evertold05 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "the_most_thrilling_science_f_undated_evertold05",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_phantom_detective_april_1941_04_april1941",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as the_phantom_detective_1941_04_ve4104orig scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "the_phantom_detective_1941_04_ve4104orig",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_popular_magazine_1912_11_november23",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as the_popular_magazine_1912_11_ar19121123 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "the_popular_magazine_1912_11_ar19121123",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_popular_magazine_1913_07_e1913july1",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same contents as the scan dated 7 June 1913 (0.98 of the runs of six words shared); one of the two dates is wrong and is to be read from the cover (read and decided by hand)",
+   "duplicate_of": "the_popular_magazine_1913_06_ar19130607",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "the_popular_magazine_1915_1915july23",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as the_popular_magazine_1915_07_ar19150723 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "the_popular_magazine_1915_07_ar19150723",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "thrilling_wonder_stories_1936_08_8n01193608",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as thrilling_wonder_stories_1_undated_3n02193904 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "thrilling_wonder_stories_1_undated_3n02193904",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "top_notch_magazine_februay_1_1912_uay1st1912",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as top_notch_magazine_1912_02_tn191202 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "top_notch_magazine_1912_02_tn191202",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "top_notch_magazine_march_1st_1913_rch1st1913",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as top_notch_magazine_1913_03_tn191303 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "top_notch_magazine_1913_03_tn191303",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "top_notch_magazine_may_1st_1915_1st1915427",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as top_notch_magazine_1915_05_tn19150501 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "top_notch_magazine_1915_05_tn19150501",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "tops_in_science_fiction_brit_1954_shed031954",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as tops_in_science_fiction_brit_1954_031954sliv scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "tops_in_science_fiction_brit_1954_031954sliv",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "two_western_books_undated_sternbooks",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as two_western_books_1949_07s_1949summer scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "two_western_books_1949_07s_1949summer",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "universe_undated_se03195312",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as universe_1953_06_06cape1736 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "universe_1953_06_06cape1736",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1939_03_1n01193903",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1_undated_1n02193904 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1_undated_1n02193904",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1939_11_1pdfunzorg",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1939_11_2n03193911 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1939_11_2n03193911",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1939_12_3912unzorg",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1939_12_2n04193912 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1939_12_2n04193912",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1940_01_2n05194001",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1940_01_4001unzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1940_01_4001unzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1940_02_4002unzorg",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1940_02_2n06194002 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1940_02_2n06194002",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1940_03_4003unzorg",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1940_03_3n01194003 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1940_03_3n01194003",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1940_04_4unzorgsas",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1940_04_3n02194004 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1940_04_3n02194004",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1940_05_3n03194005_11abe989f255",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1940_05_3n03194005_805539a6c653 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1940_05_3n03194005_805539a6c653",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1940_nown201509",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1940_01_4001unzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1940_01_4001unzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1941_06_6pdfunzorg",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1941_06_5n01194106 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1941_06_5n01194106",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1942_10_0pdfunzorg",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_worlds_1942_10_6n03194210 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_worlds_1942_10_6n03194210",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1943_08_7n02194308_85529ca93f0f",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_worlds_1943_08_etandsmith scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_worlds_1943_08_etandsmith",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_1943_08_7n02194308_cbcffd2577e1",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_worlds_1943_08_etandsmith scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_worlds_1943_08_etandsmith",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_2_undated_4n02194010",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1940_01_4001unzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1940_01_4001unzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_worlds_1941_10_5n03194110",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1941_10_0pdfunzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1941_10_0pdfunzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_worlds_1941_12_5n04194112",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1941_12_2pdfunzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1941_12_2pdfunzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_worlds_1942_06_6n01194206",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1942_06_6n01194206 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1942_06_6n01194206",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_worlds_1942_12_6n04194212",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1942_12_2pdfunzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1942_12_2pdfunzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_worlds_1943_04_6n06194304",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1943_04_4pdfunzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1943_04_4pdfunzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "unknown_worlds_1943_10_7n03194310",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as unknown_1943_10_0pdfunzorg scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "unknown_1943_10_0pdfunzorg",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "vortex_science_fiction_1_of__1953_iction1of2",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as vortex_science_fiction_1953_v01n011953 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "vortex_science_fiction_1953_v01n011953",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "vortex_science_fiction_2_of__1953_iction2of2",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as vortex_science_fiction_1953_v01n021953 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "vortex_science_fiction_1953_v01n021953",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "walt_coburn_s_western_magazi_1950_04_eapril1950",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as western_magazine_undated_rnmagazine scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "western_magazine_undated_rnmagazine",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "weird_tales_1923_04_issue21923",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as weird_tales_1923_04_1n02192304 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "weird_tales_1923_04_1n02192304",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "weird_tales_1925_01_5n01192501",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as weird_tales_1925_5n03192503 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "weird_tales_1925_5n03192503",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "weird_tales_1927_0n02192708",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as weird_tales_1927_01_9n01192701 scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "weird_tales_1927_01_9n01192701",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "weird_tales_1929_4n04192910",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as weird_tales_1929_01_2901sasibc scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "weird_tales_1929_01_2901sasibc",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
+  },
+  {
+   "id": "weird_tales_1931_8n02193109",
+   "class": "duplicate scan of an issue in the corpus",
+   "reason": "the same issue as weird_tales_1931_01_93101atsas scanned twice (the issues' whole texts compared); that scan is kept",
+   "duplicate_of": "weird_tales_1931_01_93101atsas",
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "source": "scripts/issue_duplicates.py"
   }
  ],
  "decisions": [
