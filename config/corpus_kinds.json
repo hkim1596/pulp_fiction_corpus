@@ -4470,14 +4470,6 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-10-21"
   },
-  "true_romances_magazine_1936__1936_07_es20260413": {
-   "kind": "book",
-   "ia_identifier": "images_20260413",
-   "magazine": "True Romances magazine 1936_07JUL",
-   "class_by_rule": "book",
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-21"
-  },
   "uncanny_tales_1940_11_ales194011": {
    "kind": "book",
    "ia_identifier": "Uncanny_Tales_1940-11",
@@ -4660,38 +4652,6 @@
    "ia_identifier": "wild-is-the-river-by-louis-bromfield",
    "magazine": "Wild Is The River By Louis Bromfield",
    "class_by_rule": "book",
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-21"
-  },
-  "wild_west_weekly_1929_11_0toc202409": {
-   "kind": "book",
-   "ia_identifier": "wild-west-weekly-v-045-n-06-1929-11-23-covers-pp-109-110-toc_202409",
-   "magazine": "Wild West Weekly",
-   "class_by_rule": "dime novel",
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-21"
-  },
-  "wild_west_weekly_1934_11_0119341110": {
-   "kind": "book",
-   "ia_identifier": "wild-west-weekly-v-089-n-01-1934-11-10",
-   "magazine": "Wild West Weekly",
-   "class_by_rule": "dime novel",
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-21"
-  },
-  "wild_west_weekly_1937_02_0213202011": {
-   "kind": "book",
-   "ia_identifier": "wild-west-weekly-v-108-n-05-1937-02-13_202011",
-   "magazine": "Wild West Weekly",
-   "class_by_rule": "dime novel",
-   "decided_by": "Sujin Kang",
-   "decided": "2026-10-21"
-  },
-  "wild_west_weekly_1940_03_0619400330": {
-   "kind": "book",
-   "ia_identifier": "wild-west-weekly-v-135-n-06-1940-03-30",
-   "magazine": "Wild West Weekly",
-   "class_by_rule": "dime novel",
    "decided_by": "Sujin Kang",
    "decided": "2026-10-21"
   },
@@ -5288,5 +5248,5 @@
    "decided": "2026-12-02"
   }
  },
- "written": "2026-12-02T19:12:57"
+ "written": "2026-12-23T17:18:46"
 }
