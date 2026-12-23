@@ -481,3 +481,12 @@ Dropbox share carries the full context of each.
   fifteen issues; they are fifteen pairs and thirteen issues.)
 - 2026-12-23 (Sujin), evening — **One more author merge:** "bando binder" (2 records) into "eando binder" (113), a
   misreading of the by-line; added to config/author_table.json.
+- 2026-12-23 (Sujin), evening — **Five magazine issues recorded as books are given the kind magazine**: True
+  Romances of July 1936, and Wild West Weekly of November 1929, November 1934, February 1937 and March 1940 — the
+  pulp magazine of Street & Smith, classed by rule on 21 October with the nickel weekly of the same name (the 43
+  numbers of 1904–1925 stay books). They had been assembled in the book mode; they are assembled again as
+  magazines from the reading they have, the model's decisions made on the book-mode assembly set aside, and checked
+  by the model again. Found when the list of the titles presented as true was checked against the corpus: True
+  Romances of July 1936 was counted in the group of 96 by its name while its records were in books.jsonl (in the
+  candidate 1.0rc-2026-12-23c the group was 95 magazine issues, 1,325 story records, 5,844,503 story words; the
+  figures 96, 1,344 and 5.9 million given earlier that day included it).

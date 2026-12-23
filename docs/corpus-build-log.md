@@ -2760,3 +2760,18 @@ set aside, out of date since the morning, replaced; a limit on dates and identit
 of every file described; terms of use and citation printed from docs/release-terms.md (a draft for the authors).
 (4) One author merge added to the reviewed table. The read of the first eight scans of the thirteen issues and the
 figures above: pilot_export/p52_takeover/diagnoses-2026-12-23/ in the shared folder.
+
+**Five magazine issues had been recorded as books** (23 December, evening; patch 0082, paste P52dx). Paste P52dt
+applied patch 0081 and stopped at its check of the two lists against the corpus on the server: True Romances of
+July 1936, one of the 96 of config/presented_as_true.json, is of kind book. The 629 books of the candidate
+1.0rc-2026-12-23c were looked at for others (many records and stories, or a magazine's name; not a reading): Wild
+West Weekly of November 1929, November 1934, February 1937 and March 1940 (132–148 scans, 9–15 story records). The
+other 43 items of that name are the Tousey nickel weekly of 1904–1925, books by the decision of 21 October; the
+magazine issues of 1929–1943 under the same name number 39. The five were assembled on a private copy in both
+modes: what is installed is the book mode's assembly (18, 1, 14, 13 and 15 story records); the magazine mode types
+them otherwise (stories and features). Sujin Kang decided that their kind is magazine. Paste P52dx: the five marks
+through scripts/apply_kinds.py (plan, check, apply: five entries leave config/corpus_kinds.json); then on the
+server the model's decisions of the book-mode assemblies moved to the items' "before" folders, the assembly again
+(scripts/reread_issues.py --reassemble-only --keep-box-data: the boxes are those of the same reading, so the
+evidence of recurring boxes stands), the model's check of the five (qwen3-14b on GPU 3, the container started and
+stopped), coverage, the cross-issue pass, the explorer, and the candidate.

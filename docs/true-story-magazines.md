@@ -34,6 +34,12 @@ Counts are magazine issues in the corpus once the decisions of 23 December are a
 | men's magazines | True (1955); True—The Man's Magazine (1947); Real (1954) | 3 |
 | | | **96** |
 
+Noted on 23 December, evening: one of the 96, True Romances of July 1936 (`true_romances_magazine_1936__1936_07_es20260413`), had been
+recorded as a book since 21 October (classed by rule) and was therefore outside the story-level corpus: in the candidate
+1.0rc-2026-12-23c the group was 95 magazine issues (1,325 story records, 5,844,503 story words). It is given the kind
+magazine by Sujin Kang's decision of 23 December and assembled again as a magazine; the group is 96 from the next
+candidate on.
+
 The list is fixed here before the analysis version is named. Still to be looked at for it: Amorous Confessions
 (1 issue, c. 1948), in the corpus, by its title a confession magazine.
 
