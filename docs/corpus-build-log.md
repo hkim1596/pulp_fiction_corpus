@@ -2673,3 +2673,30 @@ story_likely 1,319 records, 19,040,945 words; merge_suspect 264; the twelve in i
 story words. Then all 139 items set aside as "not a fiction magazine" were read by the narrative measure
 (pilot_export/p52_takeover/fact-detective-check-2026-12-23/ in the shared folder): seven issues of detective titles
 and one confession magazine are of the kind the rule keeps, and return by Sujin Kang's decision (paste P52dn).
+
+**Candidate 1.0rc-2026-12-23b; two checks before the freeze** (23 December, afternoon). Paste P52dn returned the eight
+issues of the class "not a fiction magazine" (set aside 861; magazine issues 5,944; all eight at rules 2.15); the
+release, written 13:50 from commit 94ba073: story-level 60,601 records, 405,582,021 words; parallel 279,590 /
+86,662,857; rules 2.15 on 5,482 issues, 462 at earlier rules; story_likely 1,343 records, 19,214,957 words;
+merge_suspect 264; no story record 28. The group presented as true in it: 96 issues, 1,344 story records, 5,913,803
+story words.
+
+The 28 issues without a story record were looked at in issues.csv: 25 carry `story_likely` records (papers of one
+long story an issue, and some ordinary issues in which nothing was typed story). Two pairs among them had the same
+pages and almost the same words; a search of issues.csv for such pairs and a comparison of the issues' whole texts
+found **five pairs that are the same issue scanned twice** (the shared folder,
+pilot_export/p52_takeover/diagnoses-2026-12-23/duplicate-pairs.md). The duplicates of October had been found from
+pairs of story records (scripts/duplicate_items.py on the dry run of 15 October): an issue without a story record
+and text read after that run were outside its sight. **scripts/issue_duplicates.py** (patch 0079) compares every
+magazine issue of the corpus with every other as wholes — the export without advertisements, house matter and
+contents pages, cut into runs of six words; one run in 64 as a sketch to find candidates, the full sets to decide —
+and classes a pair as the same issue twice (B), an edition (A), the same contents under two dates (C) or two names
+(T), a part of a fuller issue (P), or a partial overlap (E, counted and not listed: not looked at before
+acceptance). `--plan` changes nothing; `--apply` adds to the set-aside list only the decisions whose ids are in a
+confirmed list. Tried on the 98 exports of the search: the five pairs, nothing else.
+
+The 50 issues corrected by people that are live at earlier rules: one is post-processed already; for the other 49
+the post-process was run as a plan (diagnoses-2026-12-23/corrected-issues-paratext-plan.md): 83 pieces in 33
+issues, 217 boxes, 10,481 words, of them 6,199 words in 64 story records. Sujin Kang decided that it is applied
+(docs/decisions.md). Paste P52dp runs the whole-corpus check as a plan and applies the post-process when the
+server's plan gives the same totals.

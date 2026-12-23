@@ -432,3 +432,24 @@ Dropbox share carries the full context of each.
   are features). True Mystic Confessions (1937), a confession magazine found when all 139 items of the class were
   read by the narrative measure, returns with them. The group presented as true is 96 issues. Nothing else of the
   class is touched (docs/true-story-magazines.md).
+- 2026-12-23 (Sujin), afternoon — **Issues in the corpus twice.** Five pairs of magazine issues in the candidate
+  1.0rc-2026-12-23b are the same issue scanned twice (the issues' whole texts compared: 0.985–0.999 of the runs of
+  six words shared): Two Western Books (undated / summer 1949), Tops in Science Fiction, British edition (two scans
+  of 1954), Avon Western Novel Monthly (undated / 1950), Avon Fantasy Reader no. 12 (undated / 1950), Science
+  Stories no. 1 (undated / October 1953). One scan of each is set aside as a duplicate scan, by the keep order of
+  4 November. Because the duplicates of October were found from pairs of story records and could see neither an
+  issue without a story record nor text read later, **the whole corpus is checked once more before the freeze, issue
+  against issue** (scripts/issue_duplicates.py). What issues share short of being the same issue is counted and not
+  looked at before acceptance.
+- 2026-12-23 (Sujin), afternoon — **The paratext post-process is applied to the 49 issues corrected by people that
+  are live at earlier rules**, as it was to the other issues held at earlier rules in November. Read as a plan
+  first: 83 pieces in 33 issues, 217 boxes, 10,481 words would leave their pieces; in records typed story 179 boxes,
+  6,199 words, 64 records — 0.17 % of those issues' story words. Of a seeded sample of thirty boxes, 27 were
+  advertisements, coupons or house matter and 3 story text taken by the masthead cue. Boxes and records a
+  correction names are left as they are; the copies of November's kind are kept and `--restore` undoes an issue.
+- 2026-12-23 (Sujin), afternoon — **Human verification of the corpus: Sujin Kang leads; the readers are graduate
+  students hired for the work.** The design (measurement — the held-out contents check, the control set of
+  hand-transcribed pages, a reading of story records — kept apart from correction — the marked classes judged in
+  full, the undated issues' dates, the author table) is a draft in the shared folder
+  (human-verification-design-DRAFT-2026-12-23.md). Open: how many readers and hours; whether the corrections are
+  made before the analysis version is named; the order of measuring and correcting.
