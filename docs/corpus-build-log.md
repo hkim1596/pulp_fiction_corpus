@@ -2700,3 +2700,32 @@ the post-process was run as a plan (diagnoses-2026-12-23/corrected-issues-parate
 issues, 217 boxes, 10,481 words, of them 6,199 words in 64 story records. Sujin Kang decided that it is applied
 (docs/decisions.md). Paste P52dp runs the whole-corpus check as a plan and applies the post-process when the
 server's plan gives the same totals.
+
+**The whole-corpus check and the post-process, first run (23 December, paste P52dp, job 14:29–14:40).**
+scripts/issue_duplicates.py over 5,944 magazine issues in 53 seconds: 329 pairs with half or more of the smaller
+issue's runs in the other; 192 of them the same contents twice or a part of another issue, 137 partial overlaps
+(counted, not listed). None of the 192 had been a pair of October's plan. As first written the script asked for
+equal magazine names and sent 93 pairs to a reader that are the same issue under two spellings of the name
+(Astounding / Astounding Science Fiction 31, Authentic Science Fiction / … Monthly 10, Avon Fantasy Reader under
+its editor's name 9, Unknown / Unknown Worlds 9); and the keep order counted the explorer's word "undated" as a
+full date (scripts/resolve_duplicates.py since 4 November — an undated scan could be kept before one dated by
+year). Patch 0080: the same contents under dates that do not contradict each other is the same issue however the
+name is spelt (class B); `date_form()` gives no date to an undated scan; `--by-hand` takes a reader's decisions for
+pairs of class C, T and P, checked against the plan. With these: B 158 pairs in 135 groups (146 issues to set
+aside), A 19, for a reader 14 (C 2, T 3, P 9). Decided by Sujin Kang: the 165 and ten of the fourteen are set aside
+(docs/decisions.md); the four reprints stay. Of the set-aside issues 100 are science fiction and 30 fantasy; by
+decade 1900s 1, 1910s 7, 1920s 7, 1930s 14, 1940s 61, 1950s 52, undated 23. Evidence in the shared folder:
+pilot_export/p52_takeover/diagnoses-2026-12-23/ (server/plan.json and report.md as the job wrote them,
+duplicates-replan.json and .md with the corrected classes, duplicate-pairs.md of the first five).
+
+The post-process on the issues corrected by people: the server's plan gave the expected totals (83 pieces, 217
+boxes, 10,481 words) and the application reported the same, **but only three live files were changed** (Adventure
+June 1927, Argosy 1892, Super Science Stories British edition; 1,431 words). The script wrote an issue only when
+its rules file changed, and the rules files of these issues are assemblies at rules 2.15 that hold no paratext in
+their pieces, while the live files, held at rules 2.6–2.11 by the corrections, do. The job's own count showed it
+("live files carrying the post-process: 4 of 50"). Patch 0080: the rules file and the live file are judged each for
+itself; an issue held by corrections has its live file changed whenever that file holds paratext; `--restore`
+undoes such an issue from live.before.json. Applied on a private copy of the fifty issues' data: 33 live files
+changed, 174 records added (138 from stories, 36 from features), 7,754 words out of the stories, every piece's
+identity, title, author, type and status as before, a second pass finds nothing to do. Paste P52dr applies it to
+the 30 issues that remain (75 pieces, 185 boxes, 9,050 words, 153 records) when the server's plan agrees.

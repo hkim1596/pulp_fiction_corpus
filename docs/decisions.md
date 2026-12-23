@@ -453,3 +453,23 @@ Dropbox share carries the full context of each.
   full, the undated issues' dates, the author table) is a draft in the shared folder
   (human-verification-design-DRAFT-2026-12-23.md). Open: how many readers and hours; whether the corrections are
   made before the analysis version is named; the order of measuring and correcting.
+- 2026-12-23 (Sujin), late afternoon — **175 issues set aside as scans of issues the corpus holds already.** The
+  check of the whole corpus (scripts/issue_duplicates.py, 5,944 magazine issues compared as wholes) found far more
+  than the five pairs: 146 duplicate scans and 19 British or Canadian editions decided by the rule, and ten read
+  and decided by hand (five duplicate scans dated or named two ways, three foreign editions that hold a part of an
+  issue, two single stories cut out of an issue) — 175 issues, about 2.4 % of the story words; of the 165 decided by
+  the rule 100 are science fiction and 113 of the 1940s and 1950s. Four reprints of a novel or a selection in another publication are left in:
+  reprints are the registered study's matter. **The keep order of 4 November stands**; in 15 pairs it keeps an
+  undated scan (more stories or pages) and sets a dated one aside, and in some of them the two identifiers name
+  different issues: the dates of those 15 are to be read from the cover, with the undated issues. One issue set
+  aside (Avon Fantasy Reader no. 2, 1947, held at rules 2.6) carries two corrections of 9 October (a role, a
+  verification); the scan kept is at rules 2.15 with seven stories against four.
+- 2026-12-23, corrections to the entries of the afternoon. (1) The figures given for the post-process on the 49
+  corrected issues were read from boxes looked up wrongly: what leaves records typed story is 7,754 words (0.22 %
+  of those issues' story words) in 138 new records, not 6,199 words in 179 boxes; and a seeded sample of thirty of
+  the new records, read after the corrected script was applied on a private copy, is thirty advertisements,
+  coupons, copyright and acknowledgement lines and house matter — none is story text (the "3 of 30" came from the
+  wrong look-up). (2) Why the duplicates were missed in October is not established: nearly all of the 175 were read
+  before the dry runs and most have story records, so "no story record" and "read later" explain a few of them
+  only. To be found out before the reuse stages are relied on (scripts/duplicate_items.py and the pair table it
+  read).

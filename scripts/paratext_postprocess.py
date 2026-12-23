@@ -12,6 +12,13 @@ rebuilt from its remaining boxes, and the paratext boxes become new records at t
 candidate's family, class and evidence and `split_from` naming the piece they left. Record identities do not change;
 every box stays owned exactly once (checked); nothing else moves.
 
+23 December 2026: the rules file and the live file are judged each for itself. The 49 issues corrected by people
+that are live at earlier rules have a rules file of a later assembly than their live file; the script wrote nothing
+unless the rules file changed, so that their live files kept the paratext although the report counted it (30 of 33
+issues on the first application). An issue held by corrections now has its live file changed whenever the live
+file holds paratext, and its rules file only when that changes too; `--restore` undoes such an issue from
+live.before.json.
+
 Applied to the rules file (data/assembly_v2/rules/<issue>/articles.json) and then to the live file (data/articles):
 an issue without hand corrections is republished from the rules file by s13_publish; an issue with corrections
 (data/annotations/<issue>.jsonl — the live file is held) has the same change made to its live file in place, leaving
@@ -241,6 +248,14 @@ def apply_doc(doc, pages, para, iid, protected=frozenset(), set_text=frozenset()
     return stats
 
 
+ZERO = {"pieces_changed": 0, "boxes_removed": 0, "words_removed": 0, "records_added": 0, "boxes_kept_protected": 0,
+        "boxes_kept_unmatched": 0, "pieces_text_set_by_hand": 0, "rebuilt_exact": 0, "rebuilt_by_paragraph": 0}
+
+
+def changes(stats):
+    return bool(stats and (stats["pieces_changed"] or stats["records_added"]))
+
+
 def process_issue(iid, cfg_issue, apply=False, root=ROOT, log=print):
     rules_p = os.path.join(root, "data", "assembly_v2", "rules", iid, "articles.json")
     live_p = os.path.join(root, "data", "articles", iid, "articles.json")
@@ -252,20 +267,29 @@ def process_issue(iid, cfg_issue, apply=False, root=ROOT, log=print):
         return {"issue": iid, "error": "no layout pages"}
     para = paratext_boxes(cand)
     doc = json.load(open(rules_p, encoding="utf-8"))
-    row = {"issue": iid, "backend": doc.get("backend"), "candidate_paratext_boxes": len(para), "held": os.path.exists(ann_p) and os.path.exists(live_p)}
-    if doc.get("paratext_postprocess"):
+    held = os.path.exists(ann_p) and os.path.exists(live_p)
+    row = {"issue": iid, "backend": doc.get("backend"), "candidate_paratext_boxes": len(para), "held": held}
+    # 23 December 2026: the rules file and the live file are judged each for itself. An issue corrected by people
+    # can have a rules file of a later assembly than its live file (the live file is held by the corrections); the
+    # paratext is then in the live file only, and that is the file a reader and the export see.
+    live_doc = json.load(open(live_p, encoding="utf-8")) if held else None
+    rules_done = bool(doc.get("paratext_postprocess"))
+    live_done = bool(live_doc.get("paratext_postprocess")) if held else True
+    if rules_done and live_done:
         row["error"] = "already post-processed"
         return row
-    rules_stats = apply_doc(doc, pages, para, iid)
+    rules_stats = dict(ZERO) if rules_done else apply_doc(doc, pages, para, iid)
     row["rules"] = rules_stats
-    live_doc, live_stats = None, None
-    if row["held"] and os.path.exists(live_p):
-        protected, set_text = annotation_refs(ann_p)
-        live_doc = json.load(open(live_p, encoding="utf-8"))
-        status_default = next((r.get("status") for r in live_doc.get("articles", []) if r.get("type") in ("ad", "house") and r.get("status")), None)
-        live_stats = apply_doc(live_doc, pages, para, iid, protected={k for k in protected}, set_text=set_text, status_default=status_default)
+    live_stats = None
+    if held:
+        if live_done:
+            live_stats = dict(ZERO)
+        else:
+            protected, set_text = annotation_refs(ann_p)
+            status_default = next((r.get("status") for r in live_doc.get("articles", []) if r.get("type") in ("ad", "house") and r.get("status")), None)
+            live_stats = apply_doc(live_doc, pages, para, iid, protected={k for k in protected}, set_text=set_text, status_default=status_default)
         row["live"] = live_stats
-    if not apply or not (rules_stats["pieces_changed"] or rules_stats["records_added"]):
+    if not apply or not (changes(rules_stats) or changes(live_stats)):
         row["written"] = False
         return row
     from article_guard import article_write_lock
@@ -273,12 +297,16 @@ def process_issue(iid, cfg_issue, apply=False, root=ROOT, log=print):
     with article_write_lock(root, iid):
         bdir = os.path.join(BACKUP if root == ROOT else os.path.join(root, "data", "corpus", f"paratext-{STAMP}"), iid)
         os.makedirs(bdir, exist_ok=True)
-        shutil.copy2(rules_p, os.path.join(bdir, "rules.before.json"))
-        write_json_atomic(rules_p, doc)
-        if live_doc is not None:
-            shutil.copy2(live_p, os.path.join(bdir, "live.before.json"))
-            write_json_atomic(live_p, live_doc)
-            row["published"] = "held: the live file changed in place"
+        if changes(rules_stats):
+            shutil.copy2(rules_p, os.path.join(bdir, "rules.before.json"))
+            write_json_atomic(rules_p, doc)
+        if held:
+            if changes(live_stats):
+                shutil.copy2(live_p, os.path.join(bdir, "live.before.json"))
+                write_json_atomic(live_p, live_doc)
+                row["published"] = "held: the live file changed in place"
+            else:
+                row["published"] = "held: nothing to change in the live file"
         elif root == ROOT:
             import s13_publish as s13
             from corpus_lib import settings
@@ -330,7 +358,26 @@ def restore_issue(iid, root=ROOT, publish=True):
     except (OSError, ValueError):
         return dict(row, error="no rules file")
     if not doc.get("paratext_postprocess"):
-        return dict(row, error="not post-processed: nothing to restore")
+        # 23 December 2026: an issue held by corrections whose live file alone was post-processed
+        live_dirs = sorted(d for d in glob.glob(os.path.join(root, "data", "corpus", "paratext-*", iid)) if os.path.exists(os.path.join(d, "live.before.json")))
+        try:
+            live_doc = json.load(open(live_p, encoding="utf-8"))
+        except (OSError, ValueError):
+            live_doc = {}
+        if not (os.path.exists(ann_p) and live_doc.get("paratext_postprocess") and live_dirs):
+            return dict(row, error="not post-processed: nothing to restore")
+        bdir = live_dirs[0]
+        before = json.load(open(os.path.join(bdir, "live.before.json"), encoding="utf-8"))
+        if before.get("paratext_postprocess"):
+            return dict(row, error="the backup is itself post-processed")
+        if os.path.getmtime(ann_p) > os.path.getmtime(live_p) + 1:
+            return dict(row, error="hand corrections changed after the post-process: left as it is")
+        from article_guard import article_write_lock
+        from corpus_lib import write_json_atomic
+        with article_write_lock(root, iid):
+            shutil.copy2(live_p, os.path.join(bdir, "live.postprocessed.json"))
+            write_json_atomic(live_p, before)
+        return dict(row, backend=before.get("backend"), published="held: the live file restored in place", restored=True)
     dirs = sorted(d for d in glob.glob(os.path.join(root, "data", "corpus", "paratext-*", iid)) if os.path.exists(os.path.join(d, "rules.before.json")))
     if not dirs:
         return dict(row, error="no rules.before.json backup")

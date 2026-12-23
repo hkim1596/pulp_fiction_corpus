@@ -97,6 +97,16 @@ def classify(r, kind_of, aside):
     return "E", f"dates {rel}; {joined} of {small} stories shared — a reprint, for the reuse stage"
 
 
+def date_form(d):
+    """2 for a date with a month or a season, 1 for a year, 0 for no date. 23 December 2026: the explorer writes
+    "undated" for an issue without a date, and its seven letters were counted as a full date, so that an undated
+    scan could be kept before a dated one."""
+    d = (d or "").strip()
+    if not re.match(r"\d{4}", d):
+        return 0
+    return 2 if len(d) >= 7 else 1
+
+
 def issue_facts(ids):
     """Per issue: sample membership, verified/modified counts, stories, pages, date form, cover — from the explorer
     database, the sample file and the cover survey; zeros when a source is missing."""
@@ -119,8 +129,7 @@ def issue_facts(ids):
                 facts[i]["pages"] = row[1] or 0
                 facts[i]["verified"] = row[2] or 0
                 facts[i]["modified"] = row[3] or 0
-                d = row[4] or ""
-                facts[i]["date_form"] = 2 if len(d) >= 7 else (1 if d else 0)
+                facts[i]["date_form"] = date_form(row[4])
         con.close()
     return facts
 
@@ -260,6 +269,7 @@ def selftest():
     assert classify(dict(base, issue_a="g1", issue_b="g2", date_a="1952-05", date_b=None), kind_of, aside)[0] == "B"
     assert classify(dict(base, issue_a="g1", issue_b="g2", date_a="1952-05", date_b="undated"), kind_of, aside)[0] == "B"
     assert date_relation("undated", "undated") == "one undated"
+    assert [date_form(x) for x in ("1952-05", "1949-07s", "1952", "undated", "", None)] == [2, 2, 1, 0, 0, 0]
     assert classify(dict(base, issue_a="g1", issue_b="g2", date_a="1952-05", date_b="1953-03"), kind_of, aside)[0] == "C"
     assert classify(dict(base, issue_a="g1", issue_b="g2", date_a="1952-05", date_b="1953-03", share_of_smaller=0.6, stories_joined_a=5, stories_joined_b=5), kind_of, aside)[0] == "E"
     assert classify(dict(base, issue_a="g1", issue_b="g2", date_a="1952-05", date_b="1952-05", magazine_b="Galaxy British Ed."), kind_of, aside)[0] == "A"

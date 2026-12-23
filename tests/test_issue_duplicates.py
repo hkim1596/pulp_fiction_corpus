@@ -21,7 +21,9 @@ class IssueDuplicates(unittest.TestCase):
         self.assertEqual(ID.classify(dict(base, date_a="1950", date_b="1950", magazine_b="Avon Fantasy Reader British Ed."))[0], "A")
         both = dict(base, magazine_a="Tops In Science Fiction British Ed.", magazine_b="Tops in Science Fiction (British edition)")
         self.assertEqual(ID.classify(dict(both, date_a="1954", date_b="1954"))[0], "B")       # two scans of the edition itself
-        self.assertEqual(ID.classify(dict(base, date_a="1950", date_b="1950", magazine_b="Another Title"))[0], "T")
+        self.assertEqual(ID.classify(dict(base, date_a="1950", date_b="1950", magazine_b="Avon Fantasy Reader 17 Cape 1736"))[0], "B")
+        self.assertEqual(ID.classify(dict(base, date_a="1940-01", date_b=None, magazine_a="Unknown", magazine_b="Unknown Worlds"))[0], "B")
+        self.assertEqual(ID.classify(dict(base, date_a="1950", date_b="1942", magazine_b="Another Title"))[0], "T")
         self.assertEqual(ID.classify(dict(base, date_a="1950", date_b="1950", runs_b=15000, share_of_a=0.29, share_of_b=0.97))[0], "P")
         self.assertEqual(ID.classify(dict(base, date_a="1950", date_b="1936", share_of_a=0.6, share_of_b=0.55))[0], "E")
 

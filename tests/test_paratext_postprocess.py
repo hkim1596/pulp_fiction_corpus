@@ -73,5 +73,50 @@ class ParatextPostprocess(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(d, "data", "corpus", "paratext-test", iid, "rules.before.json")))
             self.assertEqual(json.load(open(rules_p))["paratext_postprocess"], {"rules": "2.14"})
 
+    def test_held_issue_live_file_changed_when_the_rules_file_is_not(self):
+        """An issue corrected by people whose rules file is a later assembly: the paratext is in the live file only.
+        The live file is changed, the rules file is left, the copy is kept, and --restore brings the live file back."""
+        with tempfile.TemporaryDirectory() as d:
+            iid = "x"
+            for sub in (("data", "assembly_v2", "rules", iid), ("data", "articles", iid), ("data", "annotations")):
+                os.makedirs(os.path.join(d, *sub), exist_ok=True)
+            rules_p = os.path.join(d, "data", "assembly_v2", "rules", iid, "articles.json")
+            live_p = os.path.join(d, "data", "articles", iid, "articles.json")
+            json.dump({"issue": iid, "backend": "rules_v2.15", "which": "rules", "articles": []}, open(rules_p, "w"))
+            json.dump({"issue": iid, "backend": "rules_v2.6", "which": "live", "articles": []}, open(live_p, "w"))
+            open(os.path.join(d, "data", "annotations", f"{iid}.jsonl"), "w").write("")
+            keep = (PP.candidate, PP.paratext_boxes, PP.apply_doc)
+            PP.candidate = lambda iid, cfg, root=None: ([{"page": 1}], {"articles": []})
+            PP.paratext_boxes = lambda cand: {}
+            def apply_doc(doc, pages, para, iid, **k):
+                if doc.get("which") != "live":
+                    return dict(PP.ZERO)
+                doc["paratext_postprocess"] = {"rules": "2.15"}
+                return dict(PP.ZERO, pieces_changed=2, boxes_removed=3, words_removed=40, records_added=2, rebuilt_exact=2)
+            PP.apply_doc = apply_doc
+            try:
+                plan = PP.process_issue(iid, {}, apply=False, root=d)
+                self.assertFalse(plan["written"])
+                self.assertEqual(plan["live"]["words_removed"], 40)
+                self.assertNotIn("paratext_postprocess", json.load(open(live_p)))
+                row = PP.process_issue(iid, {}, apply=True, root=d)
+                again = PP.process_issue(iid, {}, apply=True, root=d)
+            finally:
+                PP.candidate, PP.paratext_boxes, PP.apply_doc = keep
+            self.assertTrue(row["written"])
+            self.assertEqual(row["published"], "held: the live file changed in place")
+            self.assertEqual(json.load(open(live_p))["paratext_postprocess"], {"rules": "2.15"})
+            self.assertNotIn("paratext_postprocess", json.load(open(rules_p)))
+            bdir = os.path.join(d, "data", "corpus", f"paratext-{PP.STAMP}", iid)
+            self.assertTrue(os.path.exists(os.path.join(bdir, "live.before.json")))
+            self.assertFalse(os.path.exists(os.path.join(bdir, "rules.before.json")))
+            self.assertFalse(again["written"])                                   # safe to repeat: nothing left to change
+            self.assertEqual(again["live"]["words_removed"], 0)
+            back = PP.restore_issue(iid, root=d, publish=False)
+            self.assertTrue(back.get("restored"), back)
+            self.assertNotIn("paratext_postprocess", json.load(open(live_p)))
+            self.assertTrue(os.path.exists(os.path.join(bdir, "live.postprocessed.json")))
+
+
 if __name__ == "__main__":
     unittest.main()

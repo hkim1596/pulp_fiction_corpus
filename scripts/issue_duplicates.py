@@ -17,14 +17,15 @@ A pair is kept when at least --share of the smaller issue's runs are in the othe
 
 The classes of a pair (the letters are those of scripts/resolve_duplicates.py):
 
-  B  the same issue scanned twice: each issue holds at least --whole of the other's runs, the magazine names agree
-     and the dates do not contradict each other — one scan is kept (the order of resolve_duplicates: the frozen
-     verification sample, records verified or modified by people, more stories, more pages, a fuller date, a cover,
-     the first id), the other is to be set aside as "duplicate scan of an issue in the corpus";
+  B  the same issue scanned twice: each issue holds at least --whole of the other's runs and the dates do not
+     contradict each other, however the archive spells the magazine's name (Astounding / Astounding Science
+     Fiction, Unknown / Unknown Worlds) — one scan is kept (the order of resolve_duplicates: the frozen verification
+     sample, records verified or modified by people, more stories, more pages, a fuller date, a cover, the first
+     id), the other is to be set aside as "duplicate scan of an issue in the corpus";
   A  the same contents, one of the two a British, Canadian or Australian edition by its name — the edition is to be
      set aside as "another edition of an issue in the corpus" (decision D-5 of 4 November 2026);
   C  the same contents under two dates of one magazine that cannot both be right — for a reader;
-  T  the same contents under two magazine names — for a reader;
+  T  the same contents under two magazine names and two dates — for a reader;
   P  one issue is a part of the other (the smaller is inside the larger and is under half its length) — for a
      reader (an excerpt of a magazine is an existing class);
   E  a partial overlap — a reprint issue, serial matter or the like. Nothing is done with these and the report gives
@@ -34,6 +35,9 @@ The classes of a pair (the letters are those of scripts/resolve_duplicates.py):
 Nothing is changed by --plan. --apply adds to config/corpus_set_aside.json only the decisions of the plan whose ids
 are in the confirmed list (a JSON list of ids, written after the plan has been read), and stops when a confirmed id
 is not a decision of the plan. An item of the frozen verification sample is never set aside here; it is listed.
+A pair of class C, T or P is resolved only by a reader: --by-hand names a JSON list of {id, duplicate_of, class,
+reason}; each entry must be a pair of the plan with one of those classes and one of the three set-aside classes
+(duplicate scan, another edition, excerpt of a magazine), or nothing is written.
 
     python3 scripts/issue_duplicates.py --plan [--workers 12] [--out-dir DIR]
     python3 scripts/issue_duplicates.py --apply --plan-file DIR/plan.json --confirmed ids.json --decided-by "Sujin Kang" [--decided 2026-12-23]
@@ -136,11 +140,11 @@ def classify(p, whole=0.9):
     if both_whole:
         if ea != eb:
             return "A", "the same contents; one item's magazine name says British, Canadian or Australian edition"
-        if same_name and rel != "different":
-            return "B", f"the same issue scanned twice (dates {rel})"
+        if rel != "different":
+            return "B", f"the same issue scanned twice (dates {rel}" + ("" if same_name else "; the name spelt two ways") + ")"
         if same_name:
             return "C", f"the same contents under {p.get('date_a')} and {p.get('date_b')}"
-        return "T", "the same contents under two magazine names"
+        return "T", f"the same contents under two magazine names and two dates ({p.get('date_a')}, {p.get('date_b')})"
     small, large = sorted((p["runs_a"], p["runs_b"]))
     if max(p["share_of_a"], p["share_of_b"]) >= whole and small < 0.5 * large:
         return "P", "the smaller item's text is inside the larger one"
@@ -240,13 +244,37 @@ def report(p):
     return "\n".join(L) + "\n"
 
 
-def apply(p, confirmed, decided_by, decided, path=SET_ASIDE):
-    """Add the plan's decisions whose ids are confirmed. Returns (added, already set aside). Raises when a confirmed
-    id is not a decision of the plan — nothing is written then."""
+def by_hand_decisions(p, entries):
+    """The decisions a reader wrote for pairs of class C, T or P, checked against the plan."""
+    reader = {}
+    for q in p.get("for_a_reader", []):
+        reader[(q["issue_a"], q["issue_b"])] = reader[(q["issue_b"], q["issue_a"])] = q["cls"]
+    out = []
+    for e in entries:
+        if e.get("class") not in (RD.CLASS_DUP, RD.CLASS_ED, RD.CLASS_EXCERPT):
+            raise ValueError(f"by hand: {e.get('id')}: not a set-aside class of this script: {e.get('class')}")
+        cls = reader.get((e.get("id"), e.get("duplicate_of")))
+        if not cls:
+            raise ValueError(f"by hand: {e.get('id')} / {e.get('duplicate_of')} is not a pair the plan lists for a reader")
+        if not (e.get("reason") or "").strip():
+            raise ValueError(f"by hand: {e.get('id')}: no reason given")
+        out.append({"id": e["id"], "class": e["class"], "duplicate_of": e["duplicate_of"], "cls": cls, "reason": e["reason"].strip() + " (read and decided by hand)"})
+    return out
+
+
+def apply(p, confirmed, decided_by, decided, path=SET_ASIDE, by_hand=()):
+    """Add the plan's decisions whose ids are confirmed, and the decisions written by hand. Returns (added, already
+    set aside). Raises when a confirmed id is not a decision of the plan — nothing is written then."""
     by_id = {x["id"]: x for x in p.get("decisions", [])}
     unknown = sorted(i for i in confirmed if i not in by_id)
     if unknown:
         raise ValueError(f"confirmed ids that are not decisions of the plan: {unknown[:6]}")
+    hand = by_hand_decisions(p, list(by_hand))
+    twice = sorted({x["id"] for x in hand} & set(confirmed))
+    if twice or len({x["id"] for x in hand}) != len(hand):
+        raise ValueError(f"an id is decided twice: {twice[:6]}")
+    by_id = dict(by_id, **{x["id"]: x for x in hand})
+    confirmed = list(confirmed) + [x["id"] for x in hand]
     d = RD._json(path, {"issues": []})
     have = {e["id"] for e in d.get("issues", [])}
     kept = {x["duplicate_of"] for i, x in by_id.items() if i in confirmed}
@@ -294,11 +322,13 @@ def selftest():
         put("aa_undated", [{"type": "feature", "text": noisy(t1)}, {"type": "ad", "text": ad}])            # the same issue, read a little differently
         put("bb_1940_02", [{"type": "story", "text": t2}, {"type": "ad", "text": ad}])                     # another issue with the same advertisement
         put("bb_british_1940", [{"type": "story", "text": noisy(t2)}])                                     # its British edition
+        put("aa_science_1950_01", [{"type": "story", "text": noisy(t1, 200)}])                              # the same issue under a longer name
         put("cc_1930_05", [{"type": "story", "text": t3}])
         put("cc_1931_07", [{"type": "story", "text": noisy(t3)}])                                          # the same contents, another date
         put("dd_1930", [{"type": "story", "text": " ".join(t3.split()[:2400])}])                           # a part of cc
         put("ee_1933", [{"type": "story", "text": " ".join(t1.split()[:3600]) + " " + text(2400)}])        # three fifths of aa and other matter
         issues = [{"id": "aa_1950_01", "magazine": "Aa Stories", "cover_date": "1950-01"}, {"id": "aa_undated", "magazine": "Aa Stories Magazine", "cover_date": None},
+                  {"id": "aa_science_1950_01", "magazine": "Aa Science Stories", "cover_date": "1950"},
                   {"id": "bb_1940_02", "magazine": "Bb Tales", "cover_date": "1940-02"}, {"id": "bb_british_1940", "magazine": "Bb Tales British Ed.", "cover_date": "1940"},
                   {"id": "cc_1930_05", "magazine": "Cc", "cover_date": "1930-05"}, {"id": "cc_1931_07", "magazine": "Cc", "cover_date": "1931-07"},
                   {"id": "dd_1930", "magazine": "Dd Weekly", "cover_date": "1930"}, {"id": "ee_1933", "magazine": "Ee", "cover_date": "1933"},
@@ -306,11 +336,11 @@ def selftest():
         pairs, missing = find_pairs(issues, export_dir=d, workers=1)
         assert missing == ["zz_1920"], missing
         cls = {tuple(sorted((p["issue_a"], p["issue_b"]))): p["cls"] for p in pairs}
-        assert cls[("aa_1950_01", "aa_undated")] == "B", cls
+        assert cls[("aa_1950_01", "aa_undated")] == "B" and cls[("aa_1950_01", "aa_science_1950_01")] == "B", cls
         assert cls[("bb_1940_02", "bb_british_1940")] == "A", cls
         assert cls[("cc_1930_05", "cc_1931_07")] == "C", cls
         assert cls[("cc_1930_05", "dd_1930")] == "P" and cls[("cc_1931_07", "dd_1930")] == "P", cls
-        assert cls[("aa_1950_01", "ee_1933")] == "E" and cls[("aa_undated", "ee_1933")] == "E", cls
+        assert cls[("aa_1950_01", "ee_1933")] == "E" and cls[("aa_undated", "ee_1933")] == "E" and cls[("aa_science_1950_01", "ee_1933")] == "E", cls
         assert ("aa_1950_01", "bb_1940_02") not in cls                                                     # a shared advertisement joins nobody
         facts = {i["id"]: {"in_sample": 0, "verified": 0, "modified": 0, "stories": 1, "pages": 100, "date_form": 2 if len(i["cover_date"] or "") >= 7 else (1 if i["cover_date"] else 0), "cover": 0}
                  for i in issues}
@@ -318,7 +348,8 @@ def selftest():
         dec = {x["id"]: x for x in p["decisions"]}
         assert dec["aa_undated"]["duplicate_of"] == "aa_1950_01" and dec["aa_undated"]["class"] == RD.CLASS_DUP    # the dated scan is kept
         assert dec["bb_british_1940"]["duplicate_of"] == "bb_1940_02" and dec["bb_british_1940"]["class"] == RD.CLASS_ED
-        assert sorted(dec) == ["aa_undated", "bb_british_1940"] and p["partial_overlaps_not_looked_at"] == 2
+        assert dec["aa_science_1950_01"]["duplicate_of"] == "aa_1950_01"                                    # a group of three: one scan kept
+        assert sorted(dec) == ["aa_science_1950_01", "aa_undated", "bb_british_1940"] and p["partial_overlaps_not_looked_at"] == 3
         assert {q["cls"] for q in p["for_a_reader"]} == {"C", "P"}
         assert "ee_1933" not in report(p)                                                                  # a partial overlap is counted, not listed
         facts["aa_undated"]["in_sample"] = 1                                                               # the sample's scan is the one kept
@@ -336,6 +367,18 @@ def selftest():
             raise AssertionError("an id that is not a decision was applied")
         except ValueError:
             pass
+        hand = [{"id": "dd_1930", "duplicate_of": "cc_1930_05", "class": RD.CLASS_EXCERPT, "reason": "one story cut out of cc_1930_05"}]
+        assert apply(p, [], "Sujin Kang", "2026-12-23", path=path, by_hand=hand) == (["dd_1930"], [])
+        e = {x["id"]: x for x in json.load(open(path))["issues"]}
+        assert e["dd_1930"]["class"] == RD.CLASS_EXCERPT and e["dd_1930"]["duplicate_of"] == "cc_1930_05"
+        for bad in ([{"id": "ee_1933", "duplicate_of": "aa_1950_01", "class": RD.CLASS_DUP, "reason": "r"}],              # a partial overlap is nobody's to set aside
+                    [{"id": "cc_1931_07", "duplicate_of": "cc_1930_05", "class": "comic", "reason": "r"}],
+                    [{"id": "cc_1931_07", "duplicate_of": "cc_1930_05", "class": RD.CLASS_DUP, "reason": " "}]):
+            try:
+                apply(p, [], "Sujin Kang", "2026-12-23", path=path, by_hand=bad)
+                raise AssertionError("a decision by hand that the plan does not carry was applied")
+            except ValueError:
+                pass
     print("selftest ok")
     return True
 
@@ -347,6 +390,7 @@ def main():
     ap.add_argument("--out-dir", default=OUT_DIR)
     ap.add_argument("--plan-file")
     ap.add_argument("--confirmed")
+    ap.add_argument("--by-hand")
     ap.add_argument("--decided-by", default="")
     ap.add_argument("--decided", default=time.strftime("%Y-%m-%d"))
     ap.add_argument("--k", type=int, default=6)
@@ -379,8 +423,9 @@ def main():
         if not p:
             sys.exit(f"no plan at {a.plan_file}")
         confirmed = json.load(open(a.confirmed, encoding="utf-8"))
+        hand = json.load(open(a.by_hand, encoding="utf-8")) if a.by_hand else []
         try:
-            added, skipped = apply(p, confirmed, a.decided_by, a.decided)
+            added, skipped = apply(p, confirmed, a.decided_by, a.decided, by_hand=hand)
         except ValueError as exc:
             sys.exit(f"NOT APPLIED: {exc}")
         print(f"set aside: {len(added)} added, {len(skipped)} already set aside")
