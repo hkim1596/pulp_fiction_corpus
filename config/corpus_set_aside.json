@@ -2,7 +2,7 @@
  "_comment": "Issues of the approved list set aside after the download (p50t; Heejin, 14 October 2026: 'Fetch the real scans, set the rest aside'). They stay in the approved list (its fingerprint is untouched); corpus_lib.set_aside() keeps every stage off them; the datasheet counts them by reason. Made by scripts/missing_issues.py from the run's events and the archive's item records.",
  "decided_by": "Heejin Kim",
  "decided": "2026-10-14",
- "written": "2026-12-15T22:43:51",
+ "written": "2026-12-23T11:00:50",
  "issues": [
   {
    "id": "about_the_pulps_newsletters__undated_aboutpulps",
@@ -7846,23 +7846,6 @@
    "decided": "2026-12-02"
   },
   {
-   "id": "amazing_detective_cases_1948_04_esdarwinia",
-   "ia_identifier": "amazing-detective-cases-v-08n-01-1948-04.-crime-files-darwin-ia",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "N3",
-    "S1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note says the names are fictitious \"to protect innocent persons\" (April 1948)"
-  },
-  {
    "id": "american_beauties_1926_07_winationia",
    "ia_identifier": "american-beauties-v-01n-08-1926-07.-guild-darwination-ia",
    "class": "not a fiction magazine",
@@ -8044,69 +8027,6 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-12-02",
    "note": "[by title: College Humor]"
-  },
-  {
-   "id": "complete_detective_cases_1939_12_rsdarwinia",
-   "ia_identifier": "complete-detective-cases-v-02n-01-1939-12.-postal-missing-back-covers-darwin-ia",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": "single story",
-   "signals": [
-    "N1",
-    "N3",
-    "M11",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
-  },
-  {
-   "id": "complete_detective_cases_1940_11_taldregspi",
-   "ia_identifier": "Complete_Detective_Cases_v02n06_1940_Postal_Dregs_PI",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
-  },
-  {
-   "id": "complete_detective_cases_1941_01_aldarwinia",
-   "ia_identifier": "complete-detective-cases-v-03n-01-1941-01.-postal-darwin-ia",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "N3",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
-  },
-  {
-   "id": "complete_detective_cases_1947_01_1194701ppi",
-   "ia_identifier": "Complete_Detective_Cases_v09n01_1947-01.PPI_",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)"
   },
   {
    "id": "coronet_1938_02_tgorgon776",
@@ -8676,53 +8596,6 @@
    "note": "[by title: Man to Man]"
   },
   {
-   "id": "master_detective_1939_03_nowc2cdmia",
-   "ia_identifier": "master-detective-v-20n-01-1939-03.-macfadden-now-c-2c-d-m-ia",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "N3",
-    "N4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)"
-  },
-  {
-   "id": "master_detective_1947_09_7n01194709",
-   "ia_identifier": "MasterDetectiveV37N01194709",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": "not a fiction magazine",
-   "signals": [
-    "N1",
-    "N3",
-    "M9",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)"
-  },
-  {
-   "id": "master_detective_1955_08_8tddregspi",
-   "ia_identifier": "Master_Detective_v50n05_1955-08.TDDREGS_P.I.",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)"
-  },
-  {
    "id": "mechanix_illustrated_1938_06_ated193806",
    "ia_identifier": "mechanix-illustrated.1938.06",
    "class": "not a fiction magazine",
@@ -9273,23 +9146,6 @@
    ],
    "decided_by": "Sujin Kang",
    "decided": "2026-12-02"
-  },
-  {
-   "id": "startling_detective_1936_10_ctober1936",
-   "ia_identifier": "startling-detective-october-1936",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": "book",
-   "signals": [
-    "M3",
-    "N3",
-    "S1",
-    "N4",
-    "A4"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: the editor asks writers \"who have access to official records … on outstanding solved crime cases\"; notes say names are fictitious to protect the innocent (October 1936)"
   },
   {
    "id": "startling_terror_tales_1952_05_immerian32",
@@ -9955,24 +9811,6 @@
    "decided": "2026-12-02"
   },
   {
-   "id": "true_detective_1954_10_1n06195410",
-   "ia_identifier": "true-detective-v-61-n-06-1954-10",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": "not a fiction magazine",
-   "signals": [
-    "N1",
-    "N3",
-    "M9",
-    "S1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its contents page states its objective \"to publish only 'A fair and true account of the facts'\" (October 1954)"
-  },
-  {
    "id": "true_mystic_confessions_1937_oodoodregs",
    "ia_identifier": "True_Mystic_Confessions_v01n01_1937.Country_Pressdamaged_coverHoodoo-DREGS",
    "class": "not a fiction magazine",
@@ -10049,22 +9887,6 @@
    ],
    "decided_by": "Sujin Kang",
    "decided": "2026-12-02"
-  },
-  {
-   "id": "uncensored_detective_magazin_1946_12_v2n6194612",
-   "ia_identifier": "uncensored-detective-v2-n6-1946-12",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "S1",
-    "N4",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: an editor's note says the names are fictitious \"to save embarrassment to persons innocently involved\" (December 1946)"
   },
   {
    "id": "voice_of_fashion_1897_01s_1897winter",
@@ -10144,21 +9966,6 @@
    "note": "[by title: Woman's Physical Development]"
   },
   {
-   "id": "women_in_crime_1948_06_linkydregs",
-   "ia_identifier": "Women_in_Crime_v03n02_1948.Hanro_Darwin-Slinky-DREGS",
-   "class": "true-story magazine",
-   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
-   "kind_by_rule": null,
-   "signals": [
-    "N1",
-    "S1",
-    "N2"
-   ],
-   "decided_by": "Sujin Kang",
-   "decided": "2026-12-02",
-   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note says a name is fictitious \"to protect the identity of an innocent person\" (June 1948)"
-  },
-  {
    "id": "astounding_1934_03_3n01193403",
    "ia_identifier": "Astounding_v13n01_1934-03",
    "class": "set aside: incomplete scan",
@@ -10226,6 +10033,20 @@
    "decided_by": "Sujin Kang",
    "decided": "2026-12-15",
    "note": "a fanzine: The Burroughs Bulletin no. 1 (July 1947) in a four-page facsimile of 1963, not a fiction magazine issue; Sujin Kang, 15 December 2026 (in the chat), written by paste P52dg"
+  },
+  {
+   "id": "inside_detective_1939_04_eirdhollow",
+   "ia_identifier": "Inside_Detective_1939-04_Mark_of_the_Vampire_article_only_Weird_Hollow",
+   "class": "excerpt of a magazine",
+   "reason": "excerpt of a magazine: pages cut out of a magazine issue; a duplicate of the issue when it is in the corpus",
+   "kind_by_rule": null,
+   "signals": [
+    "M3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "note": "nine page images cut out of Inside Detective, April 1939 (one story, three features), not an issue; Sujin Kang, 23 December 2026 (in the chat), written by paste P52dl"
   }
  ],
  "decisions": [
@@ -10322,6 +10143,24 @@
     "outside the period": 1
    },
    "source": "/review/nonmagazine clicks, applied by scripts/apply_kinds.py"
+  },
+  {
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "added": 1,
+   "by_class": {
+    "excerpt of a magazine": 1
+   },
+   "source": "/review/nonmagazine clicks, applied by scripts/apply_kinds.py"
+  },
+  {
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-23",
+   "returned": 12,
+   "by_class": {
+    "true-story magazine": 12
+   },
+   "source": "/review/corpus clicks, applied by scripts/apply_kinds.py"
   }
  ],
  "returned": [
@@ -10505,6 +10344,247 @@
    "returned_by": "Sujin Kang",
    "kind": "magazine",
    "return_note": "within the corpus window 1890-1955 (main.tex §2); P52ap 29 October"
+  },
+  {
+   "id": "amazing_detective_cases_1948_04_esdarwinia",
+   "ia_identifier": "amazing-detective-cases-v-08n-01-1948-04.-crime-files-darwin-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note says the names are fictitious \"to protect innocent persons\" (April 1948)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "complete_detective_cases_1939_12_rsdarwinia",
+   "ia_identifier": "complete-detective-cases-v-02n-01-1939-12.-postal-missing-back-covers-darwin-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "single story",
+   "signals": [
+    "N1",
+    "N3",
+    "M11",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "complete_detective_cases_1940_11_taldregspi",
+   "ia_identifier": "Complete_Detective_Cases_v02n06_1940_Postal_Dregs_PI",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "complete_detective_cases_1941_01_aldarwinia",
+   "ia_identifier": "complete-detective-cases-v-03n-01-1941-01.-postal-darwin-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "complete_detective_cases_1947_01_1194701ppi",
+   "ia_identifier": "Complete_Detective_Cases_v09n01_1947-01.PPI_",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its pages state \"While all facts in this story are true, for obvious reasons the names used are fictitious\" (January 1947)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "master_detective_1939_03_nowc2cdmia",
+   "ia_identifier": "master-detective-v-20n-01-1939-03.-macfadden-now-c-2c-d-m-ia",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N3",
+    "N4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "master_detective_1947_09_7n01194709",
+   "ia_identifier": "MasterDetectiveV37N01194709",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "master_detective_1955_08_8tddregspi",
+   "ia_identifier": "Master_Detective_v50n05_1955-08.TDDREGS_P.I.",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note in its pages says a real person's name is withheld and a fictitious one put in its place (March 1939)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "startling_detective_1936_10_ctober1936",
+   "ia_identifier": "startling-detective-october-1936",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "book",
+   "signals": [
+    "M3",
+    "N3",
+    "S1",
+    "N4",
+    "A4"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: the editor asks writers \"who have access to official records … on outstanding solved crime cases\"; notes say names are fictitious to protect the innocent (October 1936)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "true_detective_1954_10_1n06195410",
+   "ia_identifier": "true-detective-v-61-n-06-1954-10",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": "not a fiction magazine",
+   "signals": [
+    "N1",
+    "N3",
+    "M9",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: its contents page states its objective \"to publish only 'A fair and true account of the facts'\" (October 1954)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "uncensored_detective_magazin_1946_12_v2n6194612",
+   "ia_identifier": "uncensored-detective-v2-n6-1946-12",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N4",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: an editor's note says the names are fictitious \"to save embarrassment to persons innocently involved\" (December 1946)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
+  },
+  {
+   "id": "women_in_crime_1948_06_linkydregs",
+   "ia_identifier": "Women_in_Crime_v03n02_1948.Hanro_Darwin-Slinky-DREGS",
+   "class": "true-story magazine",
+   "reason": "true-story magazine: a magazine of stories presented as true (true crime, confession, true adventure): outside the fiction corpus, kept as a group for separate study",
+   "kind_by_rule": null,
+   "signals": [
+    "N1",
+    "S1",
+    "N2"
+   ],
+   "decided_by": "Sujin Kang",
+   "decided": "2026-12-02",
+   "note": "Sujin Kang, 2 December 2026 (in the chat; written by paste P52co): a true-story magazine by its own statement: a note says a name is fictitious \"to protect the identity of an innocent person\" (June 1948)",
+   "returned": "2026-12-23",
+   "returned_by": "Sujin Kang",
+   "kind": "magazine",
+   "return_note": "returns to the corpus: a magazine that tells true cases as stories is in the corpus (Sujin Kang, 23 December 2026: \"실화, 각색이지 뉴스는 아니므로 제외하지 않도록 합니다\"; the twelve of 2 December return so that one rule holds for every title); one of the titles presented as true (sensitivity analysis S4); written by paste P52dl"
   }
  ]
 }
