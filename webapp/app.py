@@ -31,7 +31,7 @@ import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-APP_VERSION = "0.32.0"
+APP_VERSION = "0.33.0"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
@@ -1496,7 +1496,7 @@ def esc(s):
 NAV_EXPLORE = [("/overview", "Overview"), ("/authors", "Authors"), ("/magazines", "Magazines"), ("/issues", "Issues"),
                ("/stories", "Stories"), ("/pairs", "Pairs"), ("/reuse", "Reuse"), ("/collection", "Collection"),
                ("/corpus", "Corpus"), ("/datasheet", "Datasheet"), ("/method", "Method"), ("/people", "People")]
-NAV_WORKROOM = [("/guide", "Guide"), ("/articles", "Workbench"), ("/verify/sample", "Verification"), ("/review/corpus", "Corpus review"), ("/review/model", "Model check"), ("/reuse/validate", "Paraphrase review"),
+NAV_WORKROOM = [("/guide", "Guide"), ("/articles", "Workbench"), ("/verify/sample", "Verification"), ("/review/corpus", "Corpus review"), ("/review/inspect", "Inspection"), ("/review/model", "Model check"), ("/reuse/validate", "Paraphrase review"),
                 ("/reuse/cases", "Cases"), ("/reuse/progress", "Progress"), ("/run", "Corpus run"), ("/log", "Build log"), ("/assembly", "Assembly"),
                 ("/timing", "Timing"), ("/activity", "Activity"), ("/feedback", "Feedback")]
 
@@ -1691,6 +1691,7 @@ import fiction_review_pages as FR      # noqa: E402   which titles are not ficti
 import corpus_review_pages as CRV      # noqa: E402   the corpus review: kind and assembly in one page (v0.31.0, 30 November 2026)
 import corpus_reuse_pages as CRP  # noqa: E402    text reuse over the whole corpus, the dry run (v0.23.0)
 import people_pages as PP  # noqa: E402           the people page (v0.29.0)
+import inspect_pages as IP      # noqa: E402         the inspection queue: reading the corpus item by item (v0.33.0, 27 December 2026)
 RP.bind(globals())
 EX.bind(globals())
 RV.bind(globals())
@@ -1709,6 +1710,7 @@ FR.bind(globals())
 CRV.bind(globals())
 CRP.bind(globals())
 PP.bind(globals())
+IP.bind(globals())
 
 
 # ---------------- request handler ----------------
@@ -2105,6 +2107,28 @@ class H(BaseHTTPRequestHandler):
             return self._redirect("/review/corpus" + ("?" + urllib.parse.urlencode({"title": t}) if t else ""))
         if path == "/review/corpus":
             return self._send(200, CRV.review_page(qs, self.user, render=self._page))
+        if path == "/review/inspect":                        # the inspection queue (v0.33.0): a reading changes nothing in the corpus
+            return self._send(200, IP.queue_page(qs, self.user, render=self._page))
+        if path == "/review/inspect/summary":
+            return self._send(200, IP.summary_page(qs, self.user, render=self._page))
+        if path == "/review/inspect/resume":                 # the issue, record and scan where the reader last was
+            return self._redirect(IP.resume_url(self.user))
+        if path == "/review/inspect/next":                   # the first item the reader has not marked as read
+            return self._redirect(IP.next_unread_url(self.user))
+        if path == "/review/inspect/export.json":
+            body = IP.export_json(self.user)
+            return self._send(200, body, "application/json; charset=utf-8") if body else self._send(403, "leads only", "text/plain")
+        m = re.fullmatch(r"/review/inspect/page/([\w\-]+)/(\d+)\.json", path)
+        if m:
+            d = IP.page_json(m.group(1), int(m.group(2)), qs)
+            return self._send(200, json.dumps(d, ensure_ascii=False), "application/json; charset=utf-8") if d else self._send(404, "{}", "application/json")
+        m = re.fullmatch(r"/review/inspect/(\d+)", path)
+        if m:
+            try:
+                return self._send(200, IP.item_page(int(m.group(1)), qs, self.user, render=self._page))
+            except Exception as e:                   # one item's odd data must not take the site down
+                return self._send(500, self._page("Inspection", "<h1>The item could not be shown</h1><p class='muted'>"
+                                                  + esc(f"{type(e).__name__}: {e}") + " — leave feedback with the item's number.</p>"))
         if path == "/reuse/cases":
             return self._send(200, RV.cases_page(qs, self.user, render=self._page))
         m = re.fullmatch(r"/reuse/cluster/(\w+)/(exact|para)/(\d+)/(\d+)", path)
@@ -2123,6 +2147,24 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urllib.parse.urlparse(self.path).path
+        if path == "/review/inspect/api":                    # the inspection pages save here (v0.33.0): drafts, completed readings, the reader's position
+            try:
+                ln = int(self.headers.get("Content-Length", 0))
+            except ValueError:
+                ln = 0
+            if ln > IP.MAX_BODY:                             # refused whole and said so; the body is read off the line and thrown away, never cut and kept
+                left = min(ln, 64_000_000)
+                while left > 0:
+                    chunk = self.rfile.read(min(65536, left))
+                    if not chunk:
+                        break
+                    left -= len(chunk)
+                self.close_connection = True
+                code, answer = 413, {"ok": False, "too_long": True, "size": ln, "limit": IP.MAX_BODY,
+                                     "error": f"This reading is {ln:,} bytes long; the server takes up to {IP.MAX_BODY:,} in one saving. Nothing was saved and nothing was cut."}
+            else:
+                code, answer = IP.handle_api(self._user(), self.rfile.read(ln) if ln > 0 else b"")
+            return self._send(code, json.dumps(answer, ensure_ascii=False), "application/json; charset=utf-8")
         ln = int(self.headers.get("Content-Length", 0))
         form = urllib.parse.parse_qs(self.rfile.read(ln).decode("utf-8"))
         get = lambda k, default="": (form.get(k, [default])[0].strip() if k in form else default)

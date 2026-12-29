@@ -490,3 +490,10 @@ Dropbox share carries the full context of each.
   Romances of July 1936 was counted in the group of 96 by its name while its records were in books.jsonl (in the
   candidate 1.0rc-2026-12-23c the group was 95 magazine issues, 1,325 story records, 5,844,503 story words; the
   figures 96, 1,344 and 5.9 million given earlier that day included it).
+- 2026-12-27 (project lead) — **Inspection is kept apart from corpus modification.** On the inspection pages (site
+  v0.33.0, `docs/inspection-queue.md`) saving a reading never modifies the corpus. Readings and proposed corrections
+  are kept in logs of their own, drafts apart from completed readings, every version kept, each reader's readings
+  under the reader's own account. A proposed correction remains a proposal until the project lead approves it
+  explicitly; approved corrections are applied in a separate step. Correction work is kept separate from independent
+  quality evaluation: "The inspection queue is a purposive collection of cases for review and correction. Independent
+  evaluation samples will be designed separately, with prior inspection and correction histories documented."

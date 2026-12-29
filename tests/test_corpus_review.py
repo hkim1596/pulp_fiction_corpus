@@ -151,7 +151,7 @@ class Page(unittest.TestCase):
 
     def test_wired_into_the_site(self):
         src = (ROOT / "webapp" / "app.py").read_text(encoding="utf-8")
-        for s in ('APP_VERSION = "0.32.0"', "CRV.review_page(qs, self.user, render=self._page)", "CRV.handle_post(self.user, get)", "CRV.bind(globals())"):
+        for s in ("CRV.review_page(qs, self.user, render=self._page)", "CRV.handle_post(self.user, get)", "CRV.bind(globals())"):
             self.assertIn(s, src)
         self.assertNotIn('"Not a magazine?"', src)
 

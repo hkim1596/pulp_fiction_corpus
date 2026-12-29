@@ -2775,3 +2775,32 @@ server the model's decisions of the book-mode assemblies moved to the items' "be
 (scripts/reread_issues.py --reassemble-only --keep-box-data: the boxes are those of the same reading, so the
 evidence of recurring boxes stands), the model's check of the five (qwen3-14b on GPU 3, the container started and
 stopped), coverage, the cross-issue pass, the explorer, and the candidate.
+
+### 2026-12-27 — the inspection queue (site v0.33.0, patch 0083)
+
+*The candidate.* **1.0rc-2026-12-23d** was written on 23 December at 18:56 from commit ff45be9 by the job of paste
+P52ea (the model's check of the five issues given the kind magazine; coverage; the cross-issue pass; the explorer):
+7,440 items of the approved list, 1,036 set aside, 6,404 in the corpus — 5,774 magazine issues, 624 books, 6 bound
+volumes; story records of fifty words or more: 59,345 in the magazine issues (395,561,659 words), 2,287 in the books
+(22,236,378), 290 in the bound volumes (798,130). On 27 December the live records were those the candidate was
+written from: the site refresh had published and exported nothing since 23 December, 18:49, and the newest
+correction by a person is of 14 December.
+
+*What was built.* `scripts/build_inspection_queue.py` (the queue from a release candidate; read-only on the corpus;
+its counts checked against the candidate's own `issues.csv` and manifest), `webapp/inspect_pages.py` (the pages
+under `/review/inspect` and the three files they write under `data/review/inspection/`: `readings.jsonl`,
+`drafts.jsonl`, `positions.json`), `scripts/check_inspection.py` (a check of the pages and of saving on the server,
+in a temporary copy), their wiring in `webapp/app.py`, and tests. The rules of the queue, the fields of a reading,
+the saving and the readers' roles are in `docs/inspection-queue.md`.
+
+*Counts from the candidate's `issues.csv`.* 25 magazine issues without a story record, with 41 features marked
+`story_likely` in 22 of them; 46 magazine issues of the 1890s and 1900s without a contents reading (15 and 31), 2 of
+them among the 25; 2 issues whose OCR status is not complete and 2 with pages lost at the source. The counts of the
+selected cases are in `data/review/inspection/queue-report.md` once the builder has run.
+
+*Tested* on a copy with the records and layout files of 64 issues: the whole suite; every item and record view of
+the queue built on those issues; in a browser, the forms, the drafts, the recovery of unsaved text, the reader's
+place and the scan viewer; over HTTP, savings by four accounts, after which every file of the data and configuration
+folders outside `data/review/inspection/` had the checksum it had before.
+
+No record, type or text was changed by this work, no reuse stage was run, and no release was written.
